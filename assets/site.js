@@ -27,26 +27,15 @@ var WA_TEXT   = "أهلاً سرّ، عايز أعرف السعر والتفاص
   }
 
   /* ---------------------------- الواتساب ------------------------------ */
-  function displayNumber(raw) {
-    var d = raw.replace(/[^\d]/g, '');
-    if (d.indexOf('20') === 0 && d.length === 12) {
-      return '+20 ' + d.slice(2, 5) + ' ' + d.slice(5, 8) + ' ' + d.slice(8);
-    }
-    return '+' + d;
-  }
-
   var btn = document.getElementById('wa-btn');
-  var num = document.getElementById('wa-num');
   var note = document.getElementById('wa-note');
 
   if (WA_NUMBER && WA_NUMBER.replace(/[^\d]/g, '').length >= 10) {
     var digits = WA_NUMBER.replace(/[^\d]/g, '');
     var href = 'https://wa.me/' + digits + '?text=' + encodeURIComponent(WA_TEXT);
     if (btn) { btn.href = href; btn.target = '_blank'; btn.rel = 'noopener'; }
-    if (num) { num.textContent = displayNumber(WA_NUMBER); }
   } else {
     if (btn) { btn.hidden = true; }
-    if (num) { num.hidden = true; }
     if (note) { note.hidden = true; }
   }
 
