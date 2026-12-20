@@ -227,6 +227,46 @@ a{ color:inherit; text-decoration:none; }
 .inside b{ grid-area:name; font-size:17px; font-weight:700; color:#fdf6e8; }
 .inside span:last-child{ grid-area:desc; font-size:14px; line-height:1.7; color:var(--cream-dim); }
 
+/* ------------------------------ الستايلات ------------------------------- */
+
+.styles{ list-style:none; margin:26px 0 0; padding:0; display:grid; gap:12px; }
+
+.style-card{
+  padding:17px 17px 15px;
+  border-radius:18px;
+  background:linear-gradient(180deg, rgba(255,240,225,.062), rgba(255,240,225,.022));
+  border:1px solid rgba(255,240,225,.09);
+  transition:border-color .25s ease, background .25s ease;
+}
+.style-card:hover{ border-color:rgba(217,178,107,.34); background:linear-gradient(180deg, rgba(255,240,225,.08), rgba(255,240,225,.028)); }
+
+.style-card__head{ display:flex; align-items:center; gap:11px; }
+.style-card__n{
+  display:grid; place-items:center; flex:0 0 auto;
+  width:32px; height:32px; border-radius:50%;
+  font-family:var(--ruqaa); font-size:17px; line-height:1; padding-top:2px;
+  color:var(--gold-lt);
+  border:1px solid rgba(217,178,107,.4);
+  background:rgba(217,178,107,.07);
+}
+.style-card b{ font-size:18px; color:#fdf6e8; font-weight:700; }
+
+.style-card__head .dots{ margin-inline-start:auto; display:inline-flex; gap:5px; }
+.dots i{
+  display:block; width:9px; height:9px; border-radius:50%;
+  background:var(--c,#fff);
+  box-shadow:0 0 0 1px rgba(255,255,255,.22);
+}
+
+.style-card p{ margin-top:9px; font-size:14.5px; line-height:1.8; color:var(--cream-dim); }
+
+.style-card__go{
+  margin-top:14px; width:100%; min-height:46px;
+  font-size:15.5px; border-radius:12px;
+}
+
+.linkish{ color:var(--gold-lt); border-bottom:1px solid rgba(217,178,107,.45); padding-bottom:1px; }
+
 /* ------------------------------- الخطوات -------------------------------- */
 
 .steps{ list-style:none; margin:26px 0 0; padding:0; display:grid; gap:22px; }
@@ -299,6 +339,7 @@ a{ color:inherit; text-decoration:none; }
   .hero__cta{ flex-direction:row; }
   .hero__cta .btn{ flex:1 1 0; }
   .inside{ grid-template-columns:1fr 1fr; }
+  .styles{ grid-template-columns:1fr 1fr; }
   .phone{ width:290px; }
 }
 
