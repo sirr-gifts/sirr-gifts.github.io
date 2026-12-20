@@ -1,0 +1,22 @@
+body.ws{background:#241a12 radial-gradient(120% 55% at 50% 0%,#3a2a1c 0%,#241a12 72%);font-family:'Amiri',serif;color:#2b2016;padding:28px 14px 100px;min-height:100vh}
+.ws-wrap{max-width:400px;margin:0 auto}
+.ws-paper{background:#f2e6cd;border-radius:3px;padding:22px 18px 22px;box-shadow:0 22px 44px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.ws-paper::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle at 20% 10%,rgba(150,110,50,.07),transparent 45%),radial-gradient(circle at 80% 85%,rgba(150,110,50,.08),transparent 40%)}
+.ws-title{font-family:'Aref Ruqaa',serif;font-size:32px;text-align:center;margin:6px 0 0;font-weight:400;color:#3a2a1c;letter-spacing:.02em}
+.ws-sub{text-align:center;font:600 9px/1.8 'Cairo',sans-serif;letter-spacing:.24em;color:#9a8659;margin:6px 0 0}
+.ws-rule{height:1px;background:linear-gradient(90deg,transparent,#c2ab7f,transparent);margin:14px 0}
+.ws-intro{font:400 13.5px/2 'Amiri',serif;margin:0 0 4px}
+.ws-list{margin:12px 0 0;padding:0;list-style:none;counter-reset:w}
+.ws-list li{position:relative;padding-inline-start:22px;font:400 13.5px/2 'Amiri',serif;margin-bottom:10px}
+.ws-list li::before{counter-increment:w;content:counter(w);position:absolute;inset-inline-start:0;top:1px;width:15px;height:15px;border:1px solid #b7a071;border-radius:50%;font:700 8px/15px 'Cairo',sans-serif;text-align:center;color:#8a7448}
+.ws-list li b{font-weight:700}
+.ws-wit{margin-top:16px;border-top:1px dashed #cdb98d;padding-top:12px;display:grid;gap:6px;font:600 8.5px/1.6 'Cairo',sans-serif;color:#9a8659}
+.ws-wit b{color:#3a2a1c;font:400 14px/1.6 'Aref Ruqaa',serif}
+.ws-date{margin:14px 0 0;font:400 12px/1.9 'Amiri',serif;color:#6b5836;text-align:center}
+.ws-sealwrap{display:flex;justify-content:flex-end;padding-top:10px}
+.ws-seal{position:static;width:78px;height:78px;opacity:0;transform:scale(1.5) rotate(-8deg);transition:transform .5s cubic-bezier(.2,1.5,.4,1),opacity .3s}
+.ws-paper.sealed .ws-seal{opacity:1;transform:scale(1) rotate(-8deg)}
+.ws-act{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:9px}
+.ws-act button{background:#c0392b;color:#fdf3e3;font:700 13.5px/1 'Cairo',sans-serif;padding:14px 30px;border-radius:999px;box-shadow:0 12px 26px rgba(140,30,20,.35)}
+.ws-act button:active{transform:scale(.97)}
+.ws-act p{margin:0;font:400 11px/1.7 'Cairo',sans-serif;color:#b7a071;text-align:center}

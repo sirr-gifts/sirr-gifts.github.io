@@ -1,0 +1,27 @@
+body.aq{background:#efe9dc radial-gradient(120% 50% at 50% 0%,#e6ddc9 0%,#f2ecdf 70%);font-family:'Amiri',serif;color:#2b2418;padding:26px 14px 100px;min-height:100vh}
+.aq-wrap{max-width:400px;margin:0 auto}
+.aq-doc{background:#fffdf7;border:1px solid #ddd2b8;border-radius:4px;padding:22px 18px 20px;box-shadow:0 18px 40px rgba(70,55,20,.14);position:relative;overflow:hidden}
+.aq-doc::before{content:'';position:absolute;inset:7px;border:1px solid rgba(140,120,70,.22);pointer-events:none}
+.aq-head{text-align:center;position:relative}
+.aq-title{font-family:'Aref Ruqaa',serif;font-size:27px;margin:8px 0 2px;color:#2b2418;font-weight:400}
+.aq-sub{font:600 9.5px/1.7 'Cairo',sans-serif;color:#8b7f5e;letter-spacing:.16em;margin:0}
+.aq-rule{height:1px;background:linear-gradient(90deg,transparent,#c9bb98,transparent);margin:12px 0 14px}
+.aq-parties{font:400 13.5px/1.95 'Amiri',serif;margin:0}
+.aq-parties b{font-weight:700}
+.aq-lbl{margin:16px 0 8px;font:700 8.5px/1 'Cairo',sans-serif;letter-spacing:.16em;color:#8b7f5e}
+.aq-cl{margin:0;padding:0;list-style:none;counter-reset:c}
+.aq-cl li{position:relative;padding-inline-start:20px;font:400 13.5px/1.95 'Amiri',serif;margin-bottom:9px}
+.aq-cl li::before{counter-increment:c;content:counter(c) ".";position:absolute;inset-inline-start:0;font:700 11px/2.3 'Cairo',sans-serif;color:#a2916a}
+.aq-cl li b{font-weight:700;color:#3a2f1c}
+.aq-sign{margin-top:16px;border-top:1px dashed #d8cbae;padding-top:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font:600 8px/1.5 'Cairo',sans-serif;color:#8b7f5e}
+.aq-sign b{display:block;font-family:'Aref Ruqaa',serif;font-size:16px;color:#2b2418;margin-top:2px;font-weight:400}
+.aq-sig{width:112px;height:46px;display:block;margin-top:2px}
+.aq-sig path{fill:none;stroke:#2b2418;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;transition:stroke-dashoffset 1.4s ease}
+.aq-sig.on path{stroke-dashoffset:0}
+.aq-stampwrap{display:flex;justify-content:flex-end;padding-top:14px}
+.aq-stamp{position:static;width:86px;height:86px;border:2px solid rgba(150,40,40,.5);border-radius:50%;color:rgba(150,40,40,.62);display:grid;place-content:center;text-align:center;font:700 8px/1.6 'Cairo',sans-serif;transform:rotate(-12deg) scale(.55);opacity:0;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .35s}
+.aq-doc.signed .aq-stamp{opacity:1;transform:rotate(-12deg) scale(1)}
+.aq-act{margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.aq-act button{background:#2b2418;color:#f6efdd;font:700 13.5px/1 'Cairo',sans-serif;padding:14px 30px;border-radius:999px;box-shadow:0 10px 22px rgba(60,45,20,.24)}
+.aq-act button:active{transform:scale(.97)}
+.aq-act p{margin:0;font:400 11px/1.7 'Cairo',sans-serif;color:#8b7f5e;text-align:center}

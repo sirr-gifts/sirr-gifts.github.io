@@ -1,0 +1,35 @@
+body.bp{background:#e9f1f7 radial-gradient(120% 50% at 50% 0%,#dbe9f4 0%,#eef4f8 70%);font-family:'Cairo',system-ui,sans-serif;color:#12212c;padding:26px 14px 100px;min-height:100vh}
+.bp-wrap{max-width:400px;margin:0 auto}
+.bp-card{background:#fff;border-radius:18px;box-shadow:0 20px 44px rgba(16,40,60,.16);overflow:hidden;position:relative}
+.bp-top{background:linear-gradient(135deg,#0d3c66,#1a6ba3);color:#fff;padding:15px 16px 16px}
+.bp-air{display:flex;justify-content:space-between;align-items:center;font:700 11.5px/1 'Cairo';letter-spacing:.01em}
+.bp-air small{font:400 9.5px/1 ui-monospace,monospace;opacity:.7;letter-spacing:.08em}
+.bp-route{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:16px}
+.bp-route .pt{flex:0 0 auto}
+.bp-route .pt span{display:block;font:600 9px/1 'Cairo';opacity:.7;margin-bottom:4px;letter-spacing:.06em}
+.bp-route .pt b{font:800 21px/1.1 'Cairo';letter-spacing:-.01em}
+.bp-route .line{flex:1;position:relative;height:26px;margin-bottom:6px}
+.bp-route .line::before{content:'';position:absolute;inset-inline:0;top:13px;border-top:1.5px dashed rgba(255,255,255,.45)}
+.bp-route .line svg{position:absolute;top:2px;inset-inline-start:calc(50% - 11px);width:22px;height:22px;color:#cfe4f5}
+.bp-body{padding:14px 16px 6px}
+.bp-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px 8px}
+.bp-grid div span{display:block;font:600 8.5px/1.4 'Cairo';color:#7b8f9e;letter-spacing:.06em;margin-bottom:3px}
+.bp-grid div b{font:700 13px/1.4 'Cairo';color:#0f2634}
+.bp-grid div.wide{grid-column:span 2}
+.bp-line{margin:14px 0 0;padding-top:11px;border-top:1px solid #e6eef4;display:flex;justify-content:space-between;font:600 10px/1.5 'Cairo';color:#5c7688}
+.bp-line b{color:#1c8a4e}
+.bp-stub{border-top:2px dashed #c6d7e4;padding:12px 16px 14px;background:#f7fbfd;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:transform .75s cubic-bezier(.32,.9,.2,1),opacity .6s}
+.bp-card.torn .bp-stub{transform:translateY(125%) rotate(-5deg);opacity:0}
+.bp-bar{flex:1;height:34px;background:repeating-linear-gradient(90deg,#12212c 0 2px,transparent 2px 5px,#12212c 5px 6px,transparent 6px 10px);border-radius:2px;opacity:.85}
+.bp-stub .side{text-align:center;font:600 9px/1.5 'Cairo';color:#6b8394}
+.bp-stub .side b{display:block;font:800 14px/1.2 'Cairo';color:#0f2634}
+.bp-secret{max-height:0;opacity:0;overflow:hidden;transition:max-height .7s ease .25s,opacity .6s ease .35s;background:#0d3c66;color:#eaf4fb}
+.bp-card.torn .bp-secret{max-height:280px;opacity:1}
+.bp-secret div{padding:16px 16px 18px}
+.bp-secret p{margin:0;font:400 15px/1.9 'Cairo'}
+.bp-secret b{display:block;margin-top:10px;font:700 12px/1.4 'Cairo';color:#9fd3f0;letter-spacing:.02em}
+.bp-act{display:flex;justify-content:center;margin-top:18px}
+.bp-act button{background:#0d3c66;color:#fff;font:700 14px/1 'Cairo';padding:14px 30px;border-radius:999px;box-shadow:0 10px 22px rgba(13,60,102,.28)}
+.bp-act button:active{transform:scale(.97)}
+.bp-act button[disabled]{opacity:.4;box-shadow:none}
+.bp-hint{margin:10px 0 0;text-align:center;font:400 11px/1.7 'Cairo';color:#7b8f9e}

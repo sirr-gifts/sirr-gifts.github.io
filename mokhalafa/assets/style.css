@@ -1,0 +1,27 @@
+body.mo{background:#1b1e21 radial-gradient(120% 55% at 50% 0%,#2a2f34 0%,#1b1e21 72%);font-family:'Cairo',system-ui,sans-serif;color:#1b1e21;padding:28px 14px 100px;min-height:100vh}
+.mo-wrap{max-width:400px;margin:0 auto}
+.mo-sleeve{background:rgba(255,255,255,.06);border-radius:12px;padding:8px;box-shadow:0 20px 44px rgba(0,0,0,.5);position:relative}
+.mo-sleeve::after{content:'';position:absolute;inset:8px;border-radius:8px;background:linear-gradient(115deg,rgba(255,255,255,.16),rgba(255,255,255,0) 42%);pointer-events:none}
+.mo-ticket{background:#fffdf6;border-radius:6px;overflow:hidden;position:relative}
+.mo-head{background:#f2c200;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mo-head .rep{font:700 8.5px/1.4 'Cairo';color:#3a2f00;letter-spacing:.1em}
+.mo-head b{display:block;font:800 15px/1.35 'Cairo';color:#241d00}
+.mo-head .no{font:500 8.5px/1.4 ui-monospace,monospace;color:#4a3c00;text-align:left}
+.mo-title{padding:14px 14px 4px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mo-title h1{font:800 21px/1.2 'Cairo';margin:0;color:#1b1e21}
+.mo-title span{font:600 9px/1.5 'Cairo';color:#8a8a80}
+.mo-fields{padding:6px 14px 0}
+.mo-f{padding:8px 0;border-bottom:1px dashed #ded8c6;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.mo-f span{font:600 8.5px/1.5 'Cairo';color:#9a9a8e;letter-spacing:.05em;flex:0 0 88px}
+.mo-f b{font:700 12px/1.6 'Cairo';color:#1b1e21;text-align:left;flex:1}
+.mo-f b.big{font:800 13px/1.6 'Cairo';color:#a8281c}
+.mo-note{margin:12px 14px 0;padding:10px 11px;background:#fbf4dd;border-radius:6px;font:400 11.5px/1.8 'Cairo';color:#6b5c22}
+.mo-foot{padding:12px 14px 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.mo-foot span{font:600 8.5px/1.5 'Cairo';color:#9a9a8e}
+.mo-foot b{display:block;font-family:'Aref Ruqaa',serif;font-size:16px;color:#1b1e21;font-weight:400;margin-top:2px}
+.mo-stamp{position:absolute;bottom:14px;inset-inline-start:14px;width:96px;height:96px;border:3px double #a8281c;border-radius:50%;color:#a8281c;display:grid;place-content:center;text-align:center;font:800 10px/1.5 'Cairo';transform:rotate(-14deg) scale(.55);opacity:0;transition:.45s cubic-bezier(.2,1.4,.4,1)}
+.mo-ticket.paid .mo-stamp{opacity:.92;transform:rotate(-14deg) scale(1)}
+.mo-act{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.mo-act button{background:#f2c200;color:#241d00;font:800 13.5px/1 'Cairo';padding:14px 30px;border-radius:8px;box-shadow:0 10px 24px rgba(242,194,0,.24)}
+.mo-act button:active{transform:scale(.97)}
+.mo-act p{margin:0;font:400 11px/1.7 'Cairo';color:#9a9a8e;text-align:center}

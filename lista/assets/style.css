@@ -1,0 +1,20 @@
+body.ls{background:#f3ebdd radial-gradient(120% 50% at 50% 0%,#eae0cd 0%,#f6efe3 70%);font-family:'Cairo',system-ui,sans-serif;color:#2c2416;padding:32px 14px 100px;min-height:100vh}
+.ls-wrap{max-width:400px;margin:0 auto}
+.ls-paper{background:#fffdf3;border-radius:3px;box-shadow:0 16px 36px rgba(90,70,30,.17);padding:24px 16px 18px;position:relative;background-image:repeating-linear-gradient(#fffdf3 0 30px,#e9e1ca 30px 31px);background-position:0 12px}
+.ls-tape{position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-2deg);width:96px;height:20px;background:rgba(228,212,166,.8);box-shadow:0 2px 7px rgba(0,0,0,.09);border-radius:1px}
+.ls-title{font-family:'Aref Ruqaa',serif;font-size:27px;margin:2px 0 2px;color:#3a2f1c;font-weight:400}
+.ls-sub{font:600 9.5px/1.7 'Cairo',sans-serif;color:#9a8a63;letter-spacing:.1em;margin:0 0 8px}
+.ls-list{list-style:none;margin:8px 0 0;padding:0}
+.ls-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(150,130,90,.32);cursor:pointer}
+.ls-item .bx{width:17px;height:17px;border:1.5px solid #a99a6e;border-radius:3px;flex:0 0 auto;margin-top:3px;display:grid;place-items:center;color:#fff;font-size:11px;line-height:1;transition:.2s}
+.ls-item .tx{flex:1;font:600 13px/1.6 'Cairo',sans-serif}
+.ls-item .tx small{display:block;font:400 10.5px/1.6 'Cairo',sans-serif;color:#9a8a63}
+.ls-item .q{font:700 11px/1.6 'Cairo',sans-serif;color:#7d6c44;white-space:nowrap;padding-top:1px}
+.ls-item.on .tx{text-decoration:line-through;color:#a2957a}
+.ls-item.on .bx{background:#3d6b4a;border-color:#3d6b4a}
+.ls-item.on .bx::after{content:'✓'}
+.ls-total{margin-top:14px;padding-top:10px;border-top:2px solid rgba(150,130,90,.4);display:flex;justify-content:space-between;font:700 11.5px/1.6 'Cairo',sans-serif;color:#5f5133}
+.ls-total b{font:800 13px/1.6 'Cairo',sans-serif;color:#3a2f1c}
+.ls-reveal{margin-top:12px;max-height:0;overflow:hidden;transition:max-height .5s,padding .4s;background:#3d6b4a;color:#f0f6f1;border-radius:6px;font:400 13px/1.9 'Cairo',sans-serif}
+.ls-reveal.on{max-height:240px;padding:13px}
+.ls-hint{margin:12px 0 0;font:400 11px/1.7 'Cairo',sans-serif;color:#9a8a63;text-align:center}
