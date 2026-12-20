@@ -1,0 +1,40 @@
+:root{--wall:#1b232a;--wall2:#0e1418;--brass:#d8b26a;--steel:#aab7bd;--ink:#eef3f5;--acc:#d8b26a}
+*{margin:0}
+body{font-family:'Cairo',system-ui,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;
+  background:radial-gradient(120% 70% at 50% 0%,#2a353d,var(--wall) 50%,var(--wall2))}
+.page{position:relative;max-width:430px;margin:0 auto;padding:24px 18px 96px}
+.head{text-align:center;padding:2px 2px 12px}
+.head__kicker{font:600 11px/1 'Cairo';letter-spacing:.14em;color:var(--acc)}
+.head__title{font-family:'El Messiri','Cairo';font-weight:600;font-size:42px;line-height:1.06;margin:10px 0 10px}
+.head__lead{font-size:14px;line-height:1.8;color:#bcc8ce}
+.wall{position:relative;max-width:340px;margin:6px auto 0;height:250px}
+.hook{position:absolute;top:0;left:50%;transform:translateX(-50%);width:12px;height:16px;border-radius:3px;
+  background:linear-gradient(#e2e9ec,#96a4ab);box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.ring{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:54px;height:20px;border-radius:50%;
+  border:5px solid #c9d3d7;box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 0 6px rgba(0,0,0,.3)}
+.key{position:absolute;top:24px;left:50%;width:46px;height:158px;margin-left:-23px;transform-origin:50% 4px;
+  transition:transform .5s cubic-bezier(.4,1.5,.5,1);will-change:transform}
+.key svg{width:100%;height:100%;display:block}
+.key[aria-pressed="true"]{transform:rotate(0deg) translateY(10px)}
+.k1{transform:rotate(-34deg)}
+.k2{transform:rotate(-17deg)}
+.k3{transform:rotate(0deg)}
+.k4{transform:rotate(17deg)}
+.k5{transform:rotate(34deg)}
+.card{margin:2px auto 0;max-width:360px;background:#f7f3e8;color:#1e2a30;border-radius:12px;padding:14px 15px;min-height:96px;
+  box-shadow:0 16px 34px rgba(0,0,0,.45);border-right:4px solid var(--brass)}
+.card__k{font:700 10px/1 'Cairo';letter-spacing:.2em;color:#9a8a6a;margin-bottom:7px}
+.card__t{font-family:'Amiri','Cairo';font-size:16.5px;line-height:1.75}
+.card__t--hint{font-family:'Cairo';font-size:12.5px;color:#8b8b7e;line-height:1.8}
+.count{margin-top:9px;text-align:center;font:600 11px/1 'Cairo';color:#9aa8ae}
+.count b{color:var(--acc)}
+.end{margin-top:18px;text-align:center;padding:0 4px}
+.end[hidden]{display:none}
+.end__t{font-family:'El Messiri','Cairo';font-size:21px;line-height:1.45;margin-bottom:9px}
+.end__p{font-size:13.5px;line-height:1.9;color:#bcc8ce}
+.end__sign{margin-top:11px;font-family:'Amiri','Cairo';font-size:17px;color:var(--acc)}
+.demo-note{font-size:11.5px;line-height:1.8;color:#8f9ea5;text-align:center;margin:24px 6px 0}
+.foot{text-align:center;margin-top:20px}
+.foot__mark{font-family:'El Messiri','Cairo';font-size:19px;letter-spacing:.08em}
+.foot__mark span{font-size:11px;letter-spacing:.3em;opacity:.6;margin-right:6px}
+.foot__line{font-size:11px;color:#8f9ea5;margin-top:5px}

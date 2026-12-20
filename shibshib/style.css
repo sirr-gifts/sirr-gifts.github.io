@@ -1,0 +1,46 @@
+:root{--floor:#3a2b21;--floor2:#241a13;--door:#8a5a3c;--door2:#6b4229;--ink:#f2e8dc;--acc:#e0b072;--slip:#2b6f6b}
+*{margin:0}
+body{font-family:'Cairo',system-ui,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;
+  background:radial-gradient(120% 70% at 50% 0%,#4a3628,var(--floor) 50%,var(--floor2))}
+.page{position:relative;max-width:430px;margin:0 auto;padding:24px 18px 96px}
+.head{text-align:center;padding:2px 2px 12px}
+.head__kicker{font:600 11px/1 'Cairo';letter-spacing:.14em;color:var(--acc)}
+.head__title{font-family:'El Messiri','Cairo';font-weight:600;font-size:42px;line-height:1.06;margin:10px 0 10px}
+.head__lead{font-size:14px;line-height:1.8;color:#d8c6b2}
+.hall{position:relative;max-width:340px;margin:6px auto 0;height:390px;border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,#2a1f18,#3b2b20 60%,#2a1e16);box-shadow:0 22px 44px rgba(0,0,0,.5),inset 0 0 0 1px rgba(0,0,0,.4)}
+.hall::before{content:"";position:absolute;inset:0;opacity:.35;
+  background:repeating-linear-gradient(92deg,rgba(255,255,255,.05) 0 2px,transparent 2px 26px)}
+.doorway{position:absolute;left:50%;top:0;transform:translateX(-50%);width:150px;height:200px;border-radius:76px 76px 0 0;
+  background:linear-gradient(180deg,#e8cfa4,#c9a877);box-shadow:inset 0 0 24px rgba(255,236,190,.6)}
+.doorway::after{content:"";position:absolute;inset:8px;border-radius:70px 70px 0 0;background:linear-gradient(180deg,#fdf3dd,#f0dcb6)}
+.doorway.is-open{background:linear-gradient(180deg,#fff6e0,#ffe9bd);box-shadow:0 0 60px 14px rgba(255,232,180,.55)}
+.doorway.is-open::after{background:linear-gradient(180deg,#fffdf6,#fff3d8)}
+.doorlabel{position:absolute;left:50%;top:172px;transform:translateX(-50%);font:600 9px/1 'Cairo';letter-spacing:.2em;color:#8a6c44}
+.mat{position:absolute;left:50%;top:206px;transform:translateX(-50%);width:170px;height:52px;border-radius:8px;
+  background:repeating-linear-gradient(90deg,#5a4632 0 6px,#4a3826 6px 12px);box-shadow:inset 0 0 0 2px rgba(0,0,0,.3)}
+.slippers{position:absolute;left:50%;top:288px;transform:translateX(-50%);display:flex;gap:16px;
+  transition:transform .6s cubic-bezier(.4,1.3,.5,1)}
+.slip{width:74px;height:44px;border-radius:34px 34px 12px 12px;position:relative;
+  background:linear-gradient(160deg,#3c8b86,#2b6f6b);box-shadow:0 8px 14px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.25)}
+.slip::before{content:"";position:absolute;left:50%;top:6px;transform:translateX(-50%);width:30px;height:16px;border-radius:10px 10px 4px 4px;background:#245c58}
+.slip::after{content:"";position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:46px;height:4px;border-radius:2px;background:rgba(255,255,255,.18)}
+.step{margin:14px auto 0;display:block;font:700 12.5px/1 'Cairo';color:#2a1e16;background:linear-gradient(#f0d6ad,#d8b78a);
+  padding:12px 20px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.step:disabled{opacity:.55}
+.lines{margin:16px auto 0;max-width:360px;display:grid;gap:7px}
+.line{display:grid;grid-template-columns:22px 1fr;gap:9px;align-items:start;background:rgba(255,255,255,.06);border-radius:10px;
+  padding:10px 11px;border:1px solid rgba(255,255,255,.09);opacity:0;transform:translateY(6px);transition:.35s}
+.line.on{opacity:1;transform:none}
+.line__n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--slip);font:800 10px/1 'Cairo';color:#eafaf7}
+.line__t{font-family:'Amiri','Cairo';font-size:15.5px;line-height:1.7;color:#f2e8dc}
+.end{margin-top:16px;text-align:center;padding:0 4px}
+.end[hidden]{display:none}
+.end__t{font-family:'El Messiri','Cairo';font-size:21px;line-height:1.45;margin-bottom:9px}
+.end__p{font-size:13.5px;line-height:1.9;color:#d8c6b2}
+.end__sign{margin-top:11px;font-family:'Amiri','Cairo';font-size:17px;color:var(--acc)}
+.demo-note{font-size:11.5px;line-height:1.8;color:#a8927a;text-align:center;margin:24px 6px 0}
+.foot{text-align:center;margin-top:20px}
+.foot__mark{font-family:'El Messiri','Cairo';font-size:19px;letter-spacing:.08em}
+.foot__mark span{font-size:11px;letter-spacing:.3em;opacity:.6;margin-right:6px}
+.foot__line{font-size:11px;color:#a8927a;margin-top:5px}

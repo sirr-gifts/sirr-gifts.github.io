@@ -1,0 +1,44 @@
+:root{--sheet:#f0e9df;--sheet2:#ded3c4;--ink:#3a3026;--acc:#9a6f9c;--pillow:#fdfaf4}
+*{margin:0}
+body{font-family:'Cairo',system-ui,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;
+  background:linear-gradient(180deg,#f4eee5,#e3d8c9 65%,#d3c6b4)}
+.page{position:relative;max-width:430px;margin:0 auto;padding:24px 18px 96px}
+.head{text-align:center;padding:2px 2px 12px}
+.head__kicker{font:600 11px/1 'Cairo';letter-spacing:.14em;color:var(--acc)}
+.head__title{font-family:'El Messiri','Cairo';font-weight:600;font-size:42px;line-height:1.06;margin:10px 0 10px}
+.head__lead{font-size:14px;line-height:1.8;color:#5f5346}
+.bed{position:relative;max-width:330px;margin:8px auto 0;height:330px;perspective:1100px}
+.sheet{position:absolute;inset:0;border-radius:16px;background:
+  repeating-linear-gradient(180deg,rgba(255,255,255,.5) 0 26px,rgba(0,0,0,.03) 26px 27px),
+  linear-gradient(160deg,#f6f0e7,#e5dacb);box-shadow:0 20px 40px rgba(90,70,50,.25),inset 0 0 0 1px rgba(90,70,50,.1)}
+.noteunder{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-3deg);width:190px;padding:14px 12px;
+  background:#fffdf6;border-radius:4px;box-shadow:0 8px 18px rgba(90,70,50,.22);font-family:'Amiri','Cairo';font-size:14.5px;
+  line-height:1.7;text-align:center;opacity:0;transition:opacity .45s .25s}
+.bed.flip1 .noteunder--1,.bed.flip2 .noteunder--2{opacity:1}
+.pillow{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-2deg);width:250px;height:150px;
+  transition:transform .6s cubic-bezier(.4,.05,.25,1),opacity .4s;cursor:pointer}
+.pillow__body{position:absolute;inset:0;border-radius:46% 46% 42% 42%/50%;background:
+  radial-gradient(70% 60% at 40% 35%,#fffdf8,var(--pillow) 55%,#e8ddcd);
+  box-shadow:0 12px 26px rgba(90,70,50,.28),inset 0 -6px 14px rgba(140,120,100,.18),inset 0 4px 10px rgba(255,255,255,.8)}
+.pillow__seam{position:absolute;inset:14px;border-radius:46% 46% 42% 42%/50%;border:1.5px dashed rgba(150,130,110,.45)}
+.pillow__label{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font:600 10px/1 'Cairo';color:#a99a86;letter-spacing:.2em}
+.bed.flip1 .pillow{transform:translate(-50%,-50%) rotate(-2deg) translateY(-84px) rotateX(24deg) scale(.94)}
+.bed.flip2 .pillow{transform:translate(-50%,-50%) rotate(2deg) translateY(-84px) rotateX(24deg) scale(.94)}
+.hint{margin:14px auto 0;display:block;text-align:center;font:600 12px/1 'Cairo';color:#6d5f4f;background:rgba(255,255,255,.7);
+  padding:11px 16px;border-radius:999px;box-shadow:0 6px 14px rgba(90,70,50,.15)}
+.notes{margin:16px auto 0;max-width:360px;display:grid;gap:8px}
+.note{background:#fffdf6;border-radius:10px;padding:12px 14px;box-shadow:0 10px 24px rgba(90,70,50,.18);
+  border-right:4px solid var(--acc);display:none}
+.note.on{display:block}
+.note__k{font:700 10px/1 'Cairo';letter-spacing:.2em;color:#a4957f;margin-bottom:6px}
+.note__t{font-family:'Amiri','Cairo';font-size:16px;line-height:1.75}
+.end{margin-top:18px;text-align:center;padding:0 4px}
+.end[hidden]{display:none}
+.end__t{font-family:'El Messiri','Cairo';font-size:21px;line-height:1.45;margin-bottom:9px}
+.end__p{font-size:13.5px;line-height:1.9;color:#5f5346}
+.end__sign{margin-top:11px;font-family:'Amiri','Cairo';font-size:17px;color:var(--acc)}
+.demo-note{font-size:11.5px;line-height:1.8;color:#7a6d5c;text-align:center;margin:24px 6px 0}
+.foot{text-align:center;margin-top:20px}
+.foot__mark{font-family:'El Messiri','Cairo';font-size:19px;letter-spacing:.08em}
+.foot__mark span{font-size:11px;letter-spacing:.3em;opacity:.6;margin-right:6px}
+.foot__line{font-size:11px;color:#7a6d5c;margin-top:5px}
