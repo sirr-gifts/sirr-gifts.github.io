@@ -1,0 +1,47 @@
+body.jw{background:#08251c radial-gradient(130% 55% at 50% 0%,#134639 0%,#08251c 72%);font-family:'Cairo',system-ui,sans-serif;color:#e9dfc6;padding:28px 14px 100px;min-height:100vh}
+.jw-wrap{max-width:400px;margin:0 auto}
+.jw-book{position:relative;perspective:1500px;min-height:566px}
+.jw-page{background:#f4eddb;color:#243b31;border-radius:12px;padding:16px 15px 14px;min-height:566px;position:relative;overflow:hidden;box-shadow:0 22px 46px rgba(0,0,0,.5);opacity:0;transition:opacity .5s ease .3s}
+.jw-book.open .jw-page{opacity:1}
+.jw-page::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(48deg,rgba(30,80,60,.05) 0 1.5px,transparent 1.5px 7px),repeating-linear-gradient(-42deg,rgba(30,80,60,.04) 0 1.5px,transparent 1.5px 9px)}
+.jw-cover{position:absolute;inset:0;border-radius:12px;background:linear-gradient(155deg,#155242,#0a2b22 58%,#072019);border:1px solid #2f7259;box-shadow:0 24px 52px rgba(0,0,0,.6),inset 0 0 0 6px rgba(226,194,131,.13);transform-origin:right center;transition:transform .9s cubic-bezier(.32,.9,.2,1),opacity .45s ease .4s;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 22px;z-index:6}
+.jw-book.open .jw-cover{transform:rotateY(-122deg);opacity:0;pointer-events:none}
+.jw-emblem{width:74px;height:74px;border:1px solid rgba(226,194,131,.55);border-radius:50%;display:grid;place-items:center;color:#e2c283}
+.jw-rep{font:600 10.5px/1 'Cairo',sans-serif;letter-spacing:.3em;color:#c8a961;margin:16px 0 0}
+.jw-title{font-family:'Aref Ruqaa','Amiri',serif;font-size:39px;line-height:1.25;color:#e7cf94;margin:4px 0 0;font-weight:400}
+.jw-lat{font:400 10px/1 'Playfair Display',serif;letter-spacing:.44em;color:#a98f52;margin:8px 0 0}
+.jw-micro{font:400 10.5px/1.7 'Cairo';color:#8fae9f;margin-top:20px;text-align:center}
+.jw-open{margin-top:24px;padding:13px 28px;border-radius:999px;background:#e2c283;color:#0c2f24;font:700 14px/1 'Cairo';box-shadow:0 10px 20px rgba(0,0,0,.35)}
+.jw-open:active{transform:scale(.97)}
+.jw-head{display:flex;justify-content:space-between;align-items:center;font:600 9px/1.5 'Cairo';color:#4a6b5c;letter-spacing:.05em;border-bottom:1px solid rgba(36,59,49,.2);padding-bottom:8px;position:relative}
+.jw-id{display:flex;gap:11px;margin-top:12px;position:relative}
+.jw-photo{width:94px;height:118px;border-radius:3px;overflow:hidden;border:1px solid rgba(36,59,49,.28);flex:0 0 auto;background:#ded6c0}
+.jw-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.03)}
+.jw-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 9px;flex:1;align-content:start}
+.f{border-bottom:1px dotted rgba(36,59,49,.32);padding-bottom:2px}
+.f span{display:block;font:600 8px/1.4 'Cairo';color:#6b8378;letter-spacing:.06em}
+.f b{font:700 12.5px/1.55 'Cairo';color:#1c3129}
+.jw-mrz{margin-top:16px;font:500 8.5px/1.8 ui-monospace,monospace;letter-spacing:.05em;color:#33564a;background:rgba(36,59,49,.07);padding:8px 6px;border-radius:4px;word-break:break-all;position:relative;direction:ltr;text-align:left}
+.jw-sign{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;font:600 8.5px/1.5 'Cairo';color:#6b8378;position:relative}
+.jw-sign b{display:block;font-family:'Aref Ruqaa',serif;font-size:18px;color:#243b31;font-weight:400;margin-top:2px}
+.jw-visas{margin-top:26px;opacity:.22;transition:opacity .7s ease 1s}
+.jw-book.open ~ .jw-visas{opacity:1}
+.vh{font:600 10.5px/1 'Cairo';letter-spacing:.26em;color:#8fae9f;text-align:center;margin:0 0 16px;font-weight:600}
+.stamps{display:flex;flex-wrap:wrap;gap:13px;justify-content:center}
+.stamp{width:116px;height:116px;border:2px dashed #a4483a;border-radius:50%;color:#cf7365;display:grid;place-content:center;gap:2px;text-align:center;padding:8px;transform:rotate(var(--r,-7deg));opacity:.92}
+.stamp b{font:700 11px/1.35 'Cairo'}
+.stamp i{font:400 8.5px/1.4 'Cairo';font-style:normal;letter-spacing:.04em}
+.stamp em{font:400 8px/1 ui-monospace,monospace;font-style:normal;opacity:.8;margin-top:3px}
+.jw-end{margin:24px 0 0;text-align:center;font:400 14.5px/1.95 'Cairo';color:#d3e2d8;opacity:.92}
+/* تظبيط الصفحة */
+.jw-page{min-height:0}
+.jw-book{min-height:566px}
+.jw-cover{min-height:566px}
+.jw-visas{margin-top:16px;padding-top:12px;border-top:1px solid rgba(36,59,49,.18);opacity:1;transition:none}
+.stamps{gap:9px}
+.stamp{width:96px;height:96px;padding:6px}
+.stamp b{font-size:9.5px}
+.stamp i{font-size:7.5px}
+.stamp em{font-size:7px;margin-top:2px}
+.vh{margin:0 0 10px;font-size:9.5px;letter-spacing:.2em;color:#6b8378}
+.jw-end{margin-top:22px}
