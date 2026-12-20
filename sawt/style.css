@@ -1,0 +1,64 @@
+:root{
+  --bg:#0b141a;
+  --ink:#e9edef;
+  --dim:#8696a0;
+  --bub:#075e54;
+  --bub2:#0b6b60;
+  --wave:#9fd8c8;
+  --sans:'Cairo',system-ui,sans-serif;
+  --serif:'El Messiri',serif;
+}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh}
+.page{max-width:430px;margin:0 auto;padding:44px 16px 100px}
+.head{text-align:center;margin-bottom:16px}
+.head__kicker{font-size:11.5px;letter-spacing:.16em;color:var(--dim);margin:0 0 12px}
+.head__title{font-family:var(--serif);font-weight:600;font-size:44px;line-height:1;margin:0 0 12px;color:#f2f5f4}
+.head__lead{font-size:14px;line-height:1.9;color:var(--dim);margin:0}
+
+.chat{position:relative;padding:16px 12px 20px;border-radius:18px;background:
+  radial-gradient(circle at 20% 10%,#16232a 0%,transparent 60%),
+  radial-gradient(circle at 80% 80%,#131f26 0%,transparent 55%),
+  #0e1a20;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.chat__day{margin:0 auto 14px;width:max-content;font-size:10.5px;color:#8696a0;background:#182229;padding:5px 12px;border-radius:8px}
+
+.bubble{position:relative;max-width:96%;margin-inline-start:auto;background:linear-gradient(180deg,var(--bub2),var(--bub));border-radius:14px 4px 14px 14px;padding:11px 12px 8px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.bubble__row{display:flex;align-items:center;gap:10px}
+.play{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:0 0 auto}
+.play svg{width:16px;height:16px;fill:#eaf5f1}
+.bubble.playing .play svg.pause{display:block}
+.bubble.playing .play svg.tri{display:none}
+.play svg.pause{display:none}
+.wave{display:flex;align-items:center;gap:2.5px;height:34px;flex:1;overflow:hidden}
+.wave i{display:block;width:3px;border-radius:2px;background:rgba(255,255,255,.45);height:8px;transition:background .3s,opacity .3s}
+.wave i.on{background:#c8f2e5}
+.bubble__time{font-size:10.5px;color:rgba(255,255,255,.75);min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
+.bubble__meta{display:flex;justify-content:flex-end;align-items:center;gap:5px;margin-top:5px;font-size:10px;color:rgba(255,255,255,.6)}
+.bubble__meta svg{width:13px;height:13px;fill:#7fd3f7}
+.bubble__wave{position:absolute;inset-inline:0;bottom:0;height:2px;background:rgba(255,255,255,.12)}
+.bubble__wave i{display:block;height:100%;width:0;background:#c8f2e5;transition:width .4s linear}
+
+.transcript{margin:14px 0 0;padding:0 2px;list-style:none}
+.tline{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);opacity:.28;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.tline.on{opacity:1;transform:none}
+.tline__t{flex:0 0 auto;font-size:10.5px;color:#7fd3b0;padding-top:3px;font-variant-numeric:tabular-nums}
+.tline__x{font-size:13.5px;line-height:1.85;color:#dbe4e6}
+.tline.on .tline__x{color:#f1f6f6}
+
+.after{margin:16px 0 0;text-align:center}
+.after__k{font-size:11px;letter-spacing:.14em;color:#8696a0;margin:0 0 12px}
+.after__sign{font-family:var(--serif);font-size:19px;color:#9fd8c8;margin:0 0 6px}
+.after__n{font-size:11.5px;color:#6f8088;margin:0 0 14px}
+.again{font-size:12px;color:#9fd8c8;border:1px solid rgba(159,216,200,.35);padding:9px 18px;border-radius:999px}
+
+.end{margin-top:22px;padding:26px 20px 24px;border-radius:18px;background:linear-gradient(180deg,#11232a,#0b171c);border:1px solid rgba(159,216,200,.16);text-align:center}
+.end__k{font-size:11px;letter-spacing:.18em;color:#9fd8c8;margin:0 0 12px}
+.end__t{font-family:var(--serif);font-size:25px;line-height:1.45;margin:0 0 12px;color:#f4f8f7}
+.end__p{font-size:14px;line-height:1.95;color:#b9c8cc;margin:0 0 16px}
+.end__sign{font-family:var(--serif);font-size:19px;color:#9fd8c8;margin:0}
+.demo-note{font-size:11.5px;line-height:1.8;color:#6f8088;text-align:center;margin:24px 8px 0}
+.foot{text-align:center;margin:34px 0 0}
+.foot__mark{font-family:var(--serif);font-size:22px;color:#e6dcc9;margin:0 0 6px}
+.foot__mark span{font-family:'Cairo',sans-serif;font-size:11px;letter-spacing:.3em;color:#6f8088}
+.foot__line{font-size:11px;color:#6f8088;margin:0}

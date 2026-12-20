@@ -1,0 +1,58 @@
+:root{
+  --bg:#f2f4ea;
+  --ink:#22301f;
+  --dim:#6d7d64;
+  --sans:'Tajawal',system-ui,sans-serif;
+  --serif:'El Messiri',serif;
+}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh}
+.page{max-width:430px;margin:0 auto;padding:46px 16px 100px}
+.head{text-align:center;margin-bottom:18px}
+.head__kicker{font-size:11.5px;letter-spacing:.16em;color:#8b9a82;margin:0 0 12px}
+.head__title{font-family:var(--serif);font-weight:600;font-size:44px;line-height:1;margin:0 0 12px;color:#22301f}
+.head__lead{font-size:14px;line-height:1.9;color:var(--dim);margin:0}
+
+/* ---------- الجنينة ---------- */
+.park{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 20px 44px rgba(60,80,40,.2);
+  --sky1:#cfe6f2;--sky2:#eef7dd;--grass:#a8c98a;--grass2:#8bb46c;--leaf:#7fb069;--leaf2:#5f9450;--trunk:#8a6a4a}
+.park svg{display:block;width:100%;height:auto}
+.park .leafg{transition:fill .5s ease}
+.park .grass{transition:fill .5s ease}
+.park .skyline{transition:fill .5s ease}
+.leaves{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.leaves i{position:absolute;top:-14px;width:9px;height:7px;border-radius:60% 40% 55% 45%;background:var(--leaf2);opacity:.9;animation:fall linear infinite}
+.leaves i:nth-child(1){right:18%;animation-duration:9s;animation-delay:-1s}
+.leaves i:nth-child(2){right:30%;animation-duration:12s;animation-delay:-4s}
+.leaves i:nth-child(3){right:44%;animation-duration:10s;animation-delay:-7s}
+.leaves i:nth-child(4){right:58%;animation-duration:13s;animation-delay:-2s}
+.leaves i:nth-child(5){right:70%;animation-duration:11s;animation-delay:-6s}
+.leaves i:nth-child(6){right:82%;animation-duration:14s;animation-delay:-9s}
+.leaves i:nth-child(7){right:24%;animation-duration:15s;animation-delay:-11s}
+.leaves i:nth-child(8){right:64%;animation-duration:16s;animation-delay:-13s}
+@keyframes fall{0%{transform:translateY(-10px) rotate(0)}100%{transform:translateY(400px) rotate(320deg)}}
+.seasonlabel{position:absolute;top:12px;left:14px;font-family:var(--serif);font-size:15px;color:#33422c;background:rgba(255,255,255,.72);padding:5px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+
+/* ---------- الفصول ---------- */
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0 0}
+.szn{padding:11px 4px 10px;border-radius:12px;background:#fffdf6;border:1px solid #dfe6d3;font-size:12px;color:#5d6d54;transition:.3s}
+.szn b{display:block;font-family:var(--serif);font-size:15px;color:#2d3d28;margin-bottom:2px}
+.szn[aria-pressed="true"]{background:linear-gradient(180deg,#eaf3dc,#dbeac6);border-color:#b9d29a;box-shadow:0 8px 18px rgba(90,120,60,.18)}
+
+.panel{margin:12px 0 0;padding:19px 18px;border-radius:16px;background:#fffdf6;box-shadow:0 10px 24px rgba(90,120,60,.1)}
+.panel[hidden]{display:none}
+.panel__k{font-size:11px;letter-spacing:.14em;color:#8b9a82;margin:0 0 8px}
+.panel__t{font-family:var(--serif);font-size:24px;line-height:1.35;margin:0 0 9px;color:#26331f}
+.panel__p{font-size:14px;line-height:1.95;color:#5d6d54;margin:0}
+.panel img{width:100%;border-radius:12px;margin-top:14px;aspect-ratio:4/3;object-fit:cover}
+
+.end{margin-top:18px;padding:26px 20px 24px;border-radius:18px;background:linear-gradient(180deg,#2c3b26,#1d2719);color:#eef3e4;text-align:center}
+.end__k{font-size:11px;letter-spacing:.18em;color:#b9d29a;margin:0 0 12px}
+.end__t{font-family:var(--serif);font-size:25px;line-height:1.45;margin:0 0 12px;color:#f5f9ec}
+.end__p{font-size:14px;line-height:1.95;color:#c8d6bb;margin:0 0 16px}
+.end__sign{font-family:var(--serif);font-size:19px;color:#b9d29a;margin:0}
+.demo-note{font-size:11.5px;line-height:1.8;color:#8b9a82;text-align:center;margin:24px 8px 0}
+.foot{text-align:center;margin:34px 0 0}
+.foot__mark{font-family:var(--serif);font-size:22px;color:#3a4a33;margin:0 0 6px}
+.foot__mark span{font-family:'Tajawal',sans-serif;font-size:11px;letter-spacing:.3em;color:#8b9a82}
+.foot__line{font-size:11px;color:#8b9a82;margin:0}

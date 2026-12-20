@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f4ea">
+<title>الجنينة — نسخة تجريبية | سرّ</title>
+<meta name="description" content="قالب «الجنينة» من سرّ: مقعد في جنينة، وأربع فصول بتتغير حواليه، وكل فصل ليه حكاية. دي نسخة تجريبية.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f2f4ea'/%3E%3Ccircle cx='12' cy='12' r='6' fill='%237fb069'/%3E%3Crect x='11' y='17' width='2.6' height='9' fill='%238a6a4a'/%3E%3Crect x='18' y='20' width='10' height='2.6' rx='1' fill='%23a87c4f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="common.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<div class="demo-badge">نسخة تجريبية</div>
+
+<button class="player" id="player" type="button" aria-pressed="false">
+  <span class="player__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span id="plabel">شغّل الأغنية</span>
+</button>
+<audio id="audio" src="audio/song.mp3" loop preload="none"></audio>
+
+<a class="wa-float" href="https://wa.me/201125516289?text=%D8%B4%D9%81%D8%AA%20%D8%B3%D8%AA%D8%A7%D9%8A%D9%84%20%C2%AB%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%86%D8%A9%C2%BB%20%D8%B9%D9%84%D9%89%20%D8%B3%D8%B1%D9%91%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A%D9%8A%D9%87" target="_blank" rel="noopener" aria-label="اطلب ستايل الجنينة على واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.8 9.8 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2Zm0 17.96a8.1 8.1 0 0 1-4.14-1.13l-.3-.18-3.08.8.83-3-.19-.31a8.1 8.1 0 0 1-1.24-4.3c0-4.5 3.66-8.16 8.16-8.16 2.18 0 4.22.85 5.76 2.39a8.1 8.1 0 0 1 2.39 5.77c0 4.5-3.66 8.12-8.19 8.12Zm4.5-6.09c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.55.13-.16.24-.63.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.24-.86.84-.86 2.04 0 1.2.88 2.36 1 2.52.12.16 1.72 2.63 4.16 3.69.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.46-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.29Z"/></svg>
+</a>
+
+<main class="page">
+
+  <header class="head">
+    <p class="head__kicker">من شهد لمحمد</p>
+    <h1 class="head__title">الجنينة</h1>
+    <p class="head__lead">جنينة صغيرة في آخر الشارع.<br>بنقعد على نفس المقعد، والدنيا بتتغير حوالينا.</p>
+  </header>
+
+  <section class="park" id="park">
+    <svg viewBox="0 0 390 400" role="img" aria-label="جنينة فيها شجرة ومقعد خشب، والفصول بتتغير حواليهم">
+  <defs>
+    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+    <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--grass)"/><stop offset="1" stop-color="var(--grass2)"/></linearGradient>
+  </defs>
+  <rect width="390" height="400" fill="url(#sk)"/>
+  <circle cx="318" cy="64" r="26" fill="#fff8d8" opacity=".55"/>
+  <circle cx="318" cy="64" r="16" fill="#fffdf0" opacity=".8"/>
+  <path d="M0 250 q90 -26 195 -18 q105 8 195 26 v142 H0 z" fill="url(#gr)"/>
+  <path d="M0 300 q120 -18 210 -6 q90 12 180 4 v102 H0 z" fill="var(--grass2)" opacity=".55"/>
+  <!-- ممشى -->
+  <path d="M40 400 q30 -60 110 -84 q70 -20 120 -52" stroke="#e8e0c8" stroke-width="26" fill="none" opacity=".55" stroke-linecap="round"/>
+  <!-- الشجرة -->
+  <path d="M118 306 q6 -60 4 -96 h22 q-4 42 6 96 z" fill="var(--trunk)"/>
+  <path d="M136 214 q-24 -14 -40 -6" stroke="var(--trunk)" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M140 222 q26 -16 42 -8" stroke="var(--trunk)" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <ellipse class="leafg" cx="104" cy="176" rx="46" ry="38" fill="var(--leaf)" opacity=".95"/>
+  <ellipse class="leafg" cx="166" cy="168" rx="52" ry="42" fill="var(--leaf)"/>
+  <ellipse class="leafg" cx="136" cy="140" rx="44" ry="36" fill="var(--leaf2)"/>
+  <ellipse class="leafg" cx="196" cy="204" rx="34" ry="26" fill="var(--leaf2)" opacity=".9"/>
+  <!-- المقعد -->
+  <g>
+    <rect x="238" y="250" width="112" height="10" rx="4" fill="#a87c4f"/>
+    <rect x="238" y="264" width="112" height="9" rx="4" fill="#9a6f45"/>
+    <rect x="236" y="214" width="9" height="66" rx="4" fill="#7d5735"/>
+    <rect x="343" y="214" width="9" height="66" rx="4" fill="#7d5735"/>
+    <rect x="236" y="214" width="116" height="9" rx="4" fill="#a87c4f"/>
+    <rect x="236" y="228" width="116" height="8" rx="4" fill="#b0855a"/>
+    <rect x="243" y="273" width="7" height="26" rx="3" fill="#6b4a2e"/>
+    <rect x="338" y="273" width="7" height="26" rx="3" fill="#6b4a2e"/>
+    <path d="M288 250 q0 -8 0 -8" stroke="#7d5735" stroke-width="2"/>
+  </g>
+  <!-- عشب صغير -->
+  <g stroke="var(--leaf2)" stroke-width="2.4" stroke-linecap="round" opacity=".75">
+    <path d="M52 366 q4 -12 0 -18M60 368 q6 -10 10 -14M30 372 q-2 -10 -8 -14"/>
+    <path d="M330 356 q4 -12 0 -18M338 358 q6 -10 10 -14"/>
+  </g>
+</svg>
+    <div class="leaves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="seasonlabel" id="slabel">ربيع</p>
+  </section>
+
+  <div class="seasons" role="group" aria-label="الفصول">
+    <button class="szn" type="button" aria-pressed="true" data-i="0"><b>ربيع</b>بداية</button>
+    <button class="szn" type="button" aria-pressed="false" data-i="1"><b>صيف</b>حر</button>
+    <button class="szn" type="button" aria-pressed="false" data-i="2"><b>خريف</b>ورق</button>
+    <button class="szn" type="button" aria-pressed="false" data-i="3"><b>شتا</b>جاكت</button>
+  </div>
+
+  <section class="panel" id="p0">
+    <p class="panel__k">الفصل الأول</p>
+    <h2 class="panel__t">المقعد اللي فيه شق</h2>
+    <p class="panel__p">أول مرة قعدنا هنا، انت قلت لي إن المقعد ده فيه شق في النص. قلت لك الشق ده بتاعي، وضحكت. لحد دلوقتي بقعد على الناحية دي بالظبط.</p>
+  </section>
+  <section class="panel" id="p1" hidden>
+    <p class="panel__k">الفصل التاني</p>
+    <h2 class="panel__t">الحر والآيس كريم</h2>
+    <p class="panel__p">الصيف هنا مش بيرحم. كنت بتحط إيدك على وشي عشان الشمس، وأنا بضحك وأنا بتعرق، والآيس كريم بيسيح في إيدينا الاتنين.</p>
+  </section>
+  <section class="panel" id="p2" hidden>
+    <p class="panel__k">الفصل التالت</p>
+    <h2 class="panel__t">ورق بيقع</h2>
+    <p class="panel__p">الورق بيقع على المقعد، وانت بتشيله بإيدك وترميه في السلة اللي بعيدة. أنا بحب أشوفك بتعمل حاجات صغيرة زي دي.</p>
+  </section>
+  <section class="panel" id="p3" hidden>
+    <p class="panel__k">الفصل الرابع</p>
+    <h2 class="panel__t">جاكت واحد</h2>
+    <p class="panel__p">في الشتا بنقعد نص ساعة بس، وبنشيل جاكت واحد بينا. أنا بحب الشتا عشان كده، مش عشان البرد.</p><img src="img/memory-14.jpg" alt="صورة من الجنينة">
+  </section>
+
+  <section class="end">
+    <p class="end__k">آخر حاجة</p>
+    <h2 class="end__t">المقعد لسه هناك</h2>
+    <p class="end__p">مهما الفصول اتغيرت، أنا هعرف المقعد ده من الشق اللي فيه. وهعرف إنك هتيجي تقعد جنبي عليه.</p>
+    <p class="end__sign">— حبيبتك</p>
+  </section>
+
+  <p class="demo-note">دي نسخة تجريبية من قالب «الجنينة». في نسختك بتتغير الفصول الأربعة والكلام والصور، والشكل بيفضل زي ما هو.</p>
+
+  <footer class="foot">
+    <p class="foot__mark">سرّ <span>SIRR</span></p>
+    <p class="foot__line">هدايا على لينك · مصر</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var park = document.getElementById('park');
+  var label = document.getElementById('slabel');
+  var szns = [].slice.call(document.querySelectorAll('.szn'));
+  var panels = [].slice.call(document.querySelectorAll('.panel'));
+
+  var P = [
+    {sky1:'#cfe6f2', sky2:'#eef7dd', grass:'#a8c98a', grass2:'#8bb46c', leaf:'#8cc06f', leaf2:'#6aa353', trunk:'#8a6a4a', n:'ربيع'},
+    {sky1:'#bfe0f5', sky2:'#f6f4d9', grass:'#b6cf8c', grass2:'#93b268', leaf:'#4f8f45', leaf2:'#3d7437', trunk:'#7d5f42', n:'صيف'},
+    {sky1:'#f3d9bb', sky2:'#f8ecd6', grass:'#c3bb84', grass2:'#a99e6d', leaf:'#d98b3f', leaf2:'#b5672b', trunk:'#7a5b3e', n:'خريف'},
+    {sky1:'#cfd9e2', sky2:'#e8eef2', grass:'#9fb59c', grass2:'#86a084', leaf:'#9aa98c', leaf2:'#7d8f74', trunk:'#6b5340', n:'شتا'}
+  ];
+
+  function apply(i) {
+    var p = P[i];
+    ['sky1','sky2','grass','grass2','leaf','leaf2','trunk'].forEach(function (k) {
+      park.style.setProperty('--' + k, p[k]);
+    });
+    label.textContent = p.n;
+    szns.forEach(function (s, j) { s.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+    panels.forEach(function (p2, j) { p2.hidden = j !== i; });
+  }
+
+  szns.forEach(function (b, i) { b.addEventListener('click', function () { apply(i); }); });
+  apply(0);
+
+  var audio = document.getElementById('audio');
+  var player = document.getElementById('player');
+  var plabel = document.getElementById('plabel');
+  player.addEventListener('click', function () {
+    if (audio.paused) {
+      audio.play().then(function () {
+        player.setAttribute('aria-pressed', 'true');
+        plabel.textContent = 'اقفل الأغنية';
+      }).catch(function () {});
+    } else {
+      audio.pause();
+      player.setAttribute('aria-pressed', 'false');
+      plabel.textContent = 'شغّل الأغنية';
+    }
+  });
+})();
+</script>
+</body>
+</html>

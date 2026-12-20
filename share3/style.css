@@ -1,0 +1,58 @@
+:root{
+  --bg:#080b11;
+  --ink:#e9eff7;
+  --dim:#8c9cb0;
+  --lamp:#ffcb84;
+  --line:rgba(255,255,255,.09);
+  --sans:'Cairo',system-ui,sans-serif;
+  --sign:'Aref Ruqaa','El Messiri',serif;
+}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh}
+.page{max-width:430px;margin:0 auto;padding:46px 16px 100px}
+
+/* ---------- العنوان ---------- */
+.head{text-align:center;margin-bottom:22px}
+.head__kicker{font-size:11.5px;letter-spacing:.16em;color:var(--dim);margin:0 0 12px}
+.head__title{font-family:var(--sign);font-weight:700;font-size:46px;line-height:1;margin:0 0 14px;color:#f7ead4;text-shadow:0 0 26px rgba(255,190,110,.28)}
+.head__lead{font-size:14px;line-height:1.9;color:var(--dim);margin:0}
+
+/* ---------- الشارع ---------- */
+.street{position:relative;margin:0 -4px 6px;border-radius:20px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px var(--line)}
+.street__svg{display:block;width:100%;height:auto}
+.street__hint{position:absolute;inset-inline:0;bottom:9px;text-align:center;font-size:10.5px;letter-spacing:.05em;color:rgba(255,255,255,.5);margin:0;transition:opacity .5s}
+.street.done .street__hint{opacity:0}
+.lamp .head-glow{opacity:0;transition:opacity .7s ease}
+.lamp .pool{opacity:0;transition:opacity .7s ease}
+.lamp .cone{opacity:0;transition:opacity .7s ease}
+.lamp .bulb{fill:#2c3340;transition:fill .7s ease}
+.lamp.lit .head-glow{opacity:1}
+.lamp.lit .pool{opacity:1}
+.lamp.lit .cone{opacity:1}
+.lamp.lit .bulb{fill:#ffd79a}
+
+/* ---------- المحطات ---------- */
+.stops{list-style:none;margin:26px 0 0;padding:0}
+.stop{position:relative;padding:0 0 0 0;margin:0 0 26px;opacity:.34;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.stop.in{opacity:1;transform:none}
+.stop__k{display:flex;align-items:center;gap:9px;margin:0 0 7px;font-size:11px;letter-spacing:.12em;color:var(--lamp)}
+.stop__k i{display:block;width:7px;height:7px;border-radius:50%;background:#3a4452;box-shadow:0 0 0 4px rgba(255,203,132,.06)}
+.stop.in .stop__k i{background:var(--lamp);box-shadow:0 0 12px 3px rgba(255,203,132,.45)}
+.stop__t{font-family:var(--sign);font-weight:700;font-size:24px;line-height:1.35;margin:0 0 9px;color:#f3e6d2}
+.stop__p{font-size:14px;line-height:1.95;color:#c3cfdd;margin:0}
+.stop__ph{margin:14px 0 0;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.stop__ph img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;filter:saturate(.92) brightness(.94)}
+.stop__ph figcaption{font-size:11px;color:var(--dim);padding:8px 10px 9px;background:#0d121a;border-top:1px solid var(--line)}
+
+/* ---------- الوصول ---------- */
+.end{margin-top:8px;padding:26px 18px 24px;border-radius:18px;background:linear-gradient(180deg,#131a24,#0c1118);border:1px solid var(--line);text-align:center}
+.end__k{font-size:11px;letter-spacing:.18em;color:var(--lamp);margin:0 0 12px}
+.end__t{font-family:var(--sign);font-weight:700;font-size:27px;line-height:1.4;margin:0 0 12px;color:#f7ead4}
+.end__p{font-size:14px;line-height:1.95;color:#bcc9d7;margin:0 0 16px}
+.end__sign{font-family:var(--sign);font-size:19px;color:#f0c894;margin:0}
+.demo-note{font-size:11.5px;line-height:1.8;color:#6f7f92;text-align:center;margin:24px 8px 0}
+.foot{text-align:center;margin:34px 0 0}
+.foot__mark{font-family:var(--sign);font-size:22px;color:#e8dcc6;margin:0 0 6px}
+.foot__mark span{font-family:'Cairo',sans-serif;font-size:11px;letter-spacing:.3em;color:#7d8b9c}
+.foot__line{font-size:11px;color:#61707f;margin:0}
+@media (prefers-reduced-motion:reduce){.stop{transform:none!important}}

@@ -1,0 +1,77 @@
+:root{
+  --bg:#0d1117;
+  --ink:#eef1f5;
+  --dim:#93a1b1;
+  --gold:#c9a86a;
+  --door:#3b2a20;
+  --sans:'Cairo',system-ui,sans-serif;
+  --serif:'El Messiri',serif;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(120% 70% at 50% 0%,#1a2029 0%,#0d1117 60%,#080a0e 100%);color:var(--ink);font-family:var(--sans);min-height:100vh}
+.page{max-width:430px;margin:0 auto;padding:46px 16px 100px}
+.head{text-align:center;margin-bottom:18px}
+.head__kicker{font-size:11.5px;letter-spacing:.16em;color:var(--dim);margin:0 0 12px}
+.head__title{font-family:var(--serif);font-weight:600;font-size:42px;line-height:1;margin:0 0 12px;color:#f4f0e6}
+.head__lead{font-size:14px;line-height:1.9;color:var(--dim);margin:0}
+
+/* ---------- الكارت ---------- */
+.card{position:relative;border-radius:18px;padding:18px 18px 16px;background:linear-gradient(150deg,#1b2430,#121820 60%,#0f141b);border:1px solid rgba(201,168,106,.28);box-shadow:0 22px 44px rgba(0,0,0,.55);overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.07),transparent 42%);pointer-events:none}
+.card__top{display:flex;justify-content:space-between;align-items:flex-start}
+.card__brand{font-family:var(--serif);font-size:19px;margin:0;color:#f0e6d2}
+.card__brand span{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.24em;color:#8a8172;margin-top:4px}
+.card__chip{width:34px;height:26px;border-radius:5px;background:linear-gradient(140deg,#e6cf9a,#b9995d);position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.card__chip::before{content:"";position:absolute;inset:5px 6px;border:1px solid rgba(80,60,20,.5);border-radius:2px}
+.card__room{margin:16px 0 0;display:flex;justify-content:space-between;align-items:flex-end}
+.card__room b{font-family:var(--serif);font-size:40px;line-height:1;color:#f7efe0;letter-spacing:.02em}
+.card__room span{font-size:10px;letter-spacing:.2em;color:#8a8172;display:block;margin-bottom:5px}
+.card__rows{display:flex;gap:16px;margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(201,168,106,.18)}
+.card__rows div{font-size:9.5px;letter-spacing:.1em;color:#8a8172}
+.card__rows b{display:block;font-size:12.5px;letter-spacing:0;color:#dfd6c4;margin-top:4px;font-weight:600}
+.card__led{position:absolute;left:16px;bottom:16px;width:9px;height:9px;border-radius:50%;background:#3a434f;transition:.4s}
+.card.on .card__led{background:#5ce08a;box-shadow:0 0 12px 3px rgba(92,224,138,.55)}
+.card__stripe{position:absolute;left:0;right:0;top:0;height:0}
+
+/* ---------- الباب ---------- */
+.doorwrap{perspective:1100px;margin:18px 0 0}
+.door{position:relative;height:330px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#20262f,#141a21);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.door__room{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 30%,#3a2a1c 0%,#1b1310 70%,#120c0a 100%);display:grid;place-items:center;text-align:center;padding:20px}
+.door__room p{font-family:var(--serif);font-size:20px;color:#f3e4c9;margin:0;line-height:1.6;opacity:0;transition:opacity .5s .5s}
+.door.open .door__room p{opacity:1}
+.leaf{position:absolute;inset:0;transform-origin:right center;transition:transform 1s cubic-bezier(.3,.9,.2,1);background:linear-gradient(100deg,#4a3325,#3b2a20 40%,#2e211a);box-shadow:inset -14px 0 26px rgba(0,0,0,.5),inset 6px 0 12px rgba(255,220,180,.08);backface-visibility:hidden}
+.door.open .leaf{transform:rotateY(-96deg)}
+.leaf__panel{position:absolute;border:1px solid rgba(255,225,190,.14);border-radius:6px;background:linear-gradient(180deg,rgba(255,225,190,.05),rgba(0,0,0,.06))}
+.leaf__panel--a{inset:26px 26px 172px 26px}
+.leaf__panel--b{inset:172px 26px 26px 26px}
+.leaf__plate{position:absolute;top:96px;right:50%;transform:translateX(50%);text-align:center}
+.leaf__plate b{display:block;font-family:var(--serif);font-size:26px;color:#e8d6ae}
+.leaf__plate span{display:block;font-size:9px;letter-spacing:.22em;color:#b39d78;margin-top:3px}
+.leaf__handle{position:absolute;top:150px;left:34px;width:14px;height:52px;border-radius:7px;background:linear-gradient(180deg,#e3c58c,#a8863f);box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.leaf__slot{position:absolute;top:120px;left:56px;width:26px;height:8px;border-radius:4px;background:#120d09;box-shadow:inset 0 0 0 1px rgba(255,220,180,.15)}
+.leaf__slot i{position:absolute;inset:2px 3px;border-radius:3px;background:#1d1510;display:block}
+.door__hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:10.5px;color:#8f8b82;margin:0}
+.door.open .door__hint{opacity:0}
+
+.tap{margin:14px 0 0;width:100%;padding:15px 18px;border-radius:14px;background:linear-gradient(180deg,#e2c793,#b8924f);color:#221a12;font-size:14px;font-weight:700;box-shadow:0 14px 28px rgba(201,168,106,.22)}
+.tap[hidden]{display:none}
+
+/* ---------- الأوضة ---------- */
+.room{margin:22px 0 0}
+.room[hidden]{display:none}
+.room__k{font-size:11px;letter-spacing:.18em;color:var(--gold);margin:0 0 12px;text-align:center}
+.item{margin:0 0 10px;padding:16px 16px 15px;border-radius:14px;background:#141a22;border:1px solid rgba(201,168,106,.14)}
+.item__t{font-family:var(--serif);font-size:21px;margin:0 0 8px;color:#f2e8d6}
+.item__p{font-size:13.5px;line-height:1.95;color:#b6c2cf;margin:0}
+.item img{width:100%;border-radius:10px;margin-top:12px;aspect-ratio:4/3;object-fit:cover}
+
+.end{margin-top:14px;padding:26px 20px 24px;border-radius:16px;background:linear-gradient(180deg,#1b222c,#111720);border:1px solid rgba(201,168,106,.2);text-align:center}
+.end__k{font-size:11px;letter-spacing:.18em;color:var(--gold);margin:0 0 12px}
+.end__t{font-family:var(--serif);font-size:25px;line-height:1.45;margin:0 0 12px;color:#f8f1e3}
+.end__p{font-size:14px;line-height:1.95;color:#b8c4d1;margin:0 0 16px}
+.end__sign{font-family:var(--serif);font-size:19px;color:var(--gold);margin:0}
+.demo-note{font-size:11.5px;line-height:1.8;color:#75818f;text-align:center;margin:24px 8px 0}
+.foot{text-align:center;margin:34px 0 0}
+.foot__mark{font-family:var(--serif);font-size:22px;color:#e6dcc9;margin:0 0 6px}
+.foot__mark span{font-family:'Cairo',sans-serif;font-size:11px;letter-spacing:.3em;color:#75818f}
+.foot__line{font-size:11px;color:#75818f;margin:0}

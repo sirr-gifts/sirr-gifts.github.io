@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<title>كارت الغرفة — نسخة تجريبية | سرّ</title>
+<meta name="description" content="قالب «كارت الغرفة» من سرّ: كارت فندق بيعدّي على الباب، والباب بيفتح على أوضة فيها حكاياتكم. دي نسخة تجريبية.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1117'/%3E%3Crect x='6' y='10' width='20' height='13' rx='2.4' fill='%231b2430' stroke='%23c9a86a'/%3E%3Crect x='9' y='14' width='6' height='4' rx='1' fill='%23c9a86a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../fonts.css?v=1">
+<link rel="stylesheet" href="../common.css?v=1">
+<link rel="stylesheet" href="../style.css?v=1">
+</head>
+<body>
+
+<div class="demo-badge">نسخة تجريبية</div>
+
+<button class="player" id="player" type="button" aria-pressed="false">
+  <span class="player__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span id="plabel">شغّل الأغنية</span>
+</button>
+<audio id="audio" src="../audio/song.mp3" loop preload="none"></audio>
+
+<a class="wa-float" href="https://wa.me/201125516289?text=%D8%B4%D9%81%D8%AA%20%D8%B3%D8%AA%D8%A7%D9%8A%D9%84%20%C2%AB%D9%83%D8%A7%D8%B1%D8%AA%20%D8%A7%D9%84%D8%BA%D8%B1%D9%81%D8%A9%C2%BB%20%D8%B9%D9%84%D9%89%20%D8%B3%D8%B1%D9%91%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%B2%D9%8A%D9%8A%D9%87" target="_blank" rel="noopener" aria-label="اطلب ستايل كارت الغرفة على واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.8 9.8 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2Zm0 17.96a8.1 8.1 0 0 1-4.14-1.13l-.3-.18-3.08.8.83-3-.19-.31a8.1 8.1 0 0 1-1.24-4.3c0-4.5 3.66-8.16 8.16-8.16 2.18 0 4.22.85 5.76 2.39a8.1 8.1 0 0 1 2.39 5.77c0 4.5-3.66 8.12-8.19 8.12Zm4.5-6.09c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.55.13-.16.24-.63.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.24-.86.84-.86 2.04 0 1.2.88 2.36 1 2.52.12.16 1.72 2.63 4.16 3.69.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.46-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.29Z"/></svg>
+</a>
+
+<main class="page">
+
+  <header class="head">
+    <p class="head__kicker">من محمد لشهد</p>
+    <h1 class="head__title">كارت الغرفة</h1>
+    <p class="head__lead">حجزت لنا أوضة.<br>الكارت في إيدي، وأنا واقف على الباب.</p>
+  </header>
+
+  <section class="card" id="card">
+    <div class="card__top">
+      <p class="card__brand">فندق سرّ<span>SIRR HOTEL · القاهرة</span></p>
+      <div class="card__chip" aria-hidden="true"></div>
+    </div>
+    <div class="card__room">
+      <div><span>الغرفة</span><b>707</b></div>
+      <div><span>الضيوف</span><b>اتنين</b></div>
+    </div>
+    <div class="card__rows">
+      <div>الوصول<b>أول يوم شفتك</b></div>
+      <div>المغادرة<b>مش عايزين</b></div>
+      <div>الطابق<b>السابع</b></div>
+    </div>
+    <span class="card__led" aria-hidden="true"></span>
+  </section>
+
+  <div class="doorwrap">
+    <div class="door" id="door">
+      <div class="door__room"><p>أهلاً بيكِ في أوضتنا.<br>محدش بيدخل هنا غيرنا.</p></div>
+      <div class="leaf">
+        <div class="leaf__panel leaf__panel--a"></div>
+        <div class="leaf__panel leaf__panel--b"></div>
+        <div class="leaf__plate"><b>707</b><span>DO NOT DISTURB</span></div>
+        <div class="leaf__slot"><i></i></div>
+        <div class="leaf__handle"></div>
+      </div>
+      <p class="door__hint">الباب مقفول · قرّب الكارت</p>
+    </div>
+  </div>
+
+  <button class="tap" id="tap" type="button">قرّب الكارت من الباب</button>
+
+  <section class="room" id="room" hidden>
+    <p class="room__k">جوه الأوضة</p>
+    <article class="item">
+      <h2 class="item__t">أول حاجة: النور</h2>
+      <p class="item__p">فتحت الباب قبلك وشلت الشنطة، وانتِ قلتِ إن الأوضة صغيرة. قلتلك الصغير أحلى، لأني ببقى جنبك في خطوتين.</p>
+    </article>
+    <article class="item">
+      <h2 class="item__t">الشباك</h2>
+      <p class="item__p">فتحتِ الشباك والستارة اتحركت، وأنا بصيت عليك من ورا الستارة وانتِ مش واخدة بالك. لحظة صغيرة، بس أنا فاكرها أكتر من الرحلة كلها.</p><img src="../img/memory-15.jpg" alt="صورة من الأوضة">
+    </article>
+    <article class="item">
+      <h2 class="item__t">السرير</h2>
+      <p class="item__p">سرير واحد. قلتلك أنا هنام على الكرسي، وانتِ ضحكتي وقلتِ لا. أنا نمت على الطرف، وصحيت في النص.</p>
+    </article>
+    <article class="item">
+      <h2 class="item__t">التليفزيون</h2>
+      <p class="item__p">شغلنا حاجة ومحدش بص عليها. صوت التليفزيون بقى صوت خلفية لحكايتنا، ولحد دلوقتي لما أسمعه بفتكر الأوضة.</p>
+    </article>
+    <section class="end">
+      <p class="end__k">المغادرة</p>
+      <h2 class="end__t">مش عايزين نسيب الأوضة</h2>
+      <p class="end__p">بس الحقيقة إن الأوضة دي مش مكان. الأوضة دي أي مكان بتقعدي فيه جنبي، حتى لو أوضتنا.</p>
+      <p class="end__sign">— حبيبك</p>
+    </section>
+  </section>
+
+  <p class="demo-note">دي نسخة تجريبية من قالب «كارت الغرفة». في نسختك بتتغير الغرفة والوصول والمغادرة والأربع حاجات اللي جوه، والشكل بيفضل زي ما هو.</p>
+
+  <footer class="foot">
+    <p class="foot__mark">سرّ <span>SIRR</span></p>
+    <p class="foot__line">هدايا على لينك · مصر</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var card = document.getElementById('card');
+  var door = document.getElementById('door');
+  var tap = document.getElementById('tap');
+  var room = document.getElementById('room');
+
+  tap.addEventListener('click', function () {
+    card.classList.add('on');
+    setTimeout(function () { door.classList.add('open'); }, 420);
+    setTimeout(function () {
+      room.hidden = false;
+      room.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      tap.hidden = true;
+    }, 1350);
+  });
+
+  var audio = document.getElementById('audio');
+  var player = document.getElementById('player');
+  var plabel = document.getElementById('plabel');
+  player.addEventListener('click', function () {
+    if (audio.paused) {
+      audio.play().then(function () {
+        player.setAttribute('aria-pressed', 'true');
+        plabel.textContent = 'اقفل الأغنية';
+      }).catch(function () {});
+    } else {
+      audio.pause();
+      player.setAttribute('aria-pressed', 'false');
+      plabel.textContent = 'شغّل الأغنية';
+    }
+  });
+})();
+</script>
+</body>
+</html>

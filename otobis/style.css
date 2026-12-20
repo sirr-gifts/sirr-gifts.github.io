@@ -1,0 +1,62 @@
+:root{
+  --bg:#f3ecdf;
+  --paper:#fdf8ee;
+  --ink:#2e2620;
+  --dim:#7d6d5d;
+  --line:#e2d5c1;
+  --red:#b8402f;
+  --sans:'Tajawal',system-ui,sans-serif;
+  --serif:'El Messiri',serif;
+}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh}
+.page{max-width:430px;margin:0 auto;padding:46px 16px 100px}
+.head{text-align:center;margin-bottom:18px}
+.head__kicker{font-size:11.5px;letter-spacing:.16em;color:#9b8a76;margin:0 0 12px}
+.head__title{font-family:var(--serif);font-weight:600;font-size:44px;line-height:1;margin:0 0 12px;color:#2e2620}
+.head__lead{font-size:14px;line-height:1.9;color:var(--dim);margin:0}
+
+/* ---------- التذكرة ---------- */
+.ticket{position:relative;border-radius:16px;background:var(--paper);box-shadow:0 18px 38px rgba(90,60,30,.18);padding:18px 18px 16px;overflow:hidden}
+.ticket::before,.ticket::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--bg);top:96px}
+.ticket::before{left:-11px}
+.ticket::after{right:-11px}
+.ticket__top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ticket__brand{font-family:var(--serif);font-size:20px;margin:0;color:#2e2620}
+.ticket__brand span{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.18em;color:#a2917c;margin-top:4px}
+.ticket__no{text-align:left;font-size:10px;letter-spacing:.1em;color:#a2917c}
+.ticket__no b{display:block;font-family:var(--serif);font-size:22px;letter-spacing:0;color:var(--red);margin-top:2px}
+.ticket__mid{display:flex;justify-content:space-between;gap:10px;margin:16px 0 14px;padding:12px 0;border-top:1px dashed #cdbda6;border-bottom:1px dashed #cdbda6}
+.ticket__cell{font-size:10px;letter-spacing:.1em;color:#a2917c}
+.ticket__cell b{display:block;font-size:14px;letter-spacing:0;color:#2e2620;margin-top:4px;font-weight:600}
+.ticket__foot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;color:#a2917c}
+.punch{width:44px;height:44px;border-radius:50%;border:2px dashed #c9b79e;display:grid;place-items:center;font-size:9px;color:#b0a08a;transition:.4s}
+.punch.done{border:2px solid transparent;background:radial-gradient(circle at 50% 50%,#d8cbb6 0%,#b9a68c 60%,#8d7a5f 100%);box-shadow:inset 0 3px 6px rgba(0,0,0,.45);color:transparent}
+
+/* ---------- الخط ---------- */
+.route{margin:22px 0 0;position:relative;padding-right:34px}
+.route::before{content:"";position:absolute;top:8px;bottom:14px;right:13px;width:4px;border-radius:2px;background:linear-gradient(180deg,var(--red),#d99a6a 60%,#c9b79e)}
+.stop{position:relative;margin:0 0 12px;padding:14px 15px 15px;border-radius:14px;background:var(--paper);box-shadow:0 8px 20px rgba(90,60,30,.10)}
+.stop::before{content:"";position:absolute;right:-29px;top:20px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--red)}
+.stop__btn{display:block;width:100%;text-align:right}
+.stop__k{font-size:10.5px;letter-spacing:.1em;color:#a2917c;margin:0 0 5px}
+.stop__t{font-family:var(--serif);font-size:20px;line-height:1.35;margin:0;color:#2e2620}
+.stop__body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.stop.open .stop__body{max-height:340px}
+.stop__p{font-size:13.5px;line-height:1.95;color:#5f5145;margin:11px 0 0;border-top:1px solid #eee2d1;padding-top:11px}
+.stop.open::before{background:var(--red);box-shadow:0 0 0 5px rgba(184,64,47,.14)}
+
+.end{margin-top:8px;padding:26px 20px 24px;border-radius:16px;background:linear-gradient(180deg,#2e2620,#201a16);color:#f6ecdc;text-align:center}
+.end__k{font-size:11px;letter-spacing:.18em;color:#e0b98f;margin:0 0 12px}
+.end__t{font-family:var(--serif);font-size:25px;line-height:1.45;margin:0 0 12px;color:#fdf5e8}
+.end__p{font-size:14px;line-height:1.95;color:#d3c2ae;margin:0 0 16px}
+.end__sign{font-family:var(--serif);font-size:19px;color:#e0b98f;margin:0}
+.end[hidden]{display:none}
+.punchwrap{margin:16px 0 0;text-align:center}
+.punchbtn{padding:12px 22px;border-radius:999px;background:var(--red);color:#fff5ea;font-size:13px;font-weight:600;box-shadow:0 10px 22px rgba(184,64,47,.28)}
+.punchbtn[hidden]{display:none}
+.demo-note{font-size:11.5px;line-height:1.8;color:#9b8a76;text-align:center;margin:24px 8px 0}
+.foot{text-align:center;margin:34px 0 0}
+.foot__mark{font-family:var(--serif);font-size:22px;color:#4a3d31;margin:0 0 6px}
+.foot__mark span{font-family:'Tajawal',sans-serif;font-size:11px;letter-spacing:.3em;color:#a2917c}
+.foot__line{font-size:11px;color:#a2917c;margin:0}
