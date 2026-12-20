@@ -37,15 +37,15 @@
         <div class="shelf"></div>
         <div class="fridge__note">التلاجة هي الحاجة الوحيدة في البيت اللي بتفضل مليانة، حتى لما بنفتحها الساعة ٢ بالليل ومش لاقيين حاجة.</div>
       </div>
-      <button class="fridge__door" id="door" type="button" aria-expanded="false">
-        <span class="fridge__handle" aria-hidden="true"></span>
+      <div class="fridge__door" id="door">
+        <button class="fridge__handle" id="open" type="button" aria-expanded="false" aria-label="افتح باب التلاجة"></button>
         <span class="fridge__seam" aria-hidden="true"></span>
         <span class="fridge__brand" aria-hidden="true">SIRR</span>
-      </button>
-<button class="fridge__mag m1" type="button" aria-pressed="false" data-k="المغناطيس الأحمر" data-line="فاضل معلقة سكر في البرطمان. حد سابها لحد." aria-label="المغناطيس الأحمر"><svg viewBox="0 0 32 32"><path d="M16 27C8 21 3 17 3 11.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 13 3.5C29 17 24 21 16 27Z" fill="#d2564a"/></svg></button>
+        <button class="fridge__mag m1" type="button" aria-pressed="false" data-k="المغناطيس الأحمر" data-line="فاضل معلقة سكر في البرطمان. حد سابها لحد." aria-label="المغناطيس الأحمر"><svg viewBox="0 0 32 32"><path d="M16 27C8 21 3 17 3 11.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 13 3.5C29 17 24 21 16 27Z" fill="#d2564a"/></svg></button>
       <button class="fridge__mag m2" type="button" aria-pressed="false" data-k="ورقة المشتريات" data-line="لبن، بيض، جبنة، و«حاجة تحلّي اليوم». الأخيرة دي مش بتتباع." aria-label="ورقة المشتريات"><svg viewBox="0 0 32 32"><rect x="6" y="5" width="20" height="22" rx="2" fill="#fffdf4" stroke="#c9b48a"/><g stroke="#7f8a8c" stroke-width="1.6" stroke-linecap="round"><path d="M10 11h12M10 16h12M10 21h7"/></g></svg></button>
       <button class="fridge__mag m3" type="button" aria-pressed="false" data-k="الصورة القديمة" data-line="الصورة دي معلقة هنا من سنتين، ومحدش فكر يشيلها." aria-label="الصورة القديمة"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="2" fill="#f4f1e6" stroke="#c9b48a"/><circle cx="11" cy="13" r="2.6" fill="#e0b072"/><path d="M6 24l7-7 5 5 3-3 5 5z" fill="#8fb9a8"/></svg></button>
       <button class="fridge__mag m4" type="button" aria-pressed="false" data-k="ورقة صغيرة" data-line="لو قريت الورقة دي، يبقى فتحت التلاجة الساعة ٢ بالليل تاني." aria-label="ورقة صغيرة"><svg viewBox="0 0 32 32"><path d="M16 4l3.6 7.6 8.4 1-6.2 5.7 1.7 8.2L16 22.4 8.5 26.5l1.7-8.2L4 12.6l8.4-1L16 4Z" fill="#4a7fa8"/></svg></button>
+      </div>
       <span class="fridge__hint" id="hint">دوس على المغناطيس</span>
     </div>
   </section>
@@ -64,7 +64,7 @@
 <script>
 
 (function () {
-  var fridge = document.getElementById('fridge'), door = document.getElementById('door'),
+  var fridge = document.getElementById('fridge'), door = document.getElementById('open'),
       mags = [].slice.call(document.querySelectorAll('.fridge__mag')),
       pk = document.getElementById('pk'), pt = document.getElementById('pt'),
       hint = document.getElementById('hint'), end = document.getElementById('end');

@@ -14,7 +14,7 @@ body{font-family:'Cairo',system-ui,sans-serif;color:#eef2f4;min-height:100vh;ove
   background:linear-gradient(160deg,#33454f,#1d2830 60%,#131a20);box-shadow:inset 0 0 30px rgba(0,0,0,.6)}
 .words{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:22px;text-align:center}
 .words__hi{font:600 12px/1 'Cairo';letter-spacing:.3em;color:#a9bcc4}
-.words__big{font-family:'Amiri','Cairo';font-size:52px;line-height:1.1;color:#f4e2c8;text-shadow:0 2px 14px rgba(230,196,106,.35)}
+.words__big{font-family:'El Messiri','Cairo';font-weight:600;font-size:50px;line-height:1.15;color:#f6e6cc;text-shadow:0 2px 18px rgba(230,196,106,.35)}
 .words__small{font-family:'Amiri','Cairo';font-size:16px;line-height:1.7;color:#d8c6a8;max-width:230px}
 .words__sign{font-family:'Amiri','Cairo';font-size:18px;color:var(--lip);margin-top:4px}
 canvas#fog{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .8s}
