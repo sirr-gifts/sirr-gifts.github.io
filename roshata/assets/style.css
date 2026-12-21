@@ -34,4 +34,5 @@ body.rx{background:#e7f0ea radial-gradient(120% 50% at 50% 0%,#dcebe2 0%,#eef5f0
 .rx-done.on{max-height:220px;opacity:1;padding-top:12px;padding-bottom:12px}
 
 /* المحتوى بيسكرول فوق الزرار العايم، ومفيش حاجة بتدخل ركنه */
-main.rx-wrap{position:fixed;top:53px;left:14px;right:14px;bottom:92px;overflow-y:auto;overscroll-behavior:contain;margin-left:auto;margin-right:auto}
+main.rx-wrap{position:fixed;top:53px;left:14px;right:14px;bottom:92px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;margin-left:auto;margin-right:auto}
+main::-webkit-scrollbar{width:0;height:0}

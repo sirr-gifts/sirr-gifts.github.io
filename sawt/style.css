@@ -64,4 +64,5 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:10
 .foot__line{font-size:11px;color:#6f8088;margin:0}
 
 /* المحتوى بيسكرول فوق الزرار العايم، ومفيش حاجة بتدخل ركنه */
-main.page{position:fixed;top:35px;left:0;right:0;bottom:92px;overflow-y:auto;overscroll-behavior:contain;margin-left:auto;margin-right:auto}
+main.page{position:fixed;top:35px;left:0;right:0;bottom:92px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;margin-left:auto;margin-right:auto}
+main::-webkit-scrollbar{width:0;height:0}

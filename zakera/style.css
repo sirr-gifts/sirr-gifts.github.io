@@ -88,4 +88,5 @@ h1{margin:0 0 10px;font-family:var(--serif);font-weight:600;font-size:26px;line-
 .sign span{display:block;font:400 10px/1.6 var(--body);color:var(--muted);letter-spacing:.1em;margin-top:2px}
 
 /* المحتوى بيسكرول فوق الزرار العايم، ومفيش حاجة بتدخل ركنه */
-main.scene{position:fixed;top:35px;left:0;right:0;bottom:92px;overflow-y:auto;overscroll-behavior:contain;margin-left:auto;margin-right:auto}
+main.scene{position:fixed;top:35px;left:0;right:0;bottom:92px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;margin-left:auto;margin-right:auto}
+main::-webkit-scrollbar{width:0;height:0}
