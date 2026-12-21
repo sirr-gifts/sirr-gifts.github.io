@@ -3,10 +3,10 @@
    ========================================================================== */
 
 /* ---------------------------------------------------------------------------
-   رقم الواتساب — المكان الوحيد اللي الرقم بيتغيّر منه.
+   لينكات التواصل — المكان الوحيد اللي بيتغيّروا منه.
    --------------------------------------------------------------------------- */
-var WA_NUMBER = "+201125516289";
-var WA_TEXT   = "أهلاً سرّ، عايز أعرف السعر والتفاصيل";
+var IG_URL = "https://ig.me/m/sirr_gifts";
+var TT_URL = "https://www.tiktok.com/@sirr_gifts";
 
 (function () {
   /* --------------------------- نجوم الخلفية --------------------------- */
@@ -26,18 +26,9 @@ var WA_TEXT   = "أهلاً سرّ، عايز أعرف السعر والتفاص
     }
   }
 
-  /* ---------------------------- الواتساب ------------------------------ */
+  /* --------------------------- زرار التواصل --------------------------- */
   var btn = document.getElementById('wa-btn');
-  var note = document.getElementById('wa-note');
-
-  if (WA_NUMBER && WA_NUMBER.replace(/[^\d]/g, '').length >= 10) {
-    var digits = WA_NUMBER.replace(/[^\d]/g, '');
-    var href = 'https://wa.me/' + digits + '?text=' + encodeURIComponent(WA_TEXT);
-    if (btn) { btn.href = href; btn.target = '_blank'; btn.rel = 'noopener'; }
-  } else {
-    if (btn) { btn.hidden = true; }
-    if (note) { note.hidden = true; }
-  }
+  if (btn) { btn.href = IG_URL; btn.target = '_blank'; btn.rel = 'noopener'; }
 
   /* ------------------------------ البابين ------------------------------ */
   var doorsScreen = document.getElementById('doors');
