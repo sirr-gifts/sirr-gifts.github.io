@@ -1,4 +1,4 @@
-body.ws{background:#241a12 radial-gradient(120% 55% at 50% 0%,#3a2a1c 0%,#241a12 72%);font-family:'Amiri',serif;color:#2b2016;padding:28px 14px 100px;min-height:100vh}
+body.ws{background:#241a12 radial-gradient(120% 55% at 50% 0%,#3a2a1c 0%,#241a12 72%);font-family:'Amiri',serif;color:#2b2016;padding:28px 14px 116px;min-height:100vh}
 .ws-wrap{max-width:400px;margin:0 auto}
 .ws-paper{background:#f2e6cd;border-radius:3px;padding:22px 18px 22px;box-shadow:0 22px 44px rgba(0,0,0,.45);position:relative;overflow:hidden}
 .ws-paper::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle at 20% 10%,rgba(150,110,50,.07),transparent 45%),radial-gradient(circle at 80% 85%,rgba(150,110,50,.08),transparent 40%)}

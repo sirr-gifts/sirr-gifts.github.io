@@ -2,7 +2,7 @@
 *{margin:0}
 body{font-family:'Cairo',system-ui,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;
   background:radial-gradient(120% 70% at 50% 0%,#2a353d,var(--wall) 50%,var(--wall2))}
-.page{position:relative;max-width:430px;margin:0 auto;padding:24px 18px 96px}
+.page{position:relative;max-width:430px;margin:0 auto;padding:24px 18px 116px}
 .head{text-align:center;padding:2px 2px 12px}
 .head__kicker{font:600 11px/1 'Cairo';letter-spacing:.14em;color:var(--acc)}
 .head__title{font-family:'El Messiri','Cairo';font-weight:600;font-size:42px;line-height:1.06;margin:10px 0 10px}

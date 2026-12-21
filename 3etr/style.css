@@ -9,7 +9,7 @@
 }
 html{background:var(--bg)}
 body{background:radial-gradient(120% 70% at 50% 0%,#1d121a 0%,#100a10 60%,#0a060a 100%);color:var(--ink);font-family:var(--sans);min-height:100vh}
-.page{max-width:430px;margin:0 auto;padding:46px 16px 100px}
+.page{max-width:430px;margin:0 auto;padding:46px 16px 116px}
 .head{text-align:center;margin-bottom:18px}
 .head__kicker{font-size:11.5px;letter-spacing:.16em;color:var(--dim);margin:0 0 12px}
 .head__title{font-family:var(--serif);font-weight:700;font-size:48px;line-height:1;margin:0 0 14px;color:#f7ecdd}

@@ -1,4 +1,4 @@
-body.rx{background:#e7f0ea radial-gradient(120% 50% at 50% 0%,#dcebe2 0%,#eef5f0 70%);font-family:'Cairo',system-ui,sans-serif;color:#1d2b24;padding:26px 14px 100px;min-height:100vh}
+body.rx{background:#e7f0ea radial-gradient(120% 50% at 50% 0%,#dcebe2 0%,#eef5f0 70%);font-family:'Cairo',system-ui,sans-serif;color:#1d2b24;padding:26px 14px 116px;min-height:100vh}
 .rx-wrap{max-width:400px;margin:0 auto}
 .rx-sheet{background:#fff;border-radius:10px;box-shadow:0 18px 42px rgba(20,50,40,.14);padding:0 0 20px;position:relative;overflow:hidden}
 .rx-head{padding:15px 16px 12px;border-bottom:3px solid #1c6b4b;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}

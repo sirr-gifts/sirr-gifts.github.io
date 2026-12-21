@@ -1,4 +1,4 @@
-body.aq{background:#efe9dc radial-gradient(120% 50% at 50% 0%,#e6ddc9 0%,#f2ecdf 70%);font-family:'Amiri',serif;color:#2b2418;padding:26px 14px 100px;min-height:100vh}
+body.aq{background:#efe9dc radial-gradient(120% 50% at 50% 0%,#e6ddc9 0%,#f2ecdf 70%);font-family:'Amiri',serif;color:#2b2418;padding:26px 14px 116px;min-height:100vh}
 .aq-wrap{max-width:400px;margin:0 auto}
 .aq-doc{background:#fffdf7;border:1px solid #ddd2b8;border-radius:4px;padding:22px 18px 20px;box-shadow:0 18px 40px rgba(70,55,20,.14);position:relative;overflow:hidden}
 .aq-doc::before{content:'';position:absolute;inset:7px;border:1px solid rgba(140,120,70,.22);pointer-events:none}

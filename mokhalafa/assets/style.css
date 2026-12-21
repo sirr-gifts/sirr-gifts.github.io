@@ -1,4 +1,4 @@
-body.mo{background:#1b1e21 radial-gradient(120% 55% at 50% 0%,#2a2f34 0%,#1b1e21 72%);font-family:'Cairo',system-ui,sans-serif;color:#1b1e21;padding:28px 14px 100px;min-height:100vh}
+body.mo{background:#1b1e21 radial-gradient(120% 55% at 50% 0%,#2a2f34 0%,#1b1e21 72%);font-family:'Cairo',system-ui,sans-serif;color:#1b1e21;padding:28px 14px 116px;min-height:100vh}
 .mo-wrap{max-width:400px;margin:0 auto}
 .mo-sleeve{background:rgba(255,255,255,.06);border-radius:12px;padding:8px;box-shadow:0 20px 44px rgba(0,0,0,.5);position:relative}
 .mo-sleeve::after{content:'';position:absolute;inset:8px;border-radius:8px;background:linear-gradient(115deg,rgba(255,255,255,.16),rgba(255,255,255,0) 42%);pointer-events:none}

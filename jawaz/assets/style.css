@@ -1,4 +1,4 @@
-body.jw{background:#08251c radial-gradient(130% 55% at 50% 0%,#134639 0%,#08251c 72%);font-family:'Cairo',system-ui,sans-serif;color:#e9dfc6;padding:28px 14px 100px;min-height:100vh}
+body.jw{background:#08251c radial-gradient(130% 55% at 50% 0%,#134639 0%,#08251c 72%);font-family:'Cairo',system-ui,sans-serif;color:#e9dfc6;padding:28px 14px 116px;min-height:100vh}
 .jw-wrap{max-width:400px;margin:0 auto}
 .jw-book{position:relative;perspective:1500px;min-height:566px}
 .jw-page{background:#f4eddb;color:#243b31;border-radius:12px;padding:16px 15px 14px;min-height:566px;position:relative;overflow:hidden;box-shadow:0 22px 46px rgba(0,0,0,.5);opacity:0;transition:opacity .5s ease .3s}

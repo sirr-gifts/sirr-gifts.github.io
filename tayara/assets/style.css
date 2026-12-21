@@ -1,4 +1,4 @@
-body.bp{background:#e9f1f7 radial-gradient(120% 50% at 50% 0%,#dbe9f4 0%,#eef4f8 70%);font-family:'Cairo',system-ui,sans-serif;color:#12212c;padding:26px 14px 100px;min-height:100vh}
+body.bp{background:#e9f1f7 radial-gradient(120% 50% at 50% 0%,#dbe9f4 0%,#eef4f8 70%);font-family:'Cairo',system-ui,sans-serif;color:#12212c;padding:26px 14px 116px;min-height:100vh}
 .bp-wrap{max-width:400px;margin:0 auto}
 .bp-card{background:#fff;border-radius:18px;box-shadow:0 20px 44px rgba(16,40,60,.16);overflow:hidden;position:relative}
 .bp-top{background:linear-gradient(135deg,#0d3c66,#1a6ba3);color:#fff;padding:15px 16px 16px}

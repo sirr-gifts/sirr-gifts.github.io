@@ -6,7 +6,7 @@ body{font-family:'Cairo',system-ui,sans-serif;background:
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
   background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
   background-size:38px 38px;-webkit-mask-image:radial-gradient(80% 60% at 50% 20%,#000,transparent 85%);mask-image:radial-gradient(80% 60% at 50% 20%,#000,transparent 85%)}
-.page{position:relative;max-width:430px;margin:0 auto;padding:26px 18px 96px}
+.page{position:relative;max-width:430px;margin:0 auto;padding:26px 18px 116px}
 .head{text-align:center;padding:6px 4px 18px}
 .head__kicker{font:600 11px/1 'Cairo';letter-spacing:.14em;color:var(--acc);opacity:.9}
 .head__title{font-family:'El Messiri','Cairo';font-weight:600;font-size:44px;line-height:1.05;margin:10px 0 12px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
