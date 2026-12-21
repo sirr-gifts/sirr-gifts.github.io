@@ -32,3 +32,6 @@ body.rx{background:#e7f0ea radial-gradient(120% 50% at 50% 0%,#dcebe2 0%,#eef5f0
 .rx-stamp{position:static;width:88px;height:88px;border:2px solid rgba(28,107,75,.45);border-radius:50%;display:grid;place-content:center;text-align:center;color:rgba(28,107,75,.62);transform:rotate(-9deg);font:700 8.5px/1.5 'Cairo';padding:6px}
 .rx-done{margin:15px 16px 0;padding:12px 13px;border-radius:8px;background:#14523a;color:#eaf5ee;font:400 13px/1.85 'Cairo';max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .4s,padding .4s;padding-top:0;padding-bottom:0}
 .rx-done.on{max-height:220px;opacity:1;padding-top:12px;padding-bottom:12px}
+
+/* المحتوى بيسكرول فوق الزرار العايم، ومفيش حاجة بتدخل ركنه */
+main.rx-wrap{position:fixed;top:53px;left:14px;right:14px;bottom:92px;overflow-y:auto;overscroll-behavior:contain;margin-left:auto;margin-right:auto}

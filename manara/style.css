@@ -47,3 +47,6 @@ body{background:radial-gradient(120% 70% at 50% 0%,#0b1421 0%,#050a12 62%,#03060
 .foot__mark{font-family:var(--serif);font-size:22px;color:#e6dcc9;margin:0 0 6px}
 .foot__mark span{font-family:'Cairo',sans-serif;font-size:11px;letter-spacing:.3em;color:#6d8194}
 .foot__line{font-size:11px;color:#6d8194;margin:0}
+
+/* المحتوى بيسكرول فوق الزرار العايم، ومفيش حاجة بتدخل ركنه */
+main.page{position:fixed;top:35px;left:0;right:0;bottom:92px;overflow-y:auto;overscroll-behavior:contain;margin-left:auto;margin-right:auto}

@@ -23,5 +23,5 @@ body.ks{background:#e9eff4 radial-gradient(120% 50% at 50% 0%,#dde8f1 0%,#eef3f7
 .ks-bal b{display:block;font:800 17px/1.4 'Cairo';margin-top:2px}
 .ks-bal em{display:block;font:600 9.5px/1.6 'Cairo';font-style:normal;opacity:.7;margin-top:3px}
 .ks-note{margin:0 16px 16px;font:400 12px/1.85 'Cairo';color:#4a6274}
-.ks-seal{margin:0 16px 18px;display:flex;justify-content:flex-end}
+.ks-seal{margin:0 16px 18px;display:flex;justify-content:flex-start}
 .ks-seal i{font-style:normal;border:1.5px solid rgba(15,46,74,.35);color:rgba(15,46,74,.55);border-radius:50%;width:74px;height:74px;display:grid;place-content:center;text-align:center;font:700 8px/1.5 'Cairo';transform:rotate(-8deg)}
