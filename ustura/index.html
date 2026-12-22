@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12060b">
+<title>أُسْطُورَة | سرّ</title>
+<meta name="description" content="قالب «أُسْطُورَة» من سرّ: شات صغير بيتكتب لوحده على آخر يوم في السنة، وبعده قلوب، وآخر حاجة ورد — ومعاه حكاية الأساطير اللي بتقول إن اللي بيهدي ورد في ختام العام بيقول «خليكي».">
+<meta name="robots" content="noindex, follow, noarchive">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312060b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23d9b26b' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../hawas-assets/fonts/fonts.css">
+<link rel="stylesheet" href="../hawas-assets/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-badge">الصور والكلام والأسماء بتتغير ليك</div>
+
+<main class="page">
+  <header class="head">
+    <p class="kicker">هدية · أُسْطُورَة</p>
+    <h1 class="title">أُسْطُورَة</h1>
+    <p class="lead">شات صغير على آخر يوم في السنة.<br>وبعده ورد، ومعاه حكاية.</p>
+  </header>
+
+  <section class="scene" id="scene">
+    <div class="chat" id="chat">
+      <div class="chat__bar">
+        <span class="chat__av" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.4-4.7-7.4-10A4.6 4.6 0 0 1 12 8.2a4.6 4.6 0 0 1 7.4 2.8c0 5.3-7.4 10-7.4 10z"/></svg>
+        </span>
+        <span class="chat__who"><b>حبيبتي</b><i>آخر يوم في السنة</i></span>
+        <span class="chat__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+        </span>
+      </div>
+      <div class="chat__body" id="thread" aria-live="polite"></div>
+      <div class="chat__input" aria-hidden="true">
+        <span class="chat__field">رسالة</span>
+        <span class="chat__mic">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15.5a3.2 3.2 0 0 0 3.2-3.2V6.2a3.2 3.2 0 1 0-6.4 0v6.1a3.2 3.2 0 0 0 3.2 3.2z"/><path d="M18 12.3a6 6 0 0 1-12 0H4.3a7.7 7.7 0 0 0 6.9 7.6V22h1.6v-2.1a7.7 7.7 0 0 0 6.9-7.6z"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+    <div class="flash" id="flash">
+      <div class="flash__in">
+        <p class="flash__t">هتعرفي لما توصلك.</p>
+        <p class="flash__s">كل وردة بتحمل الكلام اللي مش بيتقال.</p>
+      </div>
+    </div>
+
+    <div class="roses" id="roses">
+      <svg id="roseSvg" viewBox="0 0 360 410" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <div class="roses__cap">
+        <p class="roses__legend">«تقول الأساطير: مَن أهداكِ وردًا في ختام العام،<br>يُخبركِ أن تظلّي معه للأبد.»</p>
+        <p class="roses__tag">وأنا جبتلك ورد.</p>
+      </div>
+    </div>
+
+    <div class="cue" id="cue">
+      <p class="wait" id="wait">استني الشات يخلص…</p>
+      <button class="hbtn" id="hbtn" type="button" aria-label="دوسي على القلب" hidden>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.4-4.7-7.4-10A4.6 4.6 0 0 1 12 8.2a4.6 4.6 0 0 1 7.4 2.8c0 5.3-7.4 10-7.4 10z"/></svg>
+      </button>
+      <p class="hint" id="hint" hidden><i></i> دوسي على القلب</p>
+      <button class="skip" id="skip" type="button" hidden>مش قادرة تستني؟ دوسي هنا</button>
+    </div>
+  </section>
+
+  <section class="reveal" id="reveal" hidden>
+    <div class="card">
+      <p class="card__k">اللي جوه الوردة</p>
+      <p class="letter">آخر يوم في السنة، الناس كلها بتعدّ الأيام اللي فاتت.
+أنا بعدّ حاجة واحدة: إنك تفضلي.
+
+مش عشان سنة خلصت. عشان عايز كل سنة جديدة تبدأ وأنتِ فيها.
+
+الوردة هتذبل، أنا عارف.
+بس اللي بتقوله مش بيذبل.</p>
+      <figure class="pol">
+        <img src="img/rose-night.jpg" alt="وردة في إيدك" width="360" height="480">
+        <figcaption>وردة المرة اللي فاتت</figcaption>
+      </figure>
+      <p class="sig">اللي جاب الورد</p>
+    </div>
+    <button class="btn btn--ghost" id="again" type="button">تاني من الأول</button>
+  </section>
+</main>
+
+<button class="player" id="player" type="button" aria-pressed="false">
+  <span class="player__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span id="plabel">شغّل الأغنية</span>
+</button>
+<audio id="audio" src="../hawas-assets/audio/song.mp3" loop preload="none"></audio>
+
+<div class="social">
+  <a class="ig" href="https://ig.me/m/sirr_gifts" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 5.3a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm0 7.4a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8zm5.8-7.6a1.05 1.05 0 1 1-2.1 0 1.05 1.05 0 0 1 2.1 0z"/></svg>
+    <span>ابعتلنا خاص</span>
+  </a>
+  <a class="tt" href="https://www.tiktok.com/@sirr_gifts" target="_blank" rel="noopener" aria-label="تيك توك" style="background:#111;color:#fff">
+    <svg viewBox="0 0 24 24"><path d="M12.5 0c1.3 0 2.6 0 3.9 0 .1 1.5.6 3.1 1.8 4.2 1.1 1.1 2.7 1.6 4.2 1.8v4c-1.4 0-2.9-.3-4.2-1-.6-.3-1.1-.6-1.6-.9 0 2.9 0 5.8 0 8.7-.1 1.4-.5 2.8-1.4 3.9-1.3 1.9-3.6 3.2-5.9 3.2-1.4.1-2.9-.3-4.1-1-2-1.2-3.4-3.4-3.7-5.7 0-.5 0-1 0-1.5.2-1.9 1.1-3.7 2.6-5 1.7-1.4 4-2.1 6.2-1.7 0 1.5 0 3 0 4.4-1-.3-2.2-.2-3 .4-.6.4-1.1 1-1.4 1.7-.2.5-.2 1.1-.1 1.6.2 1.6 1.8 3 3.5 2.9 1.1 0 2.2-.7 2.8-1.6.2-.3.4-.7.4-1.1.1-1.8.1-3.6.1-5.4 0-4 0-8 0-12z"/></svg>
+  </a>
+</div>
+
+<script src="../hawas-assets/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
