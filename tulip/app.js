@@ -327,110 +327,105 @@
   }
 
   /* ورق واحد = شبكة 2×2 من المثلثات، شكلها منحني */
+  var PROWS = [0, 0.16, 0.35, 0.56, 0.78, 1], PCOLS = [0, 0.26, 0.5, 0.74, 1];
+  var HALF = norm3([LIGHT[0], LIGHT[1], LIGHT[2] + 1]);
   function petalMesh(F, C, ang, o) {
     var c = Math.cos(ang), s = Math.sin(ang);
     var d = [F.u[0] * c + F.v[0] * s, F.u[1] * c + F.v[1] * s, F.u[2] * c + F.v[2] * s];
     var b = norm3(cross3(F.n, d));
     var sp = Math.sin(o.spread), cp = Math.cos(o.spread);
     var A = [d[0] * sp + F.n[0] * cp, d[1] * sp + F.n[1] * cp, d[2] * sp + F.n[2] * cp];
+    var wid = o.wid;
+    function W(u) { return (0.17 + 0.83 * Math.sin(Math.PI * Math.pow(u, o.pw || 0.55))) * wid; }
     function V(u, t) {
-      var w = (0.16 + 0.84 * Math.sin(Math.PI * Math.pow(u, o.pw || 0.55))) * o.wid;
-      var off = (t - 0.5) * 2 * w;
+      var w = W(u), off = (t - 0.5) * 2 * w;
       var bend = -o.curl * Math.pow(u, 2.2) + o.cup * w * (t - 0.5) * (t - 0.5) + (o.lift || 0) * Math.sin(Math.PI * u);
       return [C[0] + A[0] * o.len * u + b[0] * off + F.n[0] * bend,
         C[1] + A[1] * o.len * u + b[1] * off + F.n[1] * bend,
         C[2] + A[2] * o.len * u + b[2] * off + F.n[2] * bend];
     }
-    var rows = [0, 0.52, 1], cols = [0, 0.5, 1];
-    for (var i = 0; i < 2; i++) {
-      for (var j = 0; j < 2; j++) {
-        var u0 = rows[i], u1 = rows[i + 1], t0 = cols[j], t1 = cols[j + 1];
+    var e = 0.03;
+    function NRM(u, t) {
+      var a1 = V(Math.min(1, u + e), t), a0 = V(Math.max(0, u - e), t);
+      var b1 = V(u, Math.min(1, t + e)), b0 = V(u, Math.max(0, t - e));
+      var nn = cross3([a1[0] - a0[0], a1[1] - a0[1], a1[2] - a0[2]], [b1[0] - b0[0], b1[1] - b0[1], b1[2] - b0[2]]);
+      var l = Math.hypot(nn[0], nn[1], nn[2]) || 1;
+      return [nn[0] / l, nn[1] / l, nn[2] / l];
+    }
+    function colAt(u, t) {
+      var n = NRM(u, t);
+      var base = mix(o.c0, o.c1, Math.pow(u, 0.85));
+      var edge = Math.abs(t - 0.5) * 2, k = 1 - 0.30 * edge * edge;
+      var dif = Math.abs(n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+      var spec = Math.pow(Math.max(0, n[0] * HALF[0] + n[1] * HALF[1] + n[2] * HALF[2]), 16) * 0.42;
+      var l = (0.52 + 0.76 * dif) * k;
+      return [base[0] * l + spec, base[1] * l + spec, base[2] * l + spec];
+    }
+    for (var i = 0; i < PROWS.length - 1; i++) {
+      for (var j = 0; j < PCOLS.length - 1; j++) {
+        var u0 = PROWS[i], u1 = PROWS[i + 1], t0 = PCOLS[j], t1 = PCOLS[j + 1];
         var p00 = V(u0, t0), p01 = V(u0, t1), p11 = V(u1, t1), p10 = V(u1, t0);
-        var c00 = shade(mix(o.c0, o.c1, Math.pow(u0, 0.8)), lambert(p00[0], p00[1], p00[2], C[0], C[1], C[2], 0.78));
-        var c01 = shade(mix(o.c0, o.c1, Math.pow(u0, 0.8)), lambert(p01[0], p01[1], p01[2], C[0], C[1], C[2], 0.78));
-        var c11 = shade(mix(o.c0, o.c1, Math.pow(u1, 0.8)), lambert(p11[0], p11[1], p11[2], C[0], C[1], C[2], 0.78));
-        var c10 = shade(mix(o.c0, o.c1, Math.pow(u1, 0.8)), lambert(p10[0], p10[1], p10[2], C[0], C[1], C[2], 0.78));
         QUADS.push({
           p: [p00, p01, p11, p10],
           uv: [[t0, 1 - u0], [t1, 1 - u0], [t1, 1 - u1], [t0, 1 - u1]],
-          c: [c00, c01, c11, c10],
+          c: [colAt(u0, t0), colAt(u0, t1), colAt(u1, t1), colAt(u1, t0)],
           ctr: [(p00[0] + p11[0]) / 2, (p00[1] + p11[1]) / 2, (p00[2] + p11[2]) / 2]
         });
       }
     }
-    // نقط التجميع على نفس السطح
-    for (var k = 0; k < (o.n || 40); k++) {
+    if (o.speck) {
+      for (var sp2 = 0; sp2 < 20; sp2++) {
+        var su = rnd(0.22, 0.9), st = rnd(0.16, 0.84), spp = V(su, st);
+        addPt('dot', spp[0], spp[1], spp[2], shade(o.speck, rnd(0.5, 0.85)), rnd(0.005, 0.010));
+      }
+    }
+    for (var k2 = 0; k2 < (o.n || 40); k2++) {
       var uu = Math.pow(Math.random(), 0.85), tt = Math.random();
       var p = V(uu, tt);
-      var col = mix(o.c0, o.c1, Math.pow(uu, 0.8));
-      addPt('petal', p[0], p[1], p[2], shade(col, lambert(p[0], p[1], p[2], C[0], C[1], C[2], 0.8)), rnd(0.010, 0.020));
+      var cc = colAt(uu, tt);
+      addPt('petal', p[0], p[1], p[2], [cc[0] * 0.85, cc[1] * 0.85, cc[2] * 0.85], rnd(0.010, 0.020));
     }
+  }
+
+  function quadQ(p0, p1, p2, p3, c0, c1, c2, c3) {
+    QUADS.push({
+      p: [p0, p1, p2, p3], uv: [[0, 0], [1, 0], [1, 1], [0, 1]], c: [c0, c1, c2, c3],
+      ctr: [(p0[0] + p2[0]) / 2, (p0[1] + p2[1]) / 2, (p0[2] + p2[2]) / 2]
+    });
+  }
+  function stickQ(a, b, w, col) {
+    var d = norm3([b[0] - a[0], b[1] - a[1], b[2] - a[2]]);
+    var u = norm3(cross3(d, [0, 1, 0.0001]));
+    var p1 = [a[0] - u[0] * w, a[1] - u[1] * w, a[2] - u[2] * w], p2 = [a[0] + u[0] * w, a[1] + u[1] * w, a[2] + u[2] * w];
+    var p3 = [b[0] + u[0] * w, b[1] + u[1] * w, b[2] + u[2] * w], p4 = [b[0] - u[0] * w, b[1] - u[1] * w, b[2] - u[2] * w];
+    quadQ(p1, p2, p3, p4, col, col, shade(col, 1.1), shade(col, 1.1));
+  }
+  function discQ(C, n, r, col, seg) {
+    var F = frameOf(norm3(n)), ce = shade(col, 0.8);
+    for (var i = 0; i < seg; i++) {
+      var a0 = i / seg * TAU, a1 = (i + 1) / seg * TAU;
+      var p0 = [C[0] + (F.u[0] * Math.cos(a0) + F.v[0] * Math.sin(a0)) * r, C[1] + (F.u[1] * Math.cos(a0) + F.v[1] * Math.sin(a0)) * r, C[2] + (F.u[2] * Math.cos(a0) + F.v[2] * Math.sin(a0)) * r];
+      var p1 = [C[0] + (F.u[0] * Math.cos(a1) + F.v[0] * Math.sin(a1)) * r, C[1] + (F.u[1] * Math.cos(a1) + F.v[1] * Math.sin(a1)) * r, C[2] + (F.u[2] * Math.cos(a1) + F.v[2] * Math.sin(a1)) * r];
+      quadQ(C, p0, p1, C, col, ce, ce, col);
+    }
+  }
+  function crossQ(p, r, col) {
+    quadQ([p[0] - r, p[1] - r, p[2]], [p[0] + r, p[1] - r, p[2]], [p[0] + r, p[1] + r, p[2]], [p[0] - r, p[1] + r, p[2]], col, col, shade(col, 1.15), shade(col, 1.15));
+    quadQ([p[0], p[1] - r, p[2] - r], [p[0], p[1] - r, p[2] + r], [p[0], p[1] + r, p[2] + r], [p[0], p[1] + r, p[2] - r], col, col, shade(col, 1.15), shade(col, 1.15));
   }
 
   function leafAt(C, axis, len, w, col) {
     var F = frameOf(norm3(axis));
-    petalMesh(F, C, 0, { spread: 1.45, len: len, wid: w, cup: 0.5, curl: -len * 0.10, pw: 0.5, c0: shade(col, 0.8), c1: shade(col, 1.15), n: 26 });
+    petalMesh(F, C, 0, { spread: 1.45, len: len, wid: w, cup: 0.5, curl: -len * 0.10, pw: 0.5, c0: shade(col, 0.8), c1: shade(col, 1.15), n: 22 });
   }
 
-  function ribbonBand(pts, w, col) {
-    for (var i = 0; i < pts.length - 1; i++) {
-      var a = pts[i], b = pts[i + 1];
-      var d = norm3([b[0] - a[0], b[1] - a[1], b[2] - a[2]]);
-      var side = norm3(cross3(d, [0, 0, 1]));
-      var c = shade(col, 0.8 + 0.4 * Math.abs(Math.cos(i * 0.9)));
-      var q = [
-        [a[0] - side[0] * w, a[1] - side[1] * w, a[2] - side[2] * w],
-        [a[0] + side[0] * w, a[1] + side[1] * w, a[2] + side[2] * w],
-        [b[0] + side[0] * w, b[1] + side[1] * w, b[2] + side[2] * w],
-        [b[0] - side[0] * w, b[1] - side[1] * w, b[2] - side[2] * w]
-      ];
-      QUADS.push({ p: q, uv: [[0, 1], [1, 1], [1, 0], [0, 0]], c: [c, c, shade(c, 0.92), shade(c, 0.92)], ctr: [(q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2, (q[0][2] + q[2][2]) / 2] });
-    }
-  }
-
-  function bowAt(C, w, col) {
-    var loops = [[-1, 1], [1, -1]];
-    for (var l = 0; l < 2; l++) {
-      var sgn = loops[l][0], tilt = loops[l][1];
-      var pts = [];
-      for (var i = 0; i <= 10; i++) {
-        var a = i / 10 * Math.PI * 1.7 - Math.PI * 0.35;
-        pts.push([C[0] + sgn * (0.02 + Math.cos(a) * 0.085), C[1] + Math.sin(a) * 0.062 * tilt + 0.01, C[2] + 0.02 + Math.sin(a) * 0.012]);
-      }
-      ribbonBand(pts, w, col);
-    }
-    for (var t = 0; t < 2; t++) {
-      var sg = t ? 1 : -1;
-      var tail = [];
-      for (var j = 0; j <= 6; j++) {
-        var u = j / 6;
-        tail.push([C[0] + sg * (0.02 + u * 0.075), C[1] - u * 0.20 - Math.sin(u * 3) * 0.01, C[2] + 0.03 + u * 0.02]);
-      }
-      ribbonBand(tail, w * 0.9, col);
-    }
-    for (var k = 0; k < 60; k++) {
-      var e = Math.acos(rnd(-1, 1)), aa = Math.random() * TAU, rr = rnd(0, 0.032);
-      addPt('dot', C[0] + Math.sin(e) * Math.cos(aa) * rr, C[1] + Math.cos(e) * rr, C[2] + 0.02 + Math.sin(e) * Math.sin(aa) * rr, shade(col, 1.1), rnd(0.008, 0.014));
-    }
-  }
-
-  function stickMesh(p0, p1, w, col) {
-    var d = norm3([p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]]);
-    var ref = Math.abs(d[1]) > 0.95 ? [1, 0, 0] : [0, 1, 0];
-    var u = norm3(cross3(ref, d));
-    var v = norm3(cross3(d, u));
-    var pairs = [[u, v], [v, u]];
-    for (var k = 0; k < 2; k++) {
-      var a = pairs[k][0], b = pairs[k][1];
-      var w0 = w * 0.6;
-      var q = [
-        [p0[0] - a[0] * w0, p0[1] - a[1] * w0, p0[2] - a[2] * w0],
-        [p0[0] + a[0] * w0, p0[1] + a[1] * w0, p0[2] + a[2] * w0],
-        [p1[0] + a[0] * w, p1[1] + a[1] * w, p1[2] + a[2] * w],
-        [p1[0] - a[0] * w, p1[1] - a[1] * w, p1[2] - a[2] * w]
-      ];
-      var c = shade(col, 0.85 + 0.3 * Math.random());
-      QUADS.push({ p: q, uv: [[0, 1], [1, 1], [1, 0], [0, 0]], c: [c, c, c, c], ctr: [(q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2, (q[0][2] + q[2][2]) / 2] });
+  function budAt(C, axis, R, col) {
+    var F = frameOf(norm3(axis));
+    for (var i = 0; i < 3; i++) {
+      petalMesh(F, C, i * TAU / 3, {
+        spread: 0.18, len: R * 1.1, wid: R * 0.55, cup: 3.0, curl: 0, pw: 0.5,
+        c0: shade(col, 0.85), c1: col, n: 14
+      });
     }
   }
 
@@ -439,14 +434,14 @@
     var rot = Math.random() * TAU;
     for (var i = 0; i < 3; i++) {
       petalMesh(F, C, rot + i * TAU / 3, {
-        spread: 0.36, len: R * 1.12, wid: R * 0.44, cup: 3.6, curl: -R * 0.05, pw: 0.40,
-        c0: cols[0], c1: cols[1], n: 34
+        spread: 0.40, len: R * 1.14, wid: R * 0.46, cup: 3.6, curl: -R * 0.04, pw: 0.40,
+        c0: cols[0], c1: cols[1], n: 26, speck: cols[0]
       });
     }
     for (var j = 0; j < 3; j++) {
       petalMesh(F, C, rot + j * TAU / 3 + TAU / 6, {
-        spread: 0.22, len: R * 0.96, wid: R * 0.38, cup: 3.0, curl: -R * 0.03, pw: 0.40,
-        c0: cols[1], c1: cols[2], n: 26
+        spread: 0.24, len: R * 0.98, wid: R * 0.40, cup: 3.0, curl: -R * 0.02, pw: 0.40,
+        c0: cols[1], c1: cols[2], n: 20, speck: cols[0]
       });
     }
     for (var s = 0; s < 9; s++) {
@@ -473,7 +468,7 @@
       var C = [h[0], h[2], h[1]];
       var axis = norm3([h[0] * 0.5, 1.0, h[1] * 0.5]);
       var base = [h[0] * 0.22, -0.06, h[1] * 0.22];
-      stickMesh(base, [C[0], C[1] - 0.01, C[2]], 0.022, shade(STEM, 1.35));
+      stickQ(base, [C[0], C[1] - 0.01, C[2]], 0.022, shade(STEM, 1.35));
       tulipAt(C, axis, h[3], i % 2 ? TUL : TUL2);
       if (i % 2 === 0) {
         leafAt([base[0] + 0.02, base[1] + 0.20, base[2]], norm3([0.35, 0.9, 0.1]), 0.42, 0.075, STEM);
@@ -538,14 +533,10 @@
   }
 
   function pushQuad(a, b, c, d, uvs, cols) {
-    var tri = [a, b, c, a, c, d];
-    var tuv = [uvs[0], uvs[1], uvs[2], uvs[0], uvs[2], uvs[3]];
-    var tcol = [cols[0], cols[1], cols[2], cols[0], cols[2], cols[3]];
-    for (var i = 0; i < 6; i++) {
-      PAPER.pos.push(tri[i][0], tri[i][1], tri[i][2]);
-      PAPER.uv.push(tuv[i][0], tuv[i][1]);
-      PAPER.col.push(tcol[i][0], tcol[i][1], tcol[i][2]);
-    }
+    QUADS.push({
+      p: [a, b, c, d], uv: [uvs[0], uvs[1], uvs[2], uvs[3]], c: [cols[0], cols[1], cols[2], cols[3]],
+      ctr: [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, (a[2] + c[2]) / 2]
+    });
     PAPER.n += 6;
   }
 
@@ -575,6 +566,11 @@
           [[s / seg, t0], [(s + 1) / seg, t0], [(s + 1) / seg, t1], [s / seg, t1]],
           [colAt(t0, a0), colAt(t0, a1), colAt(t1, a1), colAt(t1, a0)]);
       }
+    }
+    for (var fl = 0; fl < 3; fl++) {
+      var fa = 0.45 + fl * 0.62;
+      var f0 = pt(0.10, fa), f1 = pt(0.94, fa);
+      stickQ([f0[0] * 0.995, f0[1], f0[2] * 0.995], [f1[0] * 0.995, f1[1], f1[2] * 0.995], 0.007, shade(pcol, 0.52));
     }
     var kc = [0, -0.31, 0.09];
     for (var i = 0; i < 300; i++) {
@@ -720,11 +716,11 @@
   var BF = { pos: new Float32Array(6 * 6 * 3), uv: new Float32Array(6 * 6 * 2), col: new Float32Array(6 * 6 * 3), buf: null };
   function butterfly(t) {
     var orb = t * 0.55;
-    var P = [Math.cos(orb) * 0.74, 0.46 + Math.sin(t * 0.9) * 0.12, Math.sin(orb) * 0.74 - 0.05];
+    var P = [Math.sin(t * 0.40) * 0.185, 0.36 + Math.sin(t * 0.83) * 0.12 + Math.sin(t * 2.1) * 0.02, 0.30 - Math.cos(t * 0.40) * 0.07];
     var fwd = [-Math.sin(orb), 0, Math.cos(orb)];
     var side = [Math.cos(orb), 0, Math.sin(orb)];
-    var flap = Math.sin(t * 9.0) * 1.05 + 0.15;
-    var w = 0.105, h = 0.078;
+    var flap = Math.sin(t * 7.5) * 0.78 + 0.10;
+    var w = 0.135, h = 0.098;
     var v = [], uv = [], col = [], ci = 0, ui = 0, cc = 0;
     function wing(sgn) {
       var cf = Math.cos(flap * sgn), sf = Math.sin(flap * sgn);
@@ -732,18 +728,38 @@
         var sx = sgn * a * cf, sy = b, sz = a * sf * 0.55;
         return [P[0] + side[0] * sx + fwd[0] * sz, P[1] + sy, P[2] + side[2] * sx + fwd[2] * sz];
       }
-      var p00 = corner(0, 0.02), p10 = corner(w, 0.04), p11 = corner(w, -h), p01 = corner(0, -h * 0.35);
-      var quads = sgn > 0 ? [p00, p10, p11, p01] : [p01, p11, p10, p00];
-      var uvs = sgn > 0 ? [[0, 0], [1, 0], [1, 1], [0, 1]] : [[0, 1], [1, 1], [1, 0], [0, 0]];
+      var p00 = corner(0, 0.02), p10 = corner(w, 0.055), p11 = corner(w, -h * 0.55), p01 = corner(0, -h * 0.2);
+      var p20 = corner(0, -h * 0.2), p30 = corner(w * 0.66, -h * 1.02), p31 = corner(w * 0.2, -h * 1.08), p21 = corner(0, -h * 0.5);
+      var sets = [[[p00, p10, p11, p01], [[0, 0], [1, 0], [1, 1], [0, 1]]],
+        [[p20, p30, p31, p21], [[0, 0.1], [1, 0.35], [0.85, 1], [0, 0.85]]]];
       var tri = [0, 1, 2, 0, 2, 3];
-      for (var i = 0; i < 6; i++) {
-        var p = quads[tri[i]];
-        v.push(p[0], p[1], p[2]);
-        uv.push(uvs[tri[i]][0], uvs[tri[i]][1]);
-        col.push(1, 1, 1);
+      for (var si = 0; si < 2; si++) {
+        var qd = sets[si][0], uvs = sets[si][1];
+        var order = sgn > 0 ? [0, 1, 2, 3] : [0, 3, 2, 1];
+        for (var i = 0; i < 6; i++) {
+          var idx = order[tri[i]];
+          var p = qd[idx];
+          v.push(p[0], p[1], p[2]);
+          uv.push(uvs[idx][0], uvs[idx][1]);
+          col.push(1, 1, 1);
+        }
       }
     }
     wing(1); wing(-1);
+    var body = [P[0] + fwd[0] * 0.055, P[1] + 0.008, P[2] + fwd[2] * 0.055];
+    var tail = [P[0] - fwd[0] * 0.075, P[1] - 0.012, P[2] - fwd[2] * 0.075];
+    [[body, tail, 0.011], [body, [body[0] + fwd[0] * 0.02, body[1] + 0.016, body[2] + fwd[2] * 0.02], 0.014]].forEach(function (seg) {
+      var a2 = seg[0], b2 = seg[1], wd = seg[2];
+      var sx = side[0] * wd, sz = side[2] * wd;
+      var pts = [[a2[0] - sx, a2[1], a2[2] - sz], [a2[0] + sx, a2[1], a2[2] + sz], [b2[0] + sx, b2[1], b2[2] + sz], [b2[0] - sx, b2[1], b2[2] - sz]];
+      var tr = [0, 1, 2, 0, 2, 3];
+      for (var q2 = 0; q2 < 6; q2++) {
+        var pp = pts[tr[q2]];
+        v.push(pp[0], pp[1], pp[2]);
+        uv.push(0.02, 0.02);
+        col.push(0.14, 0.06, 0.12);
+      }
+    });
     BF.pos.set(v); BF.uv.set(uv); BF.col.set(col);
   }
 
@@ -985,7 +1001,7 @@
       gl.bindBuffer(gl.ARRAY_BUFFER, BF.buf.pos); gl.bufferData(gl.ARRAY_BUFFER, BF.pos, gl.DYNAMIC_DRAW);
       gl.bindBuffer(gl.ARRAY_BUFFER, BF.buf.uv); gl.bufferData(gl.ARRAY_BUFFER, BF.uv, gl.DYNAMIC_DRAW);
       gl.bindBuffer(gl.ARRAY_BUFFER, BF.buf.col); gl.bufferData(gl.ARRAY_BUFFER, BF.col, gl.DYNAMIC_DRAW);
-      drawMesh({ pos: BF.buf.pos, uv: BF.buf.uv, col: BF.buf.col, n: 12 }, m4id(), texWing, clamp((t - 2.0) / 1.0, 0, 1));
+      drawMesh({ pos: BF.buf.pos, uv: BF.buf.uv, col: BF.buf.col, n: 36 }, m4id(), texWing, clamp((t - 2.0) / 1.0, 0, 1));
     }
 
     Kit.progress(REDUCED ? 1 : clamp(t / AUTO_END, 0, 1));
