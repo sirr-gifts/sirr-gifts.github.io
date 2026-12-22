@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14060a">
+<title>بَحْث | سرّ</title>
+<meta name="description" content="قالب «بَحْث» من سرّ: بحث بيكتب نفسه، والنتيجة اسمها. وبعده ٢٠٢٧ والنار ورا، وعدّاد، ووعود، ورسايل صغيرة، وصور. الصور والكلام والأسماء بتتغير ليك.">
+<meta name="robots" content="noindex, follow, noarchive">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314060a'/%3E%3Ccircle cx='14' cy='14' r='6' fill='none' stroke='%23d9b26b' stroke-width='2'/%3E%3Cpath d='M19 19l5 5' stroke='%23d9b26b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../hawas-assets/fonts/fonts.css">
+<link rel="stylesheet" href="../hawas-assets/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-badge">الصور والكلام والأسماء بتتغير ليك</div>
+
+<main class="page">
+
+  <header class="head">
+    <p class="kicker">من يونس لشهد</p>
+    <h1 class="title">بَحْث</h1>
+    <p class="lead">دورت على أحلى حاجة دخلت بيها ٢٠٢٧.<br>محتاجتش أدور كتير.</p>
+  </header>
+
+  <!-- ============ ١ · البحث ============ -->
+  <section class="find" id="find" data-q="أجمل حاجة دخلت بيها ٢٠٢٧">
+    <div class="find__bar">
+      <span class="find__mag" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/></svg>
+      </span>
+      <p class="find__q"><span id="qtext"></span><i class="find__caret" id="caret" aria-hidden="true"></i></p>
+      <span class="sr-only">البحث: أجمل حاجة دخلت بيها ٢٠٢٧</span>
+    </div>
+
+    <p class="find__status" id="status"><span class="find__dots" aria-hidden="true"><i></i><i></i><i></i></span> بيدوّر…</p>
+
+    <div class="find__res" id="res" hidden>
+      <p class="find__res-top"><span class="find__fav" aria-hidden="true">♥</span><span>قلبي · ٢٠٢٧</span></p>
+      <h2 class="find__t">أحلى حاجة دخلت بيها السنة الجديدة</h2>
+      <p class="find__s">نتيجة واحدة بس. ومفيش غيرها، ولا هدور تاني.</p>
+      <button class="btn btn--wine find__go" id="found" type="button">لقيناها ❤️</button>
+    </div>
+
+    <p class="hint find__hint" id="findHint"><i></i> استني البحث يخلص…</p>
+  </section>
+
+  <!-- ============ ٢ · النتيجة ============ -->
+  <section class="name" id="name" hidden>
+    <div class="name__iris" id="iris" aria-hidden="true"></div>
+    <p class="name__k">النتيجة الوحيدة</p>
+    <h2 class="name__t" id="nameT">شهد</h2>
+    <p class="name__p">مفيش نتايج تانية.<br>أنا كنت بدور عليكي من الأول.</p>
+    <button class="btn btn--ghost name__go" id="toNye" type="button">كمّلي ↓</button>
+  </section>
+
+  <!-- ============ ٣ · ٢٠٢٧ ============ -->
+  <section class="nye" id="nye">
+    <canvas class="nye__fx" id="fx" aria-hidden="true"></canvas>
+    <div class="nye__in">
+      <p class="nye__k">كل سنة وإنتي بخير</p>
+      <h2 class="nye__year">٢٠٢٧</h2>
+      <p class="nye__names">يونس <span aria-hidden="true">❤</span> شهد</p>
+      <p class="nye__p">كل سنة وإنتي أحلى حاجة في حياتي،<br>ويا رب ٢٠٢٧ تكون كلها فرحة وإحنا سوا.</p>
+      <button class="btn btn--gold nye__go" id="toCounter" type="button">
+        <span>دوسي هنا</span>
+        <svg class="giftico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="1.4"/><rect x="2.6" y="7.4" width="18.8" height="4" rx="1.2"/><rect x="10.6" y="7.4" width="2.8" height="13.6"/><path d="M12 6.6C10.6 3.4 7 2.6 6.2 4.6 5.4 6.6 9 7.4 12 6.6Z"/><path d="M12 6.6c1.4-3.2 5-4 5.8-2 .8 2-2.8 2.8-5.8 2Z"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ ٤ · العدّاد ============ -->
+  <section class="count" id="counter">
+    <p class="kicker">بقالنا مع بعض</p>
+    <h2 class="sec__t">العدّاد مش بيقف</h2>
+    <div class="count__grid">
+      <div class="count__cell"><b id="cY">٠</b><span>سنين</span></div>
+      <div class="count__cell"><b id="cM">٠</b><span>شهور</span></div>
+      <div class="count__cell"><b id="cD">٠</b><span>أيام</span></div>
+      <div class="count__cell"><b id="cH">٠</b><span>ساعات</span></div>
+      <div class="count__cell"><b id="cMi">٠</b><span>دقايق</span></div>
+      <div class="count__cell"><b id="cS">٠</b><span>ثواني</span></div>
+    </div>
+    <p class="count__since">من ١٠ ديسمبر · وكل ثانية منهم محسوبة</p>
+  </section>
+
+  <!-- ============ ٥ · الوعود ============ -->
+  <section class="promises" id="promises">
+    <p class="kicker">وعودي ليكي</p>
+    <h2 class="sec__t">مش كلام يتقال وخلاص</h2>
+    <p class="promises__n"><span id="pcount">٠</span> من <span id="ptotal">٦</span></p>
+    <ul class="promises__list" id="plist">
+      <li><button class="pr" type="button" aria-pressed="false"><span class="pr__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 9.6 17 19 7"/></svg></span><span class="pr__t">أوعدك أفضل أختارك كل يوم، وأفضل أحاول أخلي أيامك أحلى.</span></button></li>
+      <li><button class="pr" type="button" aria-pressed="false"><span class="pr__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 9.6 17 19 7"/></svg></span><span class="pr__t">أوعدك أسمعك لما تحكي، وأسمعك كمان لما تسكتي.</span></button></li>
+      <li><button class="pr" type="button" aria-pressed="false"><span class="pr__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 9.6 17 19 7"/></svg></span><span class="pr__t">أوعدك أكون جنبك في اليوم الحلو، وفي اليوم اللي مش حلو خالص.</span></button></li>
+      <li><button class="pr" type="button" aria-pressed="false"><span class="pr__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 9.6 17 19 7"/></svg></span><span class="pr__t">أوعدك أفتكر التفاصيل الصغيرة، اللي إنتي فاكراها وأنا بفوّتها.</span></button></li>
+      <li><button class="pr" type="button" aria-pressed="false"><span class="pr__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 9.6 17 19 7"/></svg></span><span class="pr__t">أوعدك لو زعّلناك، أرجع أصلّح قبل ما تنامي.</span></button></li>
+      <li><button class="pr" type="button" aria-pressed="false"><span class="pr__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 9.6 17 19 7"/></svg></span><span class="pr__t">أوعدك إن كل سنة جديدة تلاقيني فيها، ومش بس السنة دي.</span></button></li>
+    </ul>
+  </section>
+
+  <!-- ============ ٦ · رسايل صغيرة ============ -->
+  <section class="notes" id="notes">
+    <p class="kicker">رسايل صغيرة من قلبي ليكي</p>
+    <h2 class="sec__t">كل علبة فيها حاجة</h2>
+    <p class="notes__hint">دوسي على أي علبة تفتح</p>
+    <div class="notes__grid">
+      <button class="note" type="button" aria-pressed="false">
+        <span class="note__in">
+          <span class="note__face note__face--box"><span class="gift" aria-hidden="true"></span><span class="note__tap">افتحي</span></span>
+          <span class="note__face note__face--msg">يمكن مش بعرف أعبّر دايماً بالكلام، بس وجودك في حياتي أحلى حاجة عليّا، ومطمّن ومبسوط كل يوم.</span>
+        </span>
+      </button>
+      <button class="note" type="button" aria-pressed="false">
+        <span class="note__in">
+          <span class="note__face note__face--box"><span class="gift" aria-hidden="true"></span><span class="note__tap">افتحي</span></span>
+          <span class="note__face note__face--msg">أنا مش بحب الأيام اللي بتعدّي بسرعة، إلا لما تكوني فيها.</span>
+        </span>
+      </button>
+      <button class="note" type="button" aria-pressed="false">
+        <span class="note__in">
+          <span class="note__face note__face--box"><span class="gift" aria-hidden="true"></span><span class="note__tap">افتحي</span></span>
+          <span class="note__face note__face--msg">لو رجع بيا الزمن، هختار نفس الطريق اللي جابني ليكي.</span>
+        </span>
+      </button>
+      <button class="note" type="button" aria-pressed="false">
+        <span class="note__in">
+          <span class="note__face note__face--box"><span class="gift" aria-hidden="true"></span><span class="note__tap">افتحي</span></span>
+          <span class="note__face note__face--msg">أصعب حاجة بعملها إني أسيب إيدك. وأسهل حاجة إني أرجع آخدها.</span>
+        </span>
+      </button>
+      <button class="note" type="button" aria-pressed="false">
+        <span class="note__in">
+          <span class="note__face note__face--box"><span class="gift" aria-hidden="true"></span><span class="note__tap">افتحي</span></span>
+          <span class="note__face note__face--msg">أنا مبسوط إن اسمي بقى جنب اسمك في كل حكاية.</span>
+        </span>
+      </button>
+      <button class="note" type="button" aria-pressed="false">
+        <span class="note__in">
+          <span class="note__face note__face--box"><span class="gift" aria-hidden="true"></span><span class="note__tap">افتحي</span></span>
+          <span class="note__face note__face--msg">كل سنة وإنتي اللي بختارها، ومش محتاج أفكر.</span>
+        </span>
+      </button>
+    </div>
+    <div class="lastnote">
+      <p class="lastnote__k">آخر رسالة</p>
+      <p class="lastnote__t">بحبك.</p>
+      <p class="lastnote__s">ومش عارف أقولها أحلى من كده.</p>
+    </div>
+  </section>
+
+  <!-- ============ ٧ · الصور ============ -->
+  <section class="shots" id="photos">
+    <p class="kicker">صورنا</p>
+    <h2 class="sec__t">كل واحدة فيها يوم</h2>
+    <figure class="shot rv">
+      <div class="shot__img"><img src="img/01.jpg" alt="إحنا الاتنين على البحر وقت الغروب" width="800" height="1200" loading="lazy"></div>
+      <figcaption>أحلى وقت في اليوم كان اللي إحنا فيه على البحر، والشمس بتمشي.</figcaption>
+    </figure>
+    <figure class="shot rv">
+      <div class="shot__img"><img src="img/02.jpg" alt="ماشيين في شارع مبلول بالليل" width="800" height="1300" loading="lazy"></div>
+      <figcaption>ليل ومطر وشوارع فاضية، وأنا مبسوط لأنك ماسكة إيدي.</figcaption>
+    </figure>
+    <figure class="shot rv">
+      <div class="shot__img"><img src="img/03.jpg" alt="اتنين على مرجيحتين وقت الغروب" width="800" height="1070" loading="lazy"></div>
+      <figcaption>مرجيحتين في نص الدنيا، وأنا مش عايز إنزل.</figcaption>
+    </figure>
+    <figure class="shot rv">
+      <div class="shot__img"><img src="img/04.jpg" alt="حضن في حقل وقت الغروب وإنتي ماسكة ورد" width="800" height="1420" loading="lazy"></div>
+      <figcaption>جبتلك ورد في يوم عادي، وطلع أجمل يوم.</figcaption>
+    </figure>
+    <figure class="shot rv">
+      <div class="shot__img"><img src="img/05.jpg" alt="سطح المدينة والقمر تحتينا" width="800" height="1000" loading="lazy"></div>
+      <figcaption>سطح، وقمر، ومدينة تحتينا مش سامعانا.</figcaption>
+    </figure>
+    <figure class="shot rv">
+      <div class="shot__img"><img src="img/06.jpg" alt="صورة قريبة بالأبيض والأسود" width="800" height="800" loading="lazy"></div>
+      <figcaption>أقرب صورة ليّا. مش محتاجة كلام.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ ٨ · الختام ============ -->
+  <section class="end" id="reveal">
+    <div class="card">
+      <p class="card__k">آخر حاجة</p>
+      <p class="letter">أنا مش بعرف أقول الحاجات دي وأنا بصّ في عينيك، فكتبتها هنا.
+السنة اللي فاتت عدّت وأنا فاكر كل يوم منها، ومش فاكر يوم منها وحش.
+عايز ٢٠٢٧ تبقى زي اللي قبلها وأحسن: إحنا سوا، والتفاصيل الصغيرة هي اللي بتحكي.
+ولو السنة جابت حاجة صعبة، هكون جنبك فيها. ولو جابت حاجة حلوة، هكون أول واحد يفرح.</p>
+      <p class="sig">يونس</p>
+    </div>
+
+    <div class="till" id="till">
+      <p class="till__k" id="tillK">فاضل على ٢٠٢٧</p>
+      <div class="till__v" id="tillV"></div>
+      <p class="till__s" id="tillS">وأول ما تدخل السنة، أنا أول واحد هيقولك كل سنة وإنتي طيبة.</p>
+    </div>
+
+    <button class="btn btn--ghost end__again" id="again" type="button">تاني من الأول</button>
+  </section>
+</main>
+
+<button class="player" id="player" type="button" aria-pressed="false">
+  <span class="player__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span id="plabel">شغّل الأغنية</span>
+</button>
+<audio id="audio" src="audio/song.mp3" loop preload="none"></audio>
+
+<div class="social">
+  <a class="ig" href="https://ig.me/m/sirr_gifts" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 5.3a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm0 7.4a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8zm5.8-7.6a1.05 1.05 0 1 1-2.1 0 1.05 1.05 0 0 1 2.1 0z"/></svg>
+    <span>ابعتلنا خاص</span>
+  </a>
+  <a class="tt" href="https://www.tiktok.com/@sirr_gifts" target="_blank" rel="noopener" aria-label="تيك توك" style="background:#111;color:#fff">
+    <svg viewBox="0 0 24 24"><path d="M12.5 0c1.3 0 2.6 0 3.9 0 .1 1.5.6 3.1 1.8 4.2 1.1 1.1 2.7 1.6 4.2 1.8v4c-1.4 0-2.9-.3-4.2-1-.6-.3-1.1-.6-1.6-.9 0 2.9 0 5.8 0 8.7-.1 1.4-.5 2.8-1.4 3.9-1.3 1.9-3.6 3.2-5.9 3.2-1.4.1-2.9-.3-4.1-1-2-1.2-3.4-3.4-3.7-5.7 0-.5 0-1 0-1.5.2-1.9 1.1-3.7 2.6-5 1.7-1.4 4-2.1 6.2-1.7 0 1.5 0 3 0 4.4-1-.3-2.2-.2-3 .4-.6.4-1.1 1-1.4 1.7-.2.5-.2 1.1-.1 1.6.2 1.6 1.8 3 3.5 2.9 1.1 0 2.2-.7 2.8-1.6.2-.3.4-.7.4-1.1.1-1.8.1-3.6.1-5.4 0-4 0-8 0-12z"/></svg>
+  </a>
+</div>
+
+<script src="../hawas-assets/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
