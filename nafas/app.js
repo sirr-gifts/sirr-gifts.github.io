@@ -1,6 +1,11 @@
 /* النَفَس — الشباك المغطى بالبخار */
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: '<i></i> انفخي دلوقتي — من تحت لفوق',
+    k1: '<i></i> مفيش إذن ميكروفون — دوسي «مش قادرة تنفخي» تحت',
+    k2: '<i></i> دوسي على الشباك، وبعدين انفخي من تحت'
+  };
 
   var glass = document.getElementById('glass');
   var fill = document.getElementById('fill');
@@ -56,10 +61,10 @@
   function startMic() {
     if (running || done) return;
     running = true;
-    if (hint) hint.innerHTML = '<i></i> انفخي دلوقتي — من تحت لفوق';
+    if (hint) hint.innerHTML = COPY.k0;
     mic = window.Sense.mic.start(level, function (err) {
       running = false;
-      if (hint) hint.innerHTML = '<i></i> مفيش إذن ميكروفون — دوسي «مش قادرة تنفخي» تحت';
+      if (hint) hint.innerHTML = COPY.k1;
     });
   }
 
@@ -80,7 +85,7 @@
     done = false; running = false; progress = 0; paint();
     if (reveal) reveal.hidden = true;
     if (cue) cue.hidden = false;
-    if (hint) hint.innerHTML = '<i></i> دوسي على الشباك، وبعدين انفخي من تحت';
+    if (hint) hint.innerHTML = COPY.k2;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 

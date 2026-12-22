@@ -1,4 +1,8 @@
 (function(){
+  var COPY = window.SIRR_COPY || {
+    k0: '<i></i> مايلي الموبايل — أو اسحبي صباعك',
+    k1: '<i></i> دوسي على الكوباية، ومايلي الموبايل'
+  };
   var glass=document.getElementById('glass'), liquid=document.getElementById('liquid'),
       bottom=document.getElementById('bottom'), fill=document.getElementById('fill'),
       hint=document.getElementById('hint'), cue=document.getElementById('cue'),
@@ -39,7 +43,7 @@
   }
   if(glass){
     glass.addEventListener('pointerdown',function(e){ dragging=true; dragX=e.clientX; listen();
-      if(hint) hint.innerHTML='<i></i> مايلي الموبايل — أو اسحبي صباعك'; });
+      if(hint) hint.innerHTML=COPY.k0; });
     window.addEventListener('pointermove',function(e){
       if(!dragging||done) return;
       tilt=Math.max(-42,Math.min(42,tilt+(e.clientX-dragX)*0.55)); dragX=e.clientX; paint();
@@ -54,7 +58,7 @@
   if(again) again.addEventListener('click',function(){
     done=false;level=78;tilt=0;paint();
     if(reveal) reveal.hidden=true; if(cue) cue.hidden=false;
-    if(hint) hint.innerHTML='<i></i> دوسي على الكوباية، ومايلي الموبايل';
+    if(hint) hint.innerHTML=COPY.k1;
     window.scrollTo({top:0,behavior:'smooth'});
   });
   window.addEventListener('sirr:open',function(){

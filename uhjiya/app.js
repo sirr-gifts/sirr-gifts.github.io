@@ -1,5 +1,11 @@
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: 'صح. اتفضلي.',
+    k1: 'مش دي. جرّبي تاني',
+    k2: 'اختاري إجابة واحدة',
+    k3: '<i></i> إجابة واحدة صح'
+  };
   var opts = document.getElementById('opts'), qhint = document.getElementById('qhint'),
       hint = document.getElementById('hint');
   var RIGHT = '1', lock = false;
@@ -7,13 +13,13 @@
     if (Kit.isDone() || lock) return;
     if (val === RIGHT) {
       btn.classList.add('good');
-      if (qhint) qhint.textContent = 'صح. اتفضلي.';
+      if (qhint) qhint.textContent = COPY.k0;
       Kit.progress(1);
       setTimeout(function () { Kit.finish(); }, 480);
     } else {
       lock = true;
       btn.classList.add('bad');
-      if (qhint) qhint.textContent = 'مش دي. جرّبي تاني';
+      if (qhint) qhint.textContent = COPY.k1;
       setTimeout(function () { btn.classList.remove('bad'); lock = false; }, 700);
     }
   }
@@ -28,8 +34,8 @@
   Kit.onReset(function () {
     var bs = opts.querySelectorAll('button');
     for (var i = 0; i < bs.length; i++) bs[i].classList.remove('good', 'bad');
-    if (qhint) qhint.textContent = 'اختاري إجابة واحدة';
-    if (hint) hint.innerHTML = '<i></i> إجابة واحدة صح';
+    if (qhint) qhint.textContent = COPY.k2;
+    if (hint) hint.innerHTML = COPY.k3;
   });
   Kit.onOpen(function () {
     if (!Kit.isDemo()) return;

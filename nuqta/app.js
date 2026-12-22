@@ -1,5 +1,10 @@
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: 'ابدئي من النقطة ١',
+    k1: 'اتوصلوا.',
+    k2: 'كويس… النقطة اللي بعدها'
+  };
   var wrap = document.getElementById('dots'), svg = document.getElementById('path'),
       dotshint = document.getElementById('dotshint');
   var els = wrap.querySelectorAll('.dot'), next = 0, last = null, dragging = false, auto = null;
@@ -8,7 +13,7 @@
     svg.innerHTML = '';
     for (var i = 0; i < els.length; i++) els[i].classList.remove('on');
     Kit.progress(0);
-    if (dotshint) dotshint.textContent = 'ابدئي من النقطة ١';
+    if (dotshint) dotshint.textContent = COPY.k0;
   }
   function addLine(a, b) {
     var r = wrap.getBoundingClientRect();
@@ -30,7 +35,7 @@
       last = center(els[next]);
       next++;
       Kit.progress(next / els.length);
-      if (dotshint) dotshint.textContent = next >= els.length ? 'اتوصلوا.' : 'كويس… النقطة اللي بعدها';
+      if (dotshint) dotshint.textContent = next >= els.length ? COPY.k1 : COPY.k2;
       if (next >= els.length) setTimeout(function () { Kit.finish(); }, 380);
     }
   }

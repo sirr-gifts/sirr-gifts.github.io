@@ -1,5 +1,13 @@
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: 'كارت',
+    k1: 'طلعوا شبه بعض… كمّلي',
+    k2: 'خلاص، كله اتفتح',
+    k3: 'مش شبه بعض. جرّبي تاني',
+    k4: 'افتحي كارتين شبه بعض',
+    k5: '<i></i> دوسي على كارت، وبعدين على اللي شبهه'
+  };
   var grid = document.getElementById('grid'), memhint = document.getElementById('memhint'),
       hint = document.getElementById('hint');
   var SYM = ['♥', '✦', '☾'];
@@ -12,7 +20,7 @@
     grid.innerHTML = '';
     deck.forEach(function (s, i) {
       var b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('data-s', s); b.setAttribute('aria-label', 'كارت');
+      b.type = 'button'; b.setAttribute('data-s', s); b.setAttribute('aria-label', COPY.k0);
       b.addEventListener('click', function () { flip(b); });
       grid.appendChild(b);
     });
@@ -32,10 +40,10 @@
         matched++;
         open = []; lock = false;
         Kit.progress(matched / SYM.length);
-        if (memhint) memhint.textContent = matched < SYM.length ? 'طلعوا شبه بعض… كمّلي' : 'خلاص، كله اتفتح';
+        if (memhint) memhint.textContent = matched < SYM.length ? COPY.k1 : COPY.k2;
         if (matched >= SYM.length) setTimeout(function () { Kit.finish(); }, 520);
       } else {
-        if (memhint) memhint.textContent = 'مش شبه بعض. جرّبي تاني';
+        if (memhint) memhint.textContent = COPY.k3;
         setTimeout(function () {
           a.classList.remove('open'); c.classList.remove('open');
           a.textContent = ''; c.textContent = '';
@@ -68,7 +76,7 @@
   }
 
   Kit.onSkip(autoPlay);
-  Kit.onReset(function () { build(); if (memhint) memhint.textContent = 'افتحي كارتين شبه بعض'; if (hint) hint.innerHTML = '<i></i> دوسي على كارت، وبعدين على اللي شبهه'; });
+  Kit.onReset(function () { build(); if (memhint) memhint.textContent = COPY.k4; if (hint) hint.innerHTML = COPY.k5; });
   build();
   Kit.onOpen(function () {
     if (!Kit.isDemo()) return;

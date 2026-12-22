@@ -1,5 +1,9 @@
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: '<i></i> كمّلي… لسه مطوية',
+    k1: '<i></i> امسكي الطرَف واسحبيه لفوق'
+  };
   var fold = document.getElementById('fold'), flap = document.getElementById('flap'),
       hint = document.getElementById('hint'), foldhint = document.getElementById('foldhint');
   var p = 0, dragging = false, sy = 0, sp = 0;
@@ -8,7 +12,7 @@
   fold.addEventListener('pointerdown', function (e) {
     if (Kit.isDone()) return;
     dragging = true; sy = e.clientY; sp = p;
-    if (hint) hint.innerHTML = '<i></i> كمّلي… لسه مطوية';
+    if (hint) hint.innerHTML = COPY.k0;
     try { fold.setPointerCapture(e.pointerId); } catch (err) {}
   });
   fold.addEventListener('pointermove', function (e) {
@@ -20,7 +24,7 @@
     fold.addEventListener(t, function () { dragging = false; });
   });
   Kit.onSkip(function () { Kit.auto(2200, setP, finish); });
-  Kit.onReset(function () { setP(0); if (hint) hint.innerHTML = '<i></i> امسكي الطرَف واسحبيه لفوق'; });
+  Kit.onReset(function () { setP(0); if (hint) hint.innerHTML = COPY.k1; });
   Kit.onOpen(function () {
     if (!Kit.isDemo()) return;
     if (Kit.isAfter()) finish(); else Kit.auto(1700, setP, finish);

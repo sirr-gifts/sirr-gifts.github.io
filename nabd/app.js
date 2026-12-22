@@ -1,4 +1,12 @@
 (function(){
+  var COPY = window.SIRR_COPY || {
+    k0: 'قريتها',
+    k1: 'بيسجّل...',
+    k2: 'لسه — كمّلي',
+    k3: 'في انتظار صباعك',
+    k4: '<i></i> سيبيه شوية كمان...',
+    k5: '<i></i> دوسي وحافظي على صباعك مكانه'
+  };
   var pad=document.getElementById('pad'), line=document.getElementById('line'),
       bpm=document.getElementById('bpm'), monmsg=document.getElementById('monmsg'),
       fill=document.getElementById('fill'), hint=document.getElementById('hint'),
@@ -35,7 +43,7 @@
     if(fill) fill.style.width=(p*100).toFixed(1)+'%';
     var b=Math.round(72+p*12);
     if(bpm) bpm.textContent=String(beats);
-    if(monmsg) monmsg.textContent = done ? 'قريتها' : (held ? 'بيسجّل...' : (p>0.02 ? 'لسه — كمّلي' : 'في انتظار صباعك'));
+    if(monmsg) monmsg.textContent = done ? COPY.k0 : (held ? COPY.k1 : (p>0.02 ? COPY.k2 : COPY.k3));
   }
   function beat(){
     beats++;
@@ -62,7 +70,7 @@
     paint();
     if(reveal){ reveal.hidden=false; setTimeout(function(){reveal.scrollIntoView({behavior:'smooth',block:'start'});},300); }
   }
-  function holdOn(e){ if(done) return; e.preventDefault(); held=true; pad.classList.add('is-held'); if(hint) hint.innerHTML='<i></i> سيبيه شوية كمان...'; }
+  function holdOn(e){ if(done) return; e.preventDefault(); held=true; pad.classList.add('is-held'); if(hint) hint.innerHTML=COPY.k4; }
   function holdOff(){ held=false; pad.classList.remove('is-held'); }
   if(pad){
     pad.addEventListener('pointerdown',holdOn);
@@ -76,7 +84,7 @@
   if(again) again.addEventListener('click',function(){
     done=false;p=0;beats=0;held=false;paint();
     if(reveal) reveal.hidden=true; if(cue) cue.hidden=false;
-    if(hint) hint.innerHTML='<i></i> دوسي وحافظي على صباعك مكانه';
+    if(hint) hint.innerHTML=COPY.k5;
     window.scrollTo({top:0,behavior:'smooth'});
   });
   window.addEventListener('sirr:open',function(){

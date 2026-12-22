@@ -1,5 +1,9 @@
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: 'صح. اتفضلي.',
+    k1: 'الترتيب لسه مش صح'
+  };
   var row = document.getElementById('row'), sorthint = document.getElementById('sorthint');
   var RIGHT = ['1', '2', '0'], pick = null;
   function order() { return Array.prototype.map.call(row.children, function (b) { return b.getAttribute('data-k'); }); }
@@ -10,7 +14,7 @@
       b.classList.toggle('done', b.getAttribute('data-k') === RIGHT[i]);
     });
     Kit.progress(ok / 3);
-    if (ok === 3 && !Kit.isDone()) { if (sorthint) sorthint.textContent = 'صح. اتفضلي.'; setTimeout(function () { Kit.finish(); }, 480); }
+    if (ok === 3 && !Kit.isDone()) { if (sorthint) sorthint.textContent = COPY.k0; setTimeout(function () { Kit.finish(); }, 480); }
   }
   function shuffle() {
     var kids = Array.prototype.slice.call(row.children);
@@ -18,7 +22,7 @@
     kids.forEach(function (b) { row.appendChild(b); });
     pick = null;
     Array.prototype.forEach.call(row.children, function (b) { b.classList.remove('pick', 'done'); });
-    if (sorthint) sorthint.textContent = 'الترتيب لسه مش صح';
+    if (sorthint) sorthint.textContent = COPY.k1;
     paint();
   }
   row.addEventListener('click', function (e) {

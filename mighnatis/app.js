@@ -1,8 +1,20 @@
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: 'ح',
+    k1: 'ب',
+    k2: 'ي',
+    k3: 'ب',
+    k4: 'ك',
+    k5: 'فاضل ',
+    k6: ' حروف',
+    k7: 'فاضل ',
+    k8: ' حروف',
+    k9: 'اتلمّوا.'
+  };
   var mag = document.getElementById('mag'), chips = document.getElementById('chips'),
       magnet = document.getElementById('magnet'), maghint = document.getElementById('maghint');
-  var LETTERS = ['ح', 'ب', 'ي', 'ب', 'ك'], items = [], got = 0, mx = 0, my = 0, raf = 0;
+  var LETTERS = [COPY.k0, COPY.k1, COPY.k2, COPY.k3, COPY.k4], items = [], got = 0, mx = 0, my = 0, raf = 0;
   function build() {
     chips.innerHTML = ''; items = []; got = 0;
     var r = mag.getBoundingClientRect();
@@ -17,7 +29,7 @@
       chips.appendChild(el);
       items.push({ el: el, x: x, y: y, done: false });
     }
-    if (maghint) maghint.textContent = 'فاضل ' + LETTERS.length + ' حروف';
+    if (maghint) maghint.textContent = COPY.k5 + LETTERS.length + COPY.k6;
     Kit.progress(0);
   }
   function loop() {
@@ -36,7 +48,7 @@
         it.el.style.top = (r.height - 58) + 'px';
         got++;
         Kit.progress(got / items.length);
-        if (maghint) maghint.textContent = got < items.length ? 'فاضل ' + (items.length - got) + ' حروف' : 'اتلمّوا.';
+        if (maghint) maghint.textContent = got < items.length ? COPY.k7 + (items.length - got) + COPY.k8 : COPY.k9;
         if (got >= items.length && !Kit.isDone()) setTimeout(function () { Kit.finish(); }, 380);
       }
     });

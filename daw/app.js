@@ -1,4 +1,13 @@
 (function(){
+  var COPY = window.SIRR_COPY || {
+    k0: 'ضلمة كاملة',
+    k1: 'بقى ضلمة',
+    k2: 'الضلمة بتيجي',
+    k3: 'النور لسه مولّع',
+    k4: '<i></i> مفيش إذن كاميرا — دوسي واستمرّي داسّة',
+    k5: '<i></i> سيبي إيدك سايبة الضلمة...',
+    k6: '<i></i> دوسي وغطّي الكاميرا بإيدك'
+  };
   var veil=document.getElementById('veil'), secret=document.getElementById('secret'),
       lvl=document.getElementById('lvl'), fill=document.getElementById('fill'),
       hint=document.getElementById('hint'), cue=document.getElementById('cue'),
@@ -11,7 +20,7 @@
     veil.style.setProperty('--v', Math.max(0,light).toFixed(2));
     secret.style.opacity=Math.min(1,Math.max(0,(p-0.15)/0.6)).toFixed(2);
     if(fill) fill.style.width=(p*100).toFixed(1)+'%';
-    if(lvl) lvl.textContent = p>0.92 ? 'ضلمة كاملة' : (p>0.5 ? 'بقى ضلمة' : (p>0.08 ? 'الضلمة بتيجي' : 'النور لسه مولّع'));
+    if(lvl) lvl.textContent = p>0.92 ? COPY.k0 : (p>0.5 ? COPY.k1 : (p>0.08 ? COPY.k2 : COPY.k3));
   }
   function add(dt){ if(done) return; p=Math.min(1,p+dt/4200); paint(); if(p>=1) finish(); }
   function loop(){
@@ -35,9 +44,9 @@
       p=Math.min(1,p + (dark>0.55 ? dark*0.02 : -0.004));
       if(p<0) p=0; paint();
       if(p>=1) finish();
-    },function(){ if(hint) hint.innerHTML='<i></i> مفيش إذن كاميرا — دوسي واستمرّي داسّة'; });
+    },function(){ if(hint) hint.innerHTML=COPY.k4; });
   }
-  function holdOn(e){ if(done) return; e.preventDefault(); holding=true; if(hint) hint.innerHTML='<i></i> سيبي إيدك سايبة الضلمة...'; startCam(); }
+  function holdOn(e){ if(done) return; e.preventDefault(); holding=true; if(hint) hint.innerHTML=COPY.k5; startCam(); }
   function holdOff(){ holding=false; }
   if(room){ room.addEventListener('pointerdown',holdOn); }
   window.addEventListener('pointerup',holdOff);
@@ -49,7 +58,7 @@
   if(again) again.addEventListener('click',function(){
     done=false;p=0;holding=false;paint();
     if(reveal) reveal.hidden=true; if(cue) cue.hidden=false;
-    if(hint) hint.innerHTML='<i></i> دوسي وغطّي الكاميرا بإيدك';
+    if(hint) hint.innerHTML=COPY.k6;
     window.scrollTo({top:0,behavior:'smooth'});
   });
   window.addEventListener('sirr:open',function(){

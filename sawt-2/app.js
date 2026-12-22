@@ -1,5 +1,11 @@
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: 'أعلى… كمّلي!',
+    k1: 'لسه… أعلى من كده',
+    k2: '<i></i> مفيش إذن ميكروفون — دوسي «مش قادرة تصوّتي؟» تحت',
+    k3: 'لسه… أعلى من كده'
+  };
   var shout = document.getElementById('shout'), shouthint = document.getElementById('shouthint');
   var hold = 0, mic = null, demo = false, raf = 0, loud = false, last = 0;
   function paint() {
@@ -19,14 +25,14 @@
   function level(l) {
     if (Kit.isDone() || demo) return;
     loud = l > 0.5;
-    if (shouthint) shouthint.textContent = loud ? 'أعلى… كمّلي!' : 'لسه… أعلى من كده';
+    if (shouthint) shouthint.textContent = loud ? COPY.k0 : COPY.k1;
   }
   function startMic() {
     if (mic || Kit.isDone()) return;
     if (!window.Sense.mic.start) return;
     mic = window.Sense.mic.start(level, function () {
       var h = document.getElementById('hint');
-      if (h) h.innerHTML = '<i></i> مفيش إذن ميكروفون — دوسي «مش قادرة تصوّتي؟» تحت';
+      if (h) h.innerHTML = COPY.k2;
     });
   }
   function auto(ms) {
@@ -34,7 +40,7 @@
     Kit.auto(ms, function (k) { hold = k * 1200; paint(); }, function () { hold = 1200; paint(); Kit.finish(); });
   }
   Kit.onSkip(function () { auto(2000); });
-  Kit.onReset(function () { hold = 0; demo = false; loud = false; paint(); if (shouthint) shouthint.textContent = 'لسه… أعلى من كده'; });
+  Kit.onReset(function () { hold = 0; demo = false; loud = false; paint(); if (shouthint) shouthint.textContent = COPY.k3; });
   Kit.onOpen(function () {
     if (!Kit.isDemo()) { startMic(); return; }
     if (Kit.isAfter()) { hold = 1200; paint(); Kit.finish(); } else auto(1800);

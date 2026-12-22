@@ -1,5 +1,11 @@
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: 'قرب يتكسر…',
+    k1: 'بقى فيه شقوق… كمّلي',
+    k2: 'لسه سليم… دوسي تاني',
+    k3: 'لسه سليم… دوسي تاني'
+  };
   var glass = document.getElementById('glass'), cracks = document.getElementById('cracks'),
       spot = document.getElementById('spot'), glasshint = document.getElementById('glasshint');
   var taps = 0, NEED = 6, lock = false, demo = false;
@@ -26,7 +32,7 @@
     addCrack(x, y);
     taps++;
     Kit.progress(taps / NEED);
-    if (glasshint) glasshint.textContent = taps >= NEED - 1 ? 'قرب يتكسر…' : (taps > 1 ? 'بقى فيه شقوق… كمّلي' : 'لسه سليم… دوسي تاني');
+    if (glasshint) glasshint.textContent = taps >= NEED - 1 ? COPY.k0 : (taps > 1 ? COPY.k1 : COPY.k2);
     if (taps >= NEED) { lock = true; shatter(); }
   });
   function auto(ms) {
@@ -43,7 +49,7 @@
     taps = 0; lock = false; cracks.innerHTML = ''; glass.classList.remove('broken');
     spot.classList.remove('on');
     spot.style.left = '50%'; spot.style.top = '50%';
-    if (glasshint) { glasshint.style.opacity = ''; glasshint.textContent = 'لسه سليم… دوسي تاني'; }
+    if (glasshint) { glasshint.style.opacity = ''; glasshint.textContent = COPY.k3; }
   });
   Kit.onOpen(function () {
     if (!Kit.isDemo()) return;

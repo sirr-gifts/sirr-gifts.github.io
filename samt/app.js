@@ -1,5 +1,14 @@
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: '٠١٢٣٤٥٦٧٨٩',
+    k1: 'في صوت… نبدأ من الأول',
+    k2: 'كمّلي سكوت…',
+    k3: '<i></i> مفيش إذن ميكروفون — دوسي «مش قادرة أسكت؟» تحت',
+    k4: 'كمّلي سكوت…',
+    k5: 'اسكتي… وخليكي ساكتة',
+    k6: '<i></i> اقفلي أي صوت حواليكي'
+  };
   var quiet = document.getElementById('quiet'), count = document.getElementById('count'),
       cstate = document.getElementById('cstate'), hint = document.getElementById('hint'),
       fill = document.getElementById('fill'), skip = document.getElementById('skip'),
@@ -9,7 +18,7 @@
   var TH = 0.12, NEED = 10000;
   var quietFrom = 0, noisy = false, done = false, mic = null, auto = null, demoMode = false;
 
-  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return COPY.k0[+d]; }); }
 
   function paint(p) {
     quiet.style.setProperty('--p', p.toFixed(3));
@@ -39,11 +48,11 @@
     if (l > TH) {
       noisy = true;
       quietFrom = 0;
-      if (cstate) { cstate.textContent = 'في صوت… نبدأ من الأول'; cstate.classList.add('loud'); }
+      if (cstate) { cstate.textContent = COPY.k1; cstate.classList.add('loud'); }
     } else if (!quietFrom) {
       quietFrom = performance.now();
       noisy = false;
-      if (cstate) { cstate.textContent = 'كمّلي سكوت…'; cstate.classList.remove('loud'); }
+      if (cstate) { cstate.textContent = COPY.k2; cstate.classList.remove('loud'); }
     }
   }
 
@@ -59,7 +68,7 @@
     if (done || mic) return;
     if (!window.Sense.mic.start) return;
     mic = window.Sense.mic.start(level, function () {
-      if (hint) hint.innerHTML = '<i></i> مفيش إذن ميكروفون — دوسي «مش قادرة أسكت؟» تحت';
+      if (hint) hint.innerHTML = COPY.k3;
     });
   }
 
@@ -69,7 +78,7 @@
     var t0 = performance.now();
     if (auto) clearInterval(auto);
     noisy = false;
-    if (cstate) { cstate.textContent = 'كمّلي سكوت…'; cstate.classList.remove('loud'); }
+    if (cstate) { cstate.textContent = COPY.k4; cstate.classList.remove('loud'); }
     auto = setInterval(function () {
       var k = Math.min(1, (performance.now() - t0) / ms);
       quietFrom = performance.now() - k * NEED;
@@ -84,8 +93,8 @@
     paint(0);
     if (reveal) reveal.hidden = true;
     if (cue) cue.hidden = false;
-    if (cstate) { cstate.textContent = 'اسكتي… وخليكي ساكتة'; cstate.classList.remove('loud'); }
-    if (hint) hint.innerHTML = '<i></i> اقفلي أي صوت حواليكي';
+    if (cstate) { cstate.textContent = COPY.k5; cstate.classList.remove('loud'); }
+    if (hint) hint.innerHTML = COPY.k6;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 

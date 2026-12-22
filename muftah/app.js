@@ -1,5 +1,9 @@
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: '<i></i> كمّلي… قرّبي المفتاح',
+    k1: '<i></i> اسحبي المفتاح ووصّليه للقفل'
+  };
   var key = document.getElementById('key'), hole = document.getElementById('hole'),
       hint = document.getElementById('hint');
   var dragging = false, dx = 0, dy = 0, sx = 0, sy = 0;
@@ -17,7 +21,7 @@
   key.addEventListener('pointerdown', function (e) {
     if (Kit.isDone()) return;
     dragging = true; sx = e.clientX - dx; sy = e.clientY - dy;
-    if (hint) hint.innerHTML = '<i></i> كمّلي… قرّبي المفتاح';
+    if (hint) hint.innerHTML = COPY.k0;
     try { key.setPointerCapture(e.pointerId); } catch (err) {}
   });
   window.addEventListener('pointermove', function (e) {
@@ -32,7 +36,7 @@
     window.addEventListener(t, function () { dragging = false; });
   });
   Kit.onSkip(function () { Kit.auto(1800, fly); });
-  Kit.onReset(function () { dx = 0; dy = 0; setKey(0, 0); if (hint) hint.innerHTML = '<i></i> اسحبي المفتاح ووصّليه للقفل'; });
+  Kit.onReset(function () { dx = 0; dy = 0; setKey(0, 0); if (hint) hint.innerHTML = COPY.k1; });
   Kit.onOpen(function () {
     if (!Kit.isDemo()) return;
     if (Kit.isAfter()) { Kit.progress(1); Kit.finish(); } else Kit.auto(1800, fly);

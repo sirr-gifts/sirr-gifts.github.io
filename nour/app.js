@@ -1,5 +1,9 @@
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: '<i></i> مفيش إذن كاميرا — دوسي «مش قادرة تنوّري؟» تحت',
+    k1: '<i></i> افتحي النور أو وجّهي الكاميرا ناحيته'
+  };
   var lamp = document.getElementById('lamp'), hint = document.getElementById('hint');
   var bright = 0, cam = null, demo = false;
   function paint() {
@@ -16,7 +20,7 @@
     if (cam || Kit.isDone()) return;
     if (!window.Sense.camera.start) return;
     cam = window.Sense.camera.start(lum, function () {
-      if (hint) hint.innerHTML = '<i></i> مفيش إذن كاميرا — دوسي «مش قادرة تنوّري؟» تحت';
+      if (hint) hint.innerHTML = COPY.k0;
     });
   }
   function auto(ms) {
@@ -24,7 +28,7 @@
     Kit.auto(ms, function (k) { bright = k; paint(); }, function () { bright = 1; paint(); Kit.finish(); });
   }
   Kit.onSkip(function () { auto(2200); });
-  Kit.onReset(function () { bright = 0; demo = false; paint(); if (hint) hint.innerHTML = '<i></i> افتحي النور أو وجّهي الكاميرا ناحيته'; });
+  Kit.onReset(function () { bright = 0; demo = false; paint(); if (hint) hint.innerHTML = COPY.k1; });
   Kit.onOpen(function () {
     if (!Kit.isDemo()) { startCam(); return; }
     if (Kit.isAfter()) { bright = 1; paint(); Kit.finish(); } else auto(1800);

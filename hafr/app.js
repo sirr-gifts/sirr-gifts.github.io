@@ -1,5 +1,10 @@
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: 'امسحي هنا',
+    k1: '<i></i> كمّلي… لسه في فضة',
+    k2: '<i></i> امسحي بإيدك على الفضة'
+  };
   var wrap = document.getElementById('scratch'), cv = document.getElementById('foil'),
       hint = document.getElementById('hint'), fill = document.getElementById('fill'),
       skip = document.getElementById('skip'), reveal = document.getElementById('reveal'),
@@ -29,7 +34,7 @@
     ctx.fillStyle = 'rgba(40,44,52,.55)';
     ctx.font = '700 ' + (15 * dpr) + 'px system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('امسحي هنا', W / 2, H / 2);
+    ctx.fillText(COPY.k0, W / 2, H / 2);
   }
 
   function rub(x, y) {
@@ -76,7 +81,7 @@
     if (done) return;
     drawing = true; last = null;
     var p = pos(e); rub(p.x, p.y);
-    if (hint) hint.innerHTML = '<i></i> كمّلي… لسه في فضة';
+    if (hint) hint.innerHTML = COPY.k1;
     try { cv.setPointerCapture(e.pointerId); } catch (err) {}
   });
   cv.addEventListener('pointermove', function (e) {
@@ -116,7 +121,7 @@
     if (fill) fill.style.width = '0%';
     if (reveal) reveal.hidden = true;
     if (cue) cue.hidden = false;
-    if (hint) hint.innerHTML = '<i></i> امسحي بإيدك على الفضة';
+    if (hint) hint.innerHTML = COPY.k2;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 

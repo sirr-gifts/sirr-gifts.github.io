@@ -1,5 +1,9 @@
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: '<i></i> كمّلي… لسه في مسافة',
+    k1: '<i></i> كمّلي الخط لآخره'
+  };
   var wrap = document.getElementById('draw'), cv = document.getElementById('ink'),
       hint = document.getElementById('hint'), drawhint = document.getElementById('drawhint');
   var ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -22,7 +26,7 @@
   cv.addEventListener('pointerdown', function (e) {
     if (Kit.isDone()) return;
     drawing = true; last = pos(e);
-    if (hint) hint.innerHTML = '<i></i> كمّلي… لسه في مسافة';
+    if (hint) hint.innerHTML = COPY.k0;
     try { cv.setPointerCapture(e.pointerId); } catch (err) {}
   });
   cv.addEventListener('pointermove', function (e) {
@@ -49,7 +53,7 @@
   Kit.onReset(function () {
     minX = 1e9; maxX = -1e9; last = null;
     ctx.clearRect(0, 0, W, H);
-    if (hint) hint.innerHTML = '<i></i> كمّلي الخط لآخره';
+    if (hint) hint.innerHTML = COPY.k1;
   });
   Kit.onOpen(function () {
     size();

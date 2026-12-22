@@ -1,5 +1,14 @@
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: '٠١٢٣٤٥٦٧٨٩',
+    k1: 'صح. اتفضلي.',
+    k2: 'فاكرة أول يوم؟ يوم وشهر — أربع أرقام',
+    k3: 'مش ده. جرّبي تاني',
+    k4: 'التاريخ اللي بدأنا فيه — يوم وشهر',
+    k5: 'يوم وشهر — زي ١٤٠٢',
+    k6: '<i></i> اكتبي التاريخ بأربع أرقام'
+  };
   var lock = document.getElementById('lock'), slots = document.getElementById('slots'),
       pad = document.getElementById('pad'), lockhint = document.getElementById('lockhint'),
       hint = document.getElementById('hint'), skip = document.getElementById('skip'),
@@ -7,7 +16,7 @@
       cue = document.getElementById('cue');
 
   var CODE = String(window.SIRR_CODE || '1402');
-  var AR = '٠١٢٣٤٥٦٧٨٩';
+  var AR = COPY.k0;
   var buf = '', done = false, wrongs = 0, auto = null;
 
   function ar(s) { return String(s).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
@@ -36,11 +45,11 @@
   }
 
   function submit() {
-    if (buf === CODE) { say('صح. اتفضلي.', false); finish(); return; }
+    if (buf === CODE) { say(COPY.k1, false); finish(); return; }
     wrongs++;
     slots.classList.add('shake');
     setTimeout(function () { slots.classList.remove('shake'); }, 360);
-    say(wrongs >= 2 ? 'فاكرة أول يوم؟ يوم وشهر — أربع أرقام' : 'مش ده. جرّبي تاني', true);
+    say(wrongs >= 2 ? COPY.k2 : COPY.k3, true);
     buf = '';
     setTimeout(render, 220);
   }
@@ -49,7 +58,7 @@
     if (done) return;
     if (k === 'del') { buf = buf.slice(0, -1); render(); return; }
     if (k === 'hint') {
-      say('التاريخ اللي بدأنا فيه — يوم وشهر', false);
+      say(COPY.k4, false);
       return;
     }
     if (buf.length >= 4) return;
@@ -81,10 +90,10 @@
   if (skip) skip.addEventListener('click', function () { autoType(320); });
   if (again) again.addEventListener('click', function () {
     done = false; buf = ''; wrongs = 0; render();
-    say('يوم وشهر — زي ١٤٠٢', false);
+    say(COPY.k5, false);
     if (reveal) reveal.hidden = true;
     if (cue) cue.hidden = false;
-    if (hint) hint.innerHTML = '<i></i> اكتبي التاريخ بأربع أرقام';
+    if (hint) hint.innerHTML = COPY.k6;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 

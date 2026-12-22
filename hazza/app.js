@@ -1,4 +1,8 @@
 (function(){
+  var COPY = window.SIRR_COPY || {
+    k0: '<i></i> اهزّي التليفون دلوقتي — أو دوسي بسرعة',
+    k1: '<i></i> دوسي على الشاشة، وبعدين هزّي التليفون'
+  };
   var screen=document.getElementById('screen'), fill=document.getElementById('fill'),
       hint=document.getElementById('hint'), cue=document.getElementById('cue'),
       skip=document.getElementById('skip'), reveal=document.getElementById('reveal'),
@@ -32,7 +36,7 @@
     });
   }
   if(screen) screen.addEventListener('pointerdown',function(){
-    if(!listening){ listen(); if(hint) hint.innerHTML='<i></i> اهزّي التليفون دلوقتي — أو دوسي بسرعة'; }
+    if(!listening){ listen(); if(hint) hint.innerHTML=COPY.k0; }
     bump(0.05);
   });
   if(skip) skip.addEventListener('click',function(){
@@ -42,7 +46,7 @@
   if(again) again.addEventListener('click',function(){
     done=false;p=0;paint();
     if(reveal) reveal.hidden=true; if(cue) cue.hidden=false;
-    if(hint) hint.innerHTML='<i></i> دوسي على الشاشة، وبعدين هزّي التليفون';
+    if(hint) hint.innerHTML=COPY.k1;
     window.scrollTo({top:0,behavior:'smooth'});
   });
   window.addEventListener('sirr:open',function(){

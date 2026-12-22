@@ -1,5 +1,9 @@
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: '<i></i> كمّلي اللفة…',
+    k1: '<i></i> لفّي بإيدك حوالين القرص'
+  };
   var dial = document.getElementById('dial'), knob = document.getElementById('knob'),
       hint = document.getElementById('hint'), dialhint = document.getElementById('dialhint');
   var p = 0, turning = false, lastA = 0;
@@ -11,7 +15,7 @@
   dial.addEventListener('pointerdown', function (e) {
     if (Kit.isDone()) return;
     turning = true; lastA = angle(e);
-    if (hint) hint.innerHTML = '<i></i> كمّلي اللفة…';
+    if (hint) hint.innerHTML = COPY.k0;
     try { dial.setPointerCapture(e.pointerId); } catch (err) {}
   });
   dial.addEventListener('pointermove', function (e) {
@@ -27,7 +31,7 @@
     dial.addEventListener(t, function () { turning = false; });
   });
   Kit.onSkip(function () { Kit.auto(2400, setP); });
-  Kit.onReset(function () { setP(0); if (hint) hint.innerHTML = '<i></i> لفّي بإيدك حوالين القرص'; });
+  Kit.onReset(function () { setP(0); if (hint) hint.innerHTML = COPY.k1; });
   Kit.onOpen(function () {
     if (!Kit.isDemo()) return;
     if (Kit.isAfter()) setP(1); else Kit.auto(1800, setP);

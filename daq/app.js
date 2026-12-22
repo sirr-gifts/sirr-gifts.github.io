@@ -1,5 +1,14 @@
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: 'كمّلي… دقّة تانية',
+    k1: 'كمّلي… دقّة تانية',
+    k2: 'كويس… استني شوية وبعدين دقّة واحدة',
+    k3: 'ورا بعض قوي… خدي نفس بينهم',
+    k4: 'مش كده. دقتين ورا بعض، وبعدين واحدة.',
+    k5: 'دقّي على الباب',
+    k6: '<i></i> دقتين ورا بعض، وبعدين واحدة'
+  };
   var door = document.getElementById('door'), knocks = document.getElementById('knocks'),
       doorhint = document.getElementById('doorhint'), hint = document.getElementById('hint'),
       fill = document.getElementById('fill'), skip = document.getElementById('skip'),
@@ -46,18 +55,18 @@
     var n = taps.length;
     if (n === 1) {
       lights(1);
-      say('كمّلي… دقّة تانية');
+      say(COPY.k0);
       if (fill) fill.style.width = '20%';
     } else if (n === 2) {
       var d = taps[1] - taps[0];
       if (d > 700) {
         taps = [taps[1]];
         lights(1);
-        say('كمّلي… دقّة تانية');
+        say(COPY.k1);
         if (fill) fill.style.width = '20%';
       } else {
         lights(2);
-        say('كويس… استني شوية وبعدين دقّة واحدة');
+        say(COPY.k2);
         if (fill) fill.style.width = '65%';
       }
     } else {
@@ -66,12 +75,12 @@
         if (fill) fill.style.width = '100%';
         finish();
       } else if (d1 <= 700 && d2 < 420) {
-        say('ورا بعض قوي… خدي نفس بينهم', true);
+        say(COPY.k3, true);
         reset();
         taps = [t];
         lights(1);
       } else {
-        say('مش كده. دقتين ورا بعض، وبعدين واحدة.', true);
+        say(COPY.k4, true);
         reset();
         taps = [t];
         lights(1);
@@ -95,11 +104,11 @@
     done = false;
     stopAuto();
     reset();
-    say('دقّي على الباب');
+    say(COPY.k5);
     if (doorhint) doorhint.style.opacity = '';
     if (reveal) reveal.hidden = true;
     if (cue) cue.hidden = false;
-    if (hint) hint.innerHTML = '<i></i> دقتين ورا بعض، وبعدين واحدة';
+    if (hint) hint.innerHTML = COPY.k6;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 

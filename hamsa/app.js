@@ -1,4 +1,11 @@
 (function(){
+  var COPY = window.SIRR_COPY || {
+    k0: 'قلتيها.<br><b>وأنا سمعتها.</b>',
+    k1: '<i></i> قوليها دلوقتي — بصوتك العادي',
+    k2: '<i></i> مفيش إذن ميكروفون — دوسي «مش قادرة أتكلم» تحت',
+    k3: '<i></i> دوسي على الشمعة الأول',
+    k4: 'قولي بصوت مسموع:<br><b>«وحشتني»</b>'
+  };
   var room=document.getElementById('room'), glow=document.getElementById('glow'),
       flame=document.getElementById('flame'), candle=document.getElementById('candle'),
       fill=document.getElementById('fill'), hint=document.getElementById('hint'),
@@ -25,16 +32,16 @@
     if(done) return; done=true;
     if(mic){mic.stop();mic=null;} running=false;
     if(cue) cue.hidden=true;
-    if(say) say.innerHTML='قلتيها.<br><b>وأنا سمعتها.</b>';
+    if(say) say.innerHTML=COPY.k0;
     paint();
     if(reveal){ reveal.hidden=false; setTimeout(function(){reveal.scrollIntoView({behavior:'smooth',block:'start'});},300); }
   }
   function startMic(){
     if(running||done) return; running=true;
-    if(hint) hint.innerHTML='<i></i> قوليها دلوقتي — بصوتك العادي';
+    if(hint) hint.innerHTML=COPY.k1;
     mic=window.Sense.mic.start(level,function(){
       running=false;
-      if(hint) hint.innerHTML='<i></i> مفيش إذن ميكروفون — دوسي «مش قادرة أتكلم» تحت';
+      if(hint) hint.innerHTML=COPY.k2;
     });
   }
   function auto(ms){
@@ -47,8 +54,8 @@
   if(again) again.addEventListener('click',function(){
     done=false;running=false;p=0;paint();
     if(reveal) reveal.hidden=true; if(cue) cue.hidden=false;
-    if(hint) hint.innerHTML='<i></i> دوسي على الشمعة الأول';
-    if(say) say.innerHTML='قولي بصوت مسموع:<br><b>«وحشتني»</b>';
+    if(hint) hint.innerHTML=COPY.k3;
+    if(say) say.innerHTML=COPY.k4;
     window.scrollTo({top:0,behavior:'smooth'});
   });
   window.addEventListener('sirr:open',function(){

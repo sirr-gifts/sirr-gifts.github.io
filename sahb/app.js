@@ -1,5 +1,11 @@
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: 'كمّلي… لسه في خيط',
+    k1: '<i></i> كمّلي السحب لآخر الخيط',
+    k2: 'اسحبي الكُتيبة لتحت',
+    k3: '<i></i> امسكي الكُتيبة واسحبيها'
+  };
   var thread = document.getElementById('thread'), knot = document.getElementById('knot'),
       pullhint = document.getElementById('pullhint'), hint = document.getElementById('hint'),
       fill = document.getElementById('fill'), skip = document.getElementById('skip'),
@@ -28,8 +34,8 @@
     if (done) return;
     dragging = true;
     startX = e.clientX; startY = e.clientY; startP = p;
-    if (pullhint) pullhint.textContent = 'كمّلي… لسه في خيط';
-    if (hint) hint.innerHTML = '<i></i> كمّلي السحب لآخر الخيط';
+    if (pullhint) pullhint.textContent = COPY.k0;
+    if (hint) hint.innerHTML = COPY.k1;
     try { knot.setPointerCapture(e.pointerId); } catch (err) {}
   }
   function move(e) {
@@ -63,8 +69,8 @@
     done = false; p = 0; paint();
     if (reveal) reveal.hidden = true;
     if (cue) cue.hidden = false;
-    if (pullhint) { pullhint.style.opacity = ''; pullhint.textContent = 'اسحبي الكُتيبة لتحت'; }
-    if (hint) hint.innerHTML = '<i></i> امسكي الكُتيبة واسحبيها';
+    if (pullhint) { pullhint.style.opacity = ''; pullhint.textContent = COPY.k2; }
+    if (hint) hint.innerHTML = COPY.k3;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 

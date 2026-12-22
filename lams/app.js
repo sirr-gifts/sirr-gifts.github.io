@@ -1,5 +1,10 @@
 (function () {
   'use strict';
+  var COPY = window.SIRR_COPY || {
+    k0: '<i></i> سيبي إيدك… المكان بيسخن',
+    k1: '<i></i> حُطّي إيدك تاني، الحرارة بتنزل',
+    k2: '<i></i> حُطّي إيدك وسيبيها'
+  };
   var palm = document.getElementById('palm'), fill = document.getElementById('fill'),
       nowarm = document.getElementById('nowarm'), hint = document.getElementById('hint'),
       skip = document.getElementById('skip'), reveal = document.getElementById('reveal'),
@@ -44,14 +49,14 @@
   palm.addEventListener('pointerdown', function (e) {
     if (done) return;
     holding = true; place(e);
-    if (hint) hint.innerHTML = '<i></i> سيبي إيدك… المكان بيسخن';
+    if (hint) hint.innerHTML = COPY.k0;
     if (palm.setPointerCapture) { try { palm.setPointerCapture(e.pointerId); } catch (err) {} }
   });
   palm.addEventListener('pointermove', function (e) { if (!done) place(e); });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) {
     palm.addEventListener(t, function () {
       holding = false;
-      if (!done && hint) hint.innerHTML = '<i></i> حُطّي إيدك تاني، الحرارة بتنزل';
+      if (!done && hint) hint.innerHTML = COPY.k1;
     });
   });
 
@@ -72,7 +77,7 @@
     if (reveal) reveal.hidden = true;
     if (cue) cue.hidden = false;
     if (nowarm) nowarm.style.opacity = '';
-    if (hint) hint.innerHTML = '<i></i> حُطّي إيدك وسيبيها';
+    if (hint) hint.innerHTML = COPY.k2;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
