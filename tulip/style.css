@@ -43,3 +43,22 @@ body{background:radial-gradient(120% 80% at 50% 0%,#2a1d12 0%,#120c07 58%,#04030
 .stats{position:fixed;left:8px;top:8px;z-index:99;font:700 11px/1.35 ui-monospace,monospace;color:#9dffc4;
   background:rgba(0,0,0,.72);padding:7px 9px;border-radius:9px;white-space:pre;pointer-events:none}
 @media (max-width:360px){.title{font-size:44px}.lead{font-size:12.5px}.card .letter{font-size:17px;line-height:2.1}}
+
+/* ---------- فاخر: القاع يبان كامل، والستيكر يلبس ألوان الصفحة ---------- */
+.page{ padding-bottom:calc(104px + var(--safe-b)); }
+.stage{ height:min(50svh,470px); }
+.cue{ margin-top:12px; gap:9px; }
+.player{
+  background:rgba(14,7,10,.78); color:#f2dcae;
+  border:1px solid rgba(217,178,107,.30);
+  box-shadow:0 8px 20px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,246,232,.10);
+}
+.social .ig{
+  background:linear-gradient(135deg,#6d1a2c 0%,#3c0d18 58%,#260910 100%);
+  color:#f2dcae; border:1px solid rgba(217,178,107,.42);
+  box-shadow:0 8px 20px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,246,232,.12);
+}
+.social .tt{
+  background:#150b0e !important; color:#f2dcae !important;
+  border:1px solid rgba(217,178,107,.30);
+}
