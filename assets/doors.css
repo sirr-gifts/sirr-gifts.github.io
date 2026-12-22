@@ -451,3 +451,7 @@
 /* tag sits with its title, not marooned at the far edge */
 .card__head{ justify-content:flex-start; gap:10px; }
 .card p{ color:rgba(247,237,220,.66); }
+
+/* the direction label repeated the title right under it: gone */
+.list__pill{ display:none; }
+.list__lead, .card p{ text-wrap:pretty; }
