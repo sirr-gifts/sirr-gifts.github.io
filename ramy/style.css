@@ -1,0 +1,27 @@
+:root{--bg:#0a0b0d}
+body{background:radial-gradient(120% 80% at 50% 0%,#131a22 0%,#080b0f 58%,#020304 100%);color:#eef3f9;min-height:100svh}
+.head{text-align:center;padding:24px 0 14px}
+.title{font-size:54px;color:#e6f0fb;text-shadow:0 0 34px rgba(160,200,240,.3)}
+.lead{color:rgba(238,243,249,.6);text-align:center}
+.throw{position:relative;height:44svh;min-height:290px;margin-top:10px;border-radius:24px;overflow:hidden;
+  background:linear-gradient(180deg,#0e1620,#05080b);border:1px solid rgba(160,200,240,.16);
+  box-shadow:inset 0 0 70px rgba(0,0,0,.75);touch-action:none;user-select:none}
+.sky{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 100%,rgba(160,200,240,.12),transparent 70%)}
+.plane{position:absolute;left:50%;bottom:18%;width:56px;height:46px;margin-left:-28px;
+  background:linear-gradient(100deg,#f2f7fd 0 49%,#c3d2e2 49% 100%);
+  clip-path:polygon(50% 0,100% 100%,50% 74%,0 100%);
+  filter:drop-shadow(0 8px 16px rgba(0,0,0,.55));transform:rotate(calc(var(--p,0) * -6deg));
+  transition:transform .08s linear}
+.throwhint{position:absolute;left:0;right:0;bottom:14px;margin:0;text-align:center;font:600 12px/1 var(--sans);color:rgba(238,243,249,.5)}
+.reveal{margin-top:24px;animation:rise .95s cubic-bezier(.2,.7,.2,1) both}
+.reveal[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.card{background:linear-gradient(180deg,#fdf7ec,#f0e2cb);color:#2b1a12;border-radius:20px;padding:26px 22px 24px;box-shadow:0 26px 54px rgba(0,0,0,.55)}
+.card__k{font:600 10.5px/1 var(--sans);letter-spacing:.18em;color:#a52a3c;margin:0 0 14px}
+.card .letter{font-size:18px;line-height:2.15}
+.card .btn--ghost{margin-top:14px}
+.cue{margin-top:16px;display:grid;gap:11px;justify-items:center}
+.cue[hidden]{display:none}
+.meter{width:76%}
+.skip{font:600 11.5px/1.5 var(--sans);color:rgba(255,255,255,.42);text-decoration:underline;text-underline-offset:4px;text-align:center}
+@media (max-width:360px){.title{font-size:46px}.lead{font-size:13px}.card .letter{font-size:17px;line-height:2.1}}

@@ -1,0 +1,27 @@
+:root{--bg:#0b0806;--warm:#ffcf8a}
+body{background:radial-gradient(120% 80% at 50% 0%,#241708 0%,#0f0906 58%,#040302 100%);color:#fdf2e2;min-height:100svh}
+.head{text-align:center;padding:24px 0 14px}
+.title{font-size:52px;color:#ffe7c2;text-shadow:0 0 34px rgba(255,180,90,.3)}
+.lead{color:rgba(253,242,226,.6);text-align:center}
+.clap{position:relative;height:44svh;min-height:290px;margin-top:10px;border-radius:24px;overflow:hidden;
+  display:grid;place-items:center;background:linear-gradient(180deg,#1a1109,#0a0604);
+  border:1px solid rgba(255,180,90,.18);box-shadow:inset 0 0 70px rgba(0,0,0,.75)}
+.hands{display:flex;gap:26px;align-items:center}
+.hands i{display:block;width:74px;height:74px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,rgba(255,207,138,.28),rgba(255,160,70,.08) 60%,transparent 72%);
+  border:1px solid rgba(255,207,138,.3);transition:all .25s}
+.hands i.on{background:radial-gradient(circle at 40% 35%,rgba(255,220,160,.85),rgba(255,160,70,.35) 60%,transparent 75%);
+  box-shadow:0 0 34px rgba(255,190,110,.6);border-color:#ffd79a}
+.claphint{position:absolute;left:0;right:0;bottom:16px;margin:0;text-align:center;font:600 12px/1 var(--sans);color:rgba(253,242,226,.5)}
+.reveal{margin-top:24px;animation:rise .95s cubic-bezier(.2,.7,.2,1) both}
+.reveal[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.card{background:linear-gradient(180deg,#fdf7ec,#f0e2cb);color:#2b1a12;border-radius:20px;padding:26px 22px 24px;box-shadow:0 26px 54px rgba(0,0,0,.55)}
+.card__k{font:600 10.5px/1 var(--sans);letter-spacing:.18em;color:#a52a3c;margin:0 0 14px}
+.card .letter{font-size:18px;line-height:2.15}
+.card .btn--ghost{margin-top:14px}
+.cue{margin-top:16px;display:grid;gap:11px;justify-items:center}
+.cue[hidden]{display:none}
+.meter{width:76%}
+.skip{font:600 11.5px/1.5 var(--sans);color:rgba(255,255,255,.42);text-decoration:underline;text-underline-offset:4px;text-align:center}
+@media (max-width:360px){.title{font-size:46px}.lead{font-size:13px}.card .letter{font-size:17px;line-height:2.1}}
