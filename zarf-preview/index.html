@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#150509">
+<meta name="robots" content="noindex, nofollow">
+<title>الظرف</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sky" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<main>
+
+  <!-- ═════════════ ١ · الظرف ═════════════ -->
+  <section class="screen screen--env" id="s-envelope">
+    <p class="kicker">وصلتك حاجة</p>
+    <h1 class="title">افتحي الظرف</h1>
+    <p class="sub">مفيش استعجال… خديه بالراحة</p>
+
+    <button class="env" id="env" type="button" aria-label="افتحي الظرف">
+      <span class="env__card" aria-hidden="true">
+        <span class="env__card-line"></span>
+        <span class="env__card-line"></span>
+        <span class="env__card-line short"></span>
+        <span class="env__card-heart">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 20s-7-4.5-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.5 12 20 12 20z"/></svg>
+        </span>
+      </span>
+      <span class="env__back" aria-hidden="true"></span>
+      <span class="env__front" aria-hidden="true"></span>
+      <span class="env__flap" aria-hidden="true"></span>
+      <span class="env__seal" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 20s-7-4.5-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.5 12 20 12 20z"/></svg>
+      </span>
+    </button>
+
+    <p class="hint" id="env-hint">دوسي عليه</p>
+  </section>
+
+  <!-- ═════════════ ٢ · الأمنية ═════════════ -->
+  <section class="screen screen--wish" id="s-wish">
+    <p class="kicker">قبل الهدية</p>
+    <h2 class="title">أمنية واحدة بس</h2>
+    <p class="sub">الشمعة اللي قدامك مش للزينة. اتمنّي حاجة واحدة، وبعدين اطفيها.</p>
+
+    <div class="cake-wrap">
+      <svg class="cake" viewBox="0 0 220 210" role="img" aria-label="تورتة وشمعة">
+        <defs>
+          <linearGradient id="cakeBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f8ecd8"/><stop offset=".6" stop-color="#eeddc0"/><stop offset="1" stop-color="#e0c9a6"/>
+          </linearGradient>
+          <linearGradient id="icingG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#f7ebd4"/>
+          </linearGradient>
+          <linearGradient id="flameG" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#f3a03a"/><stop offset=".5" stop-color="#f7c05a"/><stop offset="1" stop-color="#ffe9b0"/>
+          </linearGradient>
+          <radialGradient id="glowG" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffcf7a" stop-opacity=".5"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <ellipse cx="110" cy="192" rx="78" ry="8" fill="#000" opacity=".26"/>
+        <ellipse cx="110" cy="188" rx="76" ry="8" fill="#e9d8bb"/>
+
+        <rect x="46" y="126" width="128" height="60" rx="9" fill="url(#cakeBody)"/>
+        <rect x="46" y="152" width="128" height="9" fill="#a52a3c" opacity=".88"/>
+        <path d="M100 152 q10 -11 20 0 q-10 11 -20 0 z" fill="#c23b4d"/>
+        <circle cx="70" cy="172" r="2.2" fill="#d9b26b" opacity=".8"/>
+        <circle cx="92" cy="180" r="2.2" fill="#d9b26b" opacity=".6"/>
+        <circle cx="150" cy="172" r="2.2" fill="#a52a3c" opacity=".55"/>
+        <circle cx="168" cy="178" r="2.2" fill="#d9b26b" opacity=".7"/>
+
+        <path d="M46 126 v-4 q0 -10 10 -10 h108 q10 0 10 10 v4
+                 q-11 15 -22 3 q-11 15 -22 3 q-11 15 -22 3 q-11 15 -22 3 q-11 15 -20 3 z" fill="url(#icingG)"/>
+        <path d="M46 126 q9 18 20 3 q11 15 22 3 q11 15 22 3 q11 15 22 3 q11 12 22 -3"
+              fill="none" stroke="#e6d2b0" stroke-width="1.2" opacity=".75"/>
+
+        <g class="candle">
+          <rect x="104" y="84" width="11" height="38" rx="4" fill="#f2dfc2"/>
+          <rect x="104" y="84" width="11" height="38" rx="4" fill="none" stroke="#dcc4a1" stroke-width="1"/>
+          <path d="M104 94 l11 5 M104 106 l11 5" stroke="#c9636f" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M109.5 78 v6" stroke="#3a2a22" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+
+        <circle class="glow" cx="109.5" cy="70" r="26" fill="url(#glowG)"/>
+        <g class="flame">
+          <path d="M109.5 50 c7 9 9 14 9 19 a9 9 0 0 1 -18 0 c0 -5 2 -10 9 -19 z" fill="url(#flameG)"/>
+          <path d="M109.5 61 c3 4 4 6 4 8 a4 4 0 0 1 -8 0 c0 -2 1 -4 4 -8 z" fill="#fff3cf"/>
+        </g>
+        <g class="smoke">
+          <path d="M109.5 58 c-6 -8 4 -13 -1 -21 c-4 -7 3 -11 0 -17" fill="none" stroke="#cfc3b4" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </svg>
+
+      <div class="wishcard" id="wishcard">
+        <p class="wishcard__q">متأكدة؟</p>
+        <p class="wishcard__s">أمنية واحدة بس، ومش هتتكرر.</p>
+        <button class="btn" id="btn-wish" type="button">أه، أمنية واحدة</button>
+      </div>
+    </div>
+
+    <p class="done" id="wish-done" hidden>خلاص. الأمنية طلعت، والهدية مستنياكي.</p>
+    <p class="hint" id="wish-hint" hidden>انزلي</p>
+  </section>
+
+  <!-- ═════════════ ٣ · الرسالة ═════════════ -->
+  <section class="screen screen--letter" id="s-letter">
+    <p class="kicker">الرسالة</p>
+    <article class="paper reveal">
+      <svg class="bow" viewBox="0 0 160 90" aria-hidden="true">
+        <defs>
+          <linearGradient id="bowL" x1=".2" y1="0" x2=".8" y2="1">
+            <stop offset="0" stop-color="#a52a3c"/><stop offset="1" stop-color="#5a0f1c"/>
+          </linearGradient>
+          <linearGradient id="bowR" x1=".8" y1="0" x2=".2" y2="1">
+            <stop offset="0" stop-color="#b02f42"/><stop offset="1" stop-color="#66121f"/>
+          </linearGradient>
+        </defs>
+        <path d="M78 44 C60 24 34 18 26 32 C19 45 38 56 78 48 Z" fill="url(#bowL)"/>
+        <path d="M82 44 C100 24 126 18 134 32 C141 45 122 56 82 48 Z" fill="url(#bowR)"/>
+        <path d="M78 48 C64 60 52 74 46 86 L60 86 C64 74 72 60 82 52 Z" fill="url(#bowL)" opacity=".95"/>
+        <path d="M82 48 C96 60 108 74 114 86 L100 86 C96 74 88 60 78 52 Z" fill="url(#bowR)" opacity=".95"/>
+        <ellipse cx="80" cy="46" rx="13" ry="11" fill="#7a1727"/>
+        <ellipse cx="76" cy="43" rx="5" ry="4" fill="#c05a6b" opacity=".45"/>
+      </svg>
+
+      <div class="paper__in">
+        <p class="paper__greet">ضي،</p>
+        <div class="paper__body">
+          <p>مش عارف أبدأ فين، فبدأت بالحاجات اللي بتفكرني بيكي.</p>
+          <p>كل مرة أسمع الأغنية اللي تحت، بفتكر المشوار اللي في المطرة وإحنا مبلولين وضايعين.</p>
+          <p>والأماكن اللي في الخريطة دي كلها حصلت فيها حاجة صغيرة، وأنا فاكرها كلها بالتفصيل.</p>
+          <p>كل سنة وإنتي طيبة، وعقبال سنين كتير نعدها سوا.</p>
+        </div>
+        <p class="paper__sign">اللي بيحبك</p>
+      </div>
+    </article>
+    <p class="hint">انزلي</p>
+  </section>
+
+  <!-- ═════════════ ٤ · الأغاني ═════════════ -->
+  <section class="screen screen--songs" id="s-songs">
+    <header class="head">
+      <p class="kicker">بلاي ليست</p>
+      <h2 class="title">أغانينا</h2>
+      <p class="sub">كل أغنية هنا ليها حكاية</p>
+    </header>
+
+    <div class="playlist reveal">
+      <button class="track is-active" data-play="1" type="button">
+        <span class="track__n">٠١</span>
+        <span class="track__meta">
+          <span class="track__t">أغنيتنا</span>
+          <span class="track__a">إحنا الاتنين</span>
+        </span>
+        <span class="track__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="track__d">١:٠٠</span>
+      </button>
+      <div class="track is-off">
+        <span class="track__n">٠٢</span>
+        <span class="track__meta">
+          <span class="track__t">تملي معاك</span>
+          <span class="track__a">عمرو دياب</span>
+        </span>
+        <span class="track__d">٤:٢٦</span>
+      </div>
+      <div class="track is-off">
+        <span class="track__n">٠٣</span>
+        <span class="track__meta">
+          <span class="track__t">بحبك وحشتيني</span>
+          <span class="track__a">تامر حسني</span>
+        </span>
+        <span class="track__d">٤:١٢</span>
+      </div>
+      <div class="track is-off">
+        <span class="track__n">٠٤</span>
+        <span class="track__meta">
+          <span class="track__t">لسه بعيدة</span>
+          <span class="track__a">رامي صبري</span>
+        </span>
+        <span class="track__d">٣:٥٨</span>
+      </div>
+      <p class="playlist__note">باقي الأغاني بتتضاف هنا.</p>
+    </div>
+    <p class="hint">انزلي</p>
+  </section>
+
+  <!-- ═════════════ ٥ · خريطة الذكريات ═════════════ -->
+  <section class="screen screen--map" id="s-map">
+    <header class="head">
+      <p class="kicker">الأماكن</p>
+      <h2 class="title">خريطة الذكريات</h2>
+      <p class="sub">دوسي على أي علامة</p>
+    </header>
+
+    <div class="mapcard reveal">
+      <svg class="map" viewBox="0 0 340 300" role="img" aria-label="خريطة الأماكن">
+        <rect x="0" y="0" width="340" height="300" rx="18" fill="#f1e5cf"/>
+        <ellipse cx="66" cy="64" rx="46" ry="30" fill="#dfe4cc" opacity=".85"/>
+        <ellipse cx="286" cy="236" rx="52" ry="34" fill="#dfe4cc" opacity=".7"/>
+        <path d="M-10 210 C 60 196 96 224 168 214 C 232 205 268 236 350 224" fill="none" stroke="#cbd7df" stroke-width="12" stroke-linecap="round"/>
+        <g stroke="#e5d6ba" stroke-width="7" stroke-linecap="round" fill="none">
+          <path d="M20 20 L 320 108"/>
+          <path d="M40 300 L 120 150 L 210 44"/>
+          <path d="M-6 132 L 346 172"/>
+        </g>
+        <g stroke="#ecdcc2" stroke-width="3.4" stroke-linecap="round" fill="none">
+          <path d="M0 84 L 340 44"/>
+          <path d="M120 0 L 96 300"/>
+          <path d="M232 0 L 250 300"/>
+          <path d="M0 258 L 340 288"/>
+        </g>
+        <path id="route" d="M76 196 C 120 176 128 132 172 118 C 214 105 232 84 258 62" fill="none"
+              stroke="#c99a4f" stroke-width="2.4" stroke-dasharray="5 7" stroke-linecap="round" opacity=".85"/>
+
+        <g class="pin" data-pin="0" tabindex="0" role="button" aria-label="أول مرة">
+          <circle cx="76" cy="196" r="17" fill="#000" opacity=".12"/>
+          <circle cx="76" cy="192" r="14" fill="#5d1a2b"/>
+          <text x="76" y="197" text-anchor="middle" font-size="12" fill="#f7eddc" font-family="system-ui">١</text>
+        </g>
+        <g class="pin" data-pin="1" tabindex="0" role="button" aria-label="قهوتنا">
+          <circle cx="128" cy="128" r="17" fill="#000" opacity=".12"/>
+          <circle cx="128" cy="124" r="14" fill="#5d1a2b"/>
+          <text x="128" y="129" text-anchor="middle" font-size="12" fill="#f7eddc" font-family="system-ui">٢</text>
+        </g>
+        <g class="pin" data-pin="2" tabindex="0" role="button" aria-label="البلكونة">
+          <circle cx="200" cy="106" r="17" fill="#000" opacity=".12"/>
+          <circle cx="200" cy="102" r="14" fill="#5d1a2b"/>
+          <text x="200" y="107" text-anchor="middle" font-size="12" fill="#f7eddc" font-family="system-ui">٣</text>
+        </g>
+        <g class="pin" data-pin="3" tabindex="0" role="button" aria-label="المطار">
+          <circle cx="258" cy="62" r="17" fill="#000" opacity=".12"/>
+          <circle cx="258" cy="58" r="14" fill="#5d1a2b"/>
+          <text x="258" y="63" text-anchor="middle" font-size="12" fill="#f7eddc" font-family="system-ui">٤</text>
+        </g>
+      </svg>
+
+      <div class="mapcard__info" id="map-info">
+        <p class="mapcard__place">أول مرة</p>
+        <p class="mapcard__date">أكتوبر ٢٠٢٣ · الكلية</p>
+        <p class="mapcard__line">أول مرة شفتك واقفة في الشمس، وكنت عايز أقول حاجة ومسكت.</p>
+      </div>
+    </div>
+    <p class="hint">انزلي</p>
+  </section>
+
+  <!-- ═════════════ ٦ · أحلى صورك ═════════════ -->
+  <section class="screen screen--pics" id="s-pics">
+    <header class="head">
+      <p class="kicker">الصور</p>
+      <h2 class="title">أحلى صورك عندي</h2>
+      <p class="sub">دوسي على أي صورة تكبر</p>
+    </header>
+
+    <div class="polas reveal" id="polas">
+      <button class="pola" type="button" data-full="assets/img/photos/memory-01.jpg">
+        <img src="assets/img/photos/memory-01.jpg" alt="" loading="lazy">
+        <span class="pola__cap">المشوار اللي في المطرة</span>
+      </button>
+      <button class="pola" type="button" data-full="assets/img/photos/memory-03.jpg">
+        <img src="assets/img/photos/memory-03.jpg" alt="" loading="lazy">
+        <span class="pola__cap">وإحنا ماشيين على الماية</span>
+      </button>
+      <button class="pola" type="button" data-full="assets/img/photos/memory-06.jpg">
+        <img src="assets/img/photos/memory-06.jpg" alt="" loading="lazy">
+        <span class="pola__cap">الشمس اللي غابت وإحنا ساكتين</span>
+      </button>
+      <button class="pola" type="button" data-full="assets/img/photos/memory-05.jpg">
+        <img src="assets/img/photos/memory-05.jpg" alt="" loading="lazy">
+        <span class="pola__cap">البحر</span>
+      </button>
+    </div>
+    <p class="hint">انزلي</p>
+  </section>
+
+  <!-- ═════════════ ٧ · أغنيتنا (كاسيت) ═════════════ -->
+  <section class="screen screen--song" id="s-song">
+    <header class="head">
+      <p class="kicker">آخر حاجة</p>
+      <h2 class="title">أغنيتنا</h2>
+      <p class="sub">دوسي على التشغيل</p>
+    </header>
+
+    <div class="cassette reveal" id="cassette">
+      <svg class="tape" viewBox="0 0 300 196" role="img" aria-label="كاسيت">
+        <defs>
+          <linearGradient id="shellG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f9efdc"/><stop offset="1" stop-color="#e5d2b1"/>
+          </linearGradient>
+          <linearGradient id="winG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3a1a24"/><stop offset="1" stop-color="#1c080b"/>
+          </linearGradient>
+        </defs>
+
+        <ellipse cx="150" cy="190" rx="118" ry="7" fill="#000" opacity=".3"/>
+        <rect x="3" y="3" width="294" height="178" rx="14" fill="url(#shellG)" stroke="#d9c4a2" stroke-width="1.5"/>
+
+        <rect x="18" y="16" width="264" height="76" rx="8" fill="#fffaf0" stroke="#e3d0af" stroke-width="1"/>
+        <text x="34" y="36" direction="ltr" text-anchor="start" font-family="system-ui,sans-serif" font-size="8.5" letter-spacing="1.4" fill="#b09a7c">SIDE A</text>
+        <text x="266" y="36" direction="ltr" text-anchor="end" font-family="'Playfair Display',serif" font-style="italic" font-size="14" fill="#8a2b3a">our song</text>
+        <text x="150" y="61" direction="rtl" text-anchor="middle" font-family="'Amiri',serif" font-size="17" fill="#5d1a2b">أغنيتنا — ليكي</text>
+        <text x="150" y="79" direction="rtl" text-anchor="middle" font-family="'Amiri',serif" font-size="11" fill="#a08b6e">دقيقة واحدة · تسجيل خاص</text>
+
+        <rect x="46" y="102" width="208" height="58" rx="10" fill="url(#winG)"/>
+
+        <g class="reel reel--l">
+          <circle cx="104" cy="131" r="22" fill="#f2e3c8"/>
+          <g stroke="#8d7355" stroke-width="2.6" stroke-linecap="round">
+            <path d="M104 115 v-6"/><path d="M117 123 l5 -4"/><path d="M117 139 l5 4"/>
+            <path d="M104 147 v6"/><path d="M91 139 l-5 4"/><path d="M91 123 l-5 -4"/>
+          </g>
+          <circle cx="104" cy="131" r="5.5" fill="#5d1a2b"/>
+        </g>
+        <g class="reel reel--r">
+          <circle cx="196" cy="131" r="22" fill="#f2e3c8"/>
+          <g stroke="#8d7355" stroke-width="2.6" stroke-linecap="round">
+            <path d="M196 115 v-6"/><path d="M209 123 l5 -4"/><path d="M209 139 l5 4"/>
+            <path d="M196 147 v6"/><path d="M183 139 l-5 4"/><path d="M183 123 l-5 -4"/>
+          </g>
+          <circle cx="196" cy="131" r="5.5" fill="#5d1a2b"/>
+        </g>
+        <rect x="124" y="123" width="52" height="16" rx="4" fill="#3b1a22" opacity=".55"/>
+
+        <path d="M104 166 h92 l-8 12 h-76 z" fill="#dcc7a4"/>
+        <circle cx="24" cy="172" r="4" fill="#cbb48f"/><circle cx="276" cy="172" r="4" fill="#cbb48f"/>
+        <circle cx="24" cy="24" r="4" fill="#cbb48f"/><circle cx="276" cy="24" r="4" fill="#cbb48f"/>
+      </svg>
+
+      <div class="controls">
+        <button class="btn btn--play" id="btn-play" type="button" aria-label="تشغيل">
+          <svg class="ico-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <svg class="ico-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/></svg>
+        </button>
+        <div class="bar">
+          <input id="seek" class="seek" type="range" min="0" max="100" value="0" step="0.1" dir="ltr" aria-label="موضع الأغنية">
+          <div class="times" dir="ltr"><span id="t-now">0:00</span><span id="t-dur">0:00</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="end">
+      <p class="end__line">اتعمل بحب عشانك</p>
+      <p class="end__brand">سرّ · هدايا على لينك</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox__x" id="lightbox-x" type="button" aria-label="قفل">×</button>
+  <img id="lightbox-img" src="" alt="">
+  <p class="lightbox__cap" id="lightbox-cap"></p>
+</div>
+
+<audio id="audio" preload="metadata" playsinline src="assets/audio/song.mp3"></audio>
+
+<script src="love-gate.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
