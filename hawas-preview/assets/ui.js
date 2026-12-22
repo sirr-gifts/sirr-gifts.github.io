@@ -62,6 +62,32 @@
     document.body.appendChild(b);
   });
 
+  /* ---------- الأزرار تختفي وقت قراءة الرسالة ---------- */
+  (function () {
+    var rev = document.getElementById('reveal');
+    if (!rev) return;
+    var floats = [document.getElementById('player'), document.querySelector('.social')].filter(Boolean);
+    floats.forEach(function (e) { e.style.transition = 'opacity .35s ease'; });
+    var hidden = false;
+    function upd() {
+      var r = rev.getBoundingClientRect();
+      var reading = !rev.hidden && r.top < window.innerHeight * 0.94 && r.bottom > 40;
+      if (reading === hidden) return;
+      hidden = reading;
+      floats.forEach(function (e) {
+        e.style.opacity = reading ? '0' : '';
+        e.style.pointerEvents = reading ? 'none' : '';
+      });
+    }
+    window.addEventListener('scroll', upd, { passive: true });
+    setInterval(upd, 500);
+    // أول ما الرسالة تبان، الأزرار تختفي في نفس اللحظة
+    if (window.MutationObserver) {
+      new MutationObserver(upd).observe(rev, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    upd();
+  })();
+
   /* ---------- الأغنية ---------- */
   var player = document.getElementById('player');
   var audio = document.getElementById('audio');
@@ -78,7 +104,11 @@
         audio.play().then(function () {
           player.setAttribute('aria-pressed', 'true');
           if (plabel) plabel.textContent = 'وقّف الأغنية';
-        }).catch(function () { dead = true; player.style.opacity = .3; });
+        }).catch(function () {
+          // مفيش صوت (ملف ناقص أو المتصفح رافض) — الزرار يفضل شكله مفهوم
+          dead = true; player.style.opacity = .3; player.disabled = true;
+          if (plabel) plabel.textContent = 'مكان الأغنية';
+        });
       } else {
         audio.pause();
         player.setAttribute('aria-pressed', 'false');

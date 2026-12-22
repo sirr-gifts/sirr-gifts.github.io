@@ -21,10 +21,22 @@ body{background:radial-gradient(120% 80% at 50% 0%,#12161f 0%,#06070b 60%,#03040
   padding:30px 22px;opacity:0;transition:opacity .12s linear}
 .glowtext{font-family:var(--serif);font-size:19px;line-height:1.9;text-align:center;margin:0;
   color:#c9f7e4;text-shadow:0 0 10px rgba(120,255,200,.55),0 0 28px rgba(80,220,170,.35)}
-.ph{width:64%;aspect-ratio:4/3;border-radius:10px;display:grid;place-items:center;
-  background:linear-gradient(160deg,rgba(40,70,90,.5),rgba(10,20,30,.6));
-  border:1px solid rgba(150,255,220,.28);box-shadow:0 0 30px rgba(80,220,170,.18)}
-.ph span{font:600 10px/1 var(--sans);color:rgba(180,255,230,.5);letter-spacing:.1em}
+.ph{position:relative;width:64%;aspect-ratio:4/3;border-radius:10px;display:grid;place-items:center;overflow:hidden;
+  background:
+    radial-gradient(9% 7% at 68% 26%,rgba(215,255,240,.55),transparent 70%),
+    radial-gradient(46% 40% at 68% 30%,rgba(120,225,200,.18),transparent 76%),
+    radial-gradient(26% 30% at 30% 58%,rgba(0,0,0,.9),transparent 74%),
+    radial-gradient(34% 42% at 34% 66%,rgba(0,0,0,.75),transparent 78%),
+    radial-gradient(70% 60% at 50% 42%,rgba(30,80,78,.55),transparent 80%),
+    radial-gradient(120% 42% at 50% 100%,rgba(0,0,0,.8),transparent 70%),
+    linear-gradient(180deg,#183032 0%,#0d1f21 58%,#050b0c 100%);
+  border:1px solid rgba(150,255,220,.22);box-shadow:0 0 30px rgba(80,220,170,.14),inset 0 0 30px rgba(0,0,0,.6)}
+.ph::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)' opacity='0.42'/%3E%3C/svg%3E");opacity:.55;mix-blend-mode:overlay;pointer-events:none}
+.ph::after{content:"ديمو";position:absolute;left:6px;top:6px;padding:3px 6px;border-radius:4px;
+  background:rgba(0,0,0,.5);color:rgba(150,255,220,.7);font:700 8px/1 var(--sans);letter-spacing:.1em}
+.ph span{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 6px;text-align:center;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.78));
+  font:600 9.5px/1 var(--sans);color:rgba(190,255,235,.6);letter-spacing:.08em}
 .veil{position:absolute;inset:0;opacity:var(--v,1);
   background:
     radial-gradient(38% 30% at 28% 20%,#ffffff,transparent 72%),
@@ -49,3 +61,9 @@ body{background:radial-gradient(120% 80% at 50% 0%,#12161f 0%,#06070b 60%,#03040
 .card__k{font:600 10.5px/1 var(--sans);letter-spacing:.18em;color:#a52a3c;margin:0 0 14px}
 .card .sig{color:#7a1727;text-align:left}
 #again{margin:16px auto 0;display:flex}
+
+/* --- ضبط المقاس على الموبايل --- */
+.card{padding-bottom:92px}
+.card .letter{font-size:18px;line-height:2.15}
+.card__k{letter-spacing:.16em;margin-bottom:16px}
+@media (max-width:360px){.title{font-size:44px}.lead{font-size:13px}}

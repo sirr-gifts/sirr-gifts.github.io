@@ -17,8 +17,13 @@ body{background:radial-gradient(120% 80% at 50% 0%,#111a15 0%,#070a08 58%,#03050
 @keyframes snow{0%{transform:translate(0,0)}50%{transform:translate(-7%,4%)}100%{transform:translate(5%,-6%)}}
 .pic{position:absolute;inset:0;display:grid;place-items:center;opacity:var(--sig,0);
   filter:blur(calc(var(--br,9) * 1px)) saturate(.8);transform:scale(var(--sc,1.04));transition:filter .2s,transform .2s}
-.pic .ph{width:70%;aspect-ratio:4/3;border-radius:6px;display:grid;place-items:center;
-  background:linear-gradient(160deg,#2d4a3a,#132018);border:1px solid rgba(160,255,200,.2)}
+.pic .ph{position:relative;width:70%;aspect-ratio:4/3;border-radius:6px;display:grid;place-items:center;overflow:hidden;
+  background:
+    radial-gradient(9% 7% at 64% 30%,rgba(200,255,225,.4),transparent 70%),
+    radial-gradient(34% 28% at 50% 46%,rgba(90,220,170,.14),transparent 78%),
+    linear-gradient(180deg,#16261d,#080f0b);
+  border:1px solid rgba(160,255,200,.16)}
+.pic .ph::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)' opacity='0.42'/%3E%3C/svg%3E");opacity:.35;mix-blend-mode:overlay;pointer-events:none}
 .pic .ph span{font:600 10px/1 var(--sans);color:rgba(180,255,210,.45);letter-spacing:.1em}
 .live{position:absolute;left:10px;top:9px;display:inline-flex;align-items:center;gap:6px;
   font:700 9.5px/1 var(--sans);letter-spacing:.1em;color:#eafff2;
@@ -54,3 +59,9 @@ body{background:radial-gradient(120% 80% at 50% 0%,#111a15 0%,#070a08 58%,#03050
 .card__k{font:600 10.5px/1 var(--sans);letter-spacing:.18em;color:#a52a3c;margin:0 0 14px}
 .card .sig{color:#7a1727;text-align:left}
 #again{margin:16px auto 0;display:flex}
+
+/* --- ضبط المقاس على الموبايل --- */
+.card{padding-bottom:92px}
+.card .letter{font-size:18px;line-height:2.15}
+.card__k{letter-spacing:.16em;margin-bottom:16px}
+@media (max-width:360px){.title{font-size:44px}.lead{font-size:13px}}
