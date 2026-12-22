@@ -4,6 +4,10 @@
 (function () {
   'use strict';
 
+  /* القفل بكلمة السر اتشال — الهدية بتفتح على طول */
+  var earlyGate = document.getElementById('gate');
+  if (earlyGate && earlyGate.parentNode) earlyGate.parentNode.removeChild(earlyGate);
+
   /* ---------- القفل ---------- */
   var gate = document.getElementById('gate');
   var word = String(window.SIRR_PASS || 'love').toLowerCase();
