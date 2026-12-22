@@ -1,0 +1,31 @@
+:root{--bg:#080b0a;--gold:#d9b26b}
+body{background:radial-gradient(120% 80% at 50% 0%,#12191a 0%,#080c0d 58%,#020404 100%);color:#eef6f4;min-height:100svh}
+.head{text-align:center;padding:24px 0 14px}
+.title{font-size:56px;color:#ffeccb;text-shadow:0 0 34px rgba(217,178,107,.35)}
+.lead{color:rgba(238,246,244,.6);text-align:center}
+.word{margin-top:10px;border-radius:24px;padding:22px 16px 18px;background:linear-gradient(180deg,#101a1a,#070d0d);
+  border:1px solid rgba(217,178,107,.18);box-shadow:inset 0 0 60px rgba(0,0,0,.7)}
+.slots{display:flex;justify-content:center;gap:10px;margin-bottom:20px}
+.slots i{display:grid;place-items:center;width:56px;height:64px;border-radius:14px;font:700 26px/1 var(--sans);font-style:normal;
+  background:rgba(0,0,0,.4);border:1px dashed rgba(217,178,107,.32);color:#ffe6c4;transition:all .2s}
+.slots i.on{border-style:solid;border-color:var(--gold);box-shadow:0 0 18px rgba(217,178,107,.25);background:rgba(217,178,107,.1)}
+.slots.shake{animation:shk .34s ease-in-out}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.tiles{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.tiles button{width:58px;height:58px;border-radius:14px;font:700 24px/1 var(--sans);color:#ffe9cf;
+  background:linear-gradient(160deg,#1c2a2a,#101a1a);border:1px solid rgba(217,178,107,.24);transition:transform .12s,opacity .2s}
+.tiles button:active{transform:scale(.94)}
+.tiles button.used{opacity:.22;pointer-events:none;transform:scale(.9)}
+.wordhint{margin:16px 0 0;text-align:center;font:600 11.5px/1.6 var(--sans);color:rgba(238,246,244,.45)}
+.reveal{margin-top:24px;animation:rise .95s cubic-bezier(.2,.7,.2,1) both}
+.reveal[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.card{background:linear-gradient(180deg,#fdf7ec,#f0e2cb);color:#2b1a12;border-radius:20px;padding:26px 22px 24px;box-shadow:0 26px 54px rgba(0,0,0,.55)}
+.card__k{font:600 10.5px/1 var(--sans);letter-spacing:.18em;color:#a52a3c;margin:0 0 14px}
+.card .letter{font-size:18px;line-height:2.15}
+.card .btn--ghost{margin-top:14px}
+.cue{margin-top:16px;display:grid;gap:11px;justify-items:center}
+.cue[hidden]{display:none}
+.meter{width:76%}
+.skip{font:600 11.5px/1.5 var(--sans);color:rgba(255,255,255,.42);text-decoration:underline;text-underline-offset:4px;text-align:center}
+@media (max-width:360px){.title{font-size:46px}.lead{font-size:13px}.card .letter{font-size:17px;line-height:2.1}}
