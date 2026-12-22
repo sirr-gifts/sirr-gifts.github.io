@@ -32,6 +32,39 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  /* ---------- شريحة الإرشاد جوه اللوحة ---------- */
+  (function () {
+    var main = document.querySelector('main.page');
+    if (!main) return;
+    var secs = main.querySelectorAll('section');
+    var panel = null;
+    for (var i = 0; i < secs.length; i++) {
+      if (!secs[i].classList.contains('reveal')) { panel = secs[i]; break; }
+    }
+    if (!panel || panel.hasAttribute('data-noaff')) return;
+    var txt = panel.getAttribute('data-aff');
+    if (!txt) return;
+    var chip = document.createElement('p');
+    chip.className = 'aff';
+    chip.innerHTML = '<i></i>' + txt;
+    panel.appendChild(chip);
+    // كل سطور الإرشاد تحت/جوه اللوحة تختفي طول ما الشريحة ظاهرة
+    var quiet = [];
+    var hintEl = document.getElementById('hint');
+    if (hintEl) quiet.push(hintEl);
+    var inner = panel.querySelectorAll('[class$="hint"],[class$="state"],.nowarm');
+    for (var j = 0; j < inner.length; j++) quiet.push(inner[j]);
+    quiet.forEach(function (el) { el.style.transition = 'opacity .3s ease'; el.style.opacity = '0'; });
+    function kill() {
+      chip.classList.add('gone');
+      quiet.forEach(function (el) { el.style.opacity = ''; });
+      setTimeout(function () { chip.remove(); }, 420);
+    }
+    panel.addEventListener('pointerdown', kill, { once: true });
+    panel.addEventListener('click', kill, { once: true });
+    setTimeout(function () { if (chip.parentNode) chip.classList.add('gone'); }, 9000);
+  })();
+
   window.Kit = {
     finish: finish,
     isDone: function () { return done; },

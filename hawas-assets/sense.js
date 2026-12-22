@@ -84,7 +84,7 @@
 
     function onOrient(e) {
       if (stopped) return;
-      if (handlers.onTilt) handlers.onTilt(e.beta || 0, e.gamma || 0);
+      if (handlers.onTilt) handlers.onTilt(e.beta || 0, e.gamma || 0, e.alpha || 0);
     }
 
     window.addEventListener('devicemotion', onMotion, { passive: true });

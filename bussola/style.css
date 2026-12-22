@@ -1,0 +1,29 @@
+:root{--bg:#070a0b;--ice:#9fd8e8}
+body{background:radial-gradient(120% 80% at 50% 0%,#0e1a20 0%,#070c10 58%,#020405 100%);color:#e9f6fb;min-height:100svh}
+.head{text-align:center;padding:24px 0 14px}
+.title{font-size:54px;color:#dff2fa;text-shadow:0 0 34px rgba(159,216,232,.32)}
+.lead{color:rgba(233,246,251,.6);text-align:center}
+.compass{position:relative;height:46svh;min-height:300px;margin-top:10px;border-radius:50%;overflow:hidden;
+  display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#122028,#060b0e 70%);
+  border:1px solid rgba(159,216,232,.18);box-shadow:inset 0 0 70px rgba(0,0,0,.8);
+  width:min(80%,320px);margin-left:auto;margin-right:auto;aspect-ratio:1}
+.ring2{position:absolute;inset:18px;border-radius:50%;border:1px dashed rgba(159,216,232,.25)}
+.needle{position:absolute;width:6px;height:44%;border-radius:4px;
+  background:linear-gradient(180deg,#ff9a9a 0 48%,#e9f6fb 48% 100%);
+  transform-origin:50% 50%;transform:rotate(calc(var(--a,0) * 1deg));transition:transform .1s linear;
+  box-shadow:0 0 18px rgba(159,216,232,.35)}
+.needle::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;
+  border-radius:50%;background:#0b1418;border:2px solid rgba(233,246,251,.6)}
+.comphint{position:absolute;left:0;right:0;bottom:6px;margin:0;text-align:center;font:600 11.5px/1 var(--sans);color:rgba(233,246,251,.5)}
+.reveal{margin-top:24px;animation:rise .95s cubic-bezier(.2,.7,.2,1) both}
+.reveal[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.card{background:linear-gradient(180deg,#fdf7ec,#f0e2cb);color:#2b1a12;border-radius:20px;padding:26px 22px 24px;box-shadow:0 26px 54px rgba(0,0,0,.55)}
+.card__k{font:600 10.5px/1 var(--sans);letter-spacing:.18em;color:#a52a3c;margin:0 0 14px}
+.card .letter{font-size:18px;line-height:2.15}
+.card .btn--ghost{margin-top:14px}
+.cue{margin-top:16px;display:grid;gap:11px;justify-items:center}
+.cue[hidden]{display:none}
+.meter{width:76%}
+.skip{font:600 11.5px/1.5 var(--sans);color:rgba(255,255,255,.42);text-decoration:underline;text-underline-offset:4px;text-align:center}
+@media (max-width:360px){.title{font-size:46px}.lead{font-size:13px}.card .letter{font-size:17px;line-height:2.1}}

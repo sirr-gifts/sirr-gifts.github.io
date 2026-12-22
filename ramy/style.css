@@ -25,3 +25,10 @@ body{background:radial-gradient(120% 80% at 50% 0%,#131a22 0%,#080b0f 58%,#02030
 .meter{width:76%}
 .skip{font:600 11.5px/1.5 var(--sans);color:rgba(255,255,255,.42);text-decoration:underline;text-underline-offset:4px;text-align:center}
 @media (max-width:360px){.title{font-size:46px}.lead{font-size:13px}.card .letter{font-size:17px;line-height:2.1}}
+
+.plane{translate:0 0;animation:bob 2.8s ease-in-out infinite}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.throw::after{content:"";position:absolute;left:50%;bottom:8%;width:2px;height:54%;transform:translateX(-50%);
+  background:repeating-linear-gradient(180deg,rgba(205,228,248,.5) 0 8px,transparent 8px 17px);
+  animation:up 2.4s linear infinite;pointer-events:none}
+@keyframes up{0%{opacity:0;transform:translate(-50%,12px)}35%{opacity:.6}100%{opacity:0;transform:translate(-50%,-22px)}}
