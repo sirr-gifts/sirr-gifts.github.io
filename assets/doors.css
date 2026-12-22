@@ -293,3 +293,161 @@
 
 .door__label{ font-size:14.5px; }
 }
+
+/* ==========================================================================
+   سرّ | SIRR — مراجعة «فاخر» (طبقة تجميل فوق الأنماط الأصلية)
+   Restraint pass: no letter-spacing on Arabic, hairline rules instead of
+   filled boxes, quieter ornament, softer depth.
+   ========================================================================== */
+
+/* --- Arabic must never be letter-spaced: it breaks the joins ------------- */
+.doors__kick,
+.door__label,
+.door__count,
+.list__pill,
+.group__t,
+.card__tag,
+.doors__title span{ letter-spacing:0; }
+
+/* --- المقدمة ------------------------------------------------------------- */
+.doors{ padding-bottom:40px; }
+.doors__kick{
+  font-size:12px;
+  color:rgba(217,178,107,.92);
+  margin-bottom:12px;
+}
+.doors__title{ font-size:clamp(29px,7.9vw,35px); line-height:1.42; margin-bottom:26px; }
+.doors__title span{ font-size:clamp(14.5px,4vw,17px); color:rgba(247,237,220,.58); margin-top:8px; }
+
+/* --- البابين ------------------------------------------------------------- */
+.doors__grid{ gap:14px; }
+
+.door__frame{
+  border:1px solid rgba(217,178,107,.30);
+  box-shadow:
+    inset 0 1px 0 rgba(255,246,232,.10),
+    inset 0 0 40px rgba(0,0,0,.62),
+    0 8px 22px rgba(0,0,0,.30);
+}
+.door--boy .door__frame{ border-color:rgba(217,178,107,.24); }
+
+/* a second hairline inside the arch = the weight of a real frame */
+.door__arch{ inset:9px; border-color:rgba(242,220,174,.11); }
+
+/* the sheen sits low and stays quiet */
+.door__frame::after{ height:44%; }
+
+/* the smudged ellipse under each door read cheap: gone */
+.door::after{ display:none; }
+
+/* engraved diamond instead of a heart/star glyph */
+.door__orn{
+  font-size:0;
+  top:26%;
+  width:9px; height:9px;
+  border:1px solid rgba(242,220,174,.55);
+  transform:translateX(-50%) rotate(45deg);
+  transition:border-color .45s ease, box-shadow .45s ease;
+}
+.door__orn::before{
+  content:'';
+  position:absolute;
+  inset:2.5px;
+  background:rgba(242,220,174,.45);
+}
+.door:hover .door__orn,
+.door:focus-visible .door__orn{
+  border-color:#fbeac6;
+  box-shadow:0 0 12px rgba(242,220,174,.45);
+}
+
+.door__label{ margin-top:13px; font-size:17px; color:#fdf6e8; }
+.door__sub{ font-size:12px; color:rgba(247,237,220,.42); margin-top:1px; }
+.door__count{
+  margin-top:7px;
+  font-size:10.5px;
+  color:rgba(242,220,174,.9);
+  padding:3px 11px;
+  border:1px solid rgba(217,178,107,.22);
+  background:rgba(217,178,107,.05);
+}
+
+.doors__note{ margin-top:28px; font-size:12.5px; color:rgba(247,237,220,.34); }
+
+/* --- قائمة الاتجاه ------------------------------------------------------- */
+.list__pill{ font-size:11.5px; color:rgba(217,178,107,.85); }
+.back{ border-color:rgba(217,178,107,.22); color:rgba(247,237,220,.72); }
+.list__title{ font-size:clamp(27px,7.2vw,32px); }
+.list__lead{ font-size:14px; color:rgba(247,237,220,.58); }
+
+/* group heading: gold label + a rule that fades at both ends */
+.group__t{
+  margin:30px 0 2px;
+  font-size:12px;
+  color:rgba(217,178,107,.88);
+  border-bottom:0;
+  padding-bottom:0;
+  position:relative;
+}
+.group__t::after{
+  content:'';
+  display:block;
+  height:1px;
+  margin-top:11px;
+  background:linear-gradient(90deg,transparent,rgba(217,178,107,.30) 12%,rgba(217,178,107,.30) 88%,transparent);
+}
+
+/* cards: hairline ledger, not filled boxes */
+.cards{ gap:0; }
+.card{
+  gap:8px;
+  padding:17px 0 18px;
+  border:0;
+  border-radius:0;
+  background:none;
+  border-top:1px solid rgba(217,178,107,.12);
+  animation:fadeUp .5s ease both;
+}
+.cards .card:nth-child(1){ animation-delay:.02s; }
+.cards .card:nth-child(2){ animation-delay:.06s; }
+.cards .card:nth-child(3){ animation-delay:.10s; }
+.cards .card:nth-child(4){ animation-delay:.14s; }
+.cards .card:nth-child(5){ animation-delay:.18s; }
+.cards .card:nth-child(n+6){ animation-delay:.20s; }
+.card__head b{ font-size:17px; letter-spacing:0; }
+.card p{ font-size:13.5px; line-height:1.85; color:rgba(247,237,220,.60); max-width:34em; }
+
+/* quiet text link for the action */
+.card__go{
+  align-self:flex-start;
+  margin-top:6px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  font-size:12.5px;
+  color:rgba(242,220,174,.86);
+  background:none;
+}
+.card__go::before{ content:'←'; margin-inline-end:7px; opacity:.55; }
+.card__go:hover{ color:#fbeac6; background:none; }
+
+.card__tag{
+  font-size:9.5px;
+  padding:3px 8px;
+  background:none;
+  color:rgba(240,194,204,.9);
+  border:1px solid rgba(227,166,180,.26);
+}
+.card__tag--soft{ background:none; color:rgba(242,220,174,.9); border-color:rgba(217,178,107,.26); }
+.card__tag--rev{ background:none; color:rgba(247,237,220,.55); border-color:rgba(255,240,225,.18); }
+
+/* keyboard focus stays visible without shouting */
+.door:focus-visible .door__frame{ outline:1px solid rgba(242,220,174,.6); outline-offset:3px; }
+
+/* the light behind the door is on, quietly, even before you touch it */
+.door__light{ opacity:.20; }
+.door__frame::after{ height:50%; }
+
+/* tag sits with its title, not marooned at the far edge */
+.card__head{ justify-content:flex-start; gap:10px; }
+.card p{ color:rgba(247,237,220,.66); }
