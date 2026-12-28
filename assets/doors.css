@@ -470,3 +470,62 @@
   background:none;
 }
 .card__alt:hover{ color:rgba(242,220,174,.92); border-bottom-color:rgba(217,178,107,.55); }
+
+/* ==========================================================================
+   كارت الستايل: الزر ظاهر، والكارت كله بيفتح الستايل
+   ========================================================================== */
+
+.card{
+  position:relative;
+  cursor:pointer;
+  transition:background .2s ease;
+}
+.card:hover{ background:rgba(255,240,225,.04); }
+.card:active{ background:rgba(255,240,225,.06); }
+
+/* the action reads as a button now, not a caption */
+.card__go{
+  align-self:stretch;
+  width:100%;
+  margin-top:11px;
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 16px;
+  border:0;
+  border-radius:12px;
+  font-family:var(--naskh);
+  font-size:15.5px;
+  font-weight:700;
+  color:#2a0a12;
+  background:linear-gradient(180deg,#f4dfae 0%,#dcb571 48%,#c1934b 100%);
+  box-shadow:0 14px 28px -16px rgba(217,178,107,.65), inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .18s ease, background .2s ease, box-shadow .2s ease;
+}
+.card__go::before{ content:'←'; margin-inline-end:9px; opacity:.7; }
+.card__go:hover,
+.card__go:focus-visible{
+  color:#2a0a12;
+  background:linear-gradient(180deg,#fbecc9 0%,#e3bf7d 48%,#c99b50 100%);
+  box-shadow:0 18px 32px -16px rgba(217,178,107,.75), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.card__go:active{ transform:scale(.985); }
+
+/* one tap anywhere on the card opens the style: the button's own hit area
+   covers the row, so it stays a real link (keyboard, long-press, open in new tab) */
+.card__go::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:12px;
+  z-index:1;
+}
+/* the second direction stays its own link, above the card-wide hit area */
+.card__alt{ position:relative; z-index:2; }
+.card__acts{ display:grid; gap:9px; margin-top:11px; }
+.card__acts .card__go{ margin-top:0; }
+.card__acts .card__alt{ justify-self:start; }
+
+.card:focus-within{ outline:1px solid rgba(242,220,174,.45); outline-offset:4px; }
+.card__go:focus-visible{ outline:2px solid #fbeac6; outline-offset:3px; }
