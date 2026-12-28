@@ -358,3 +358,32 @@ a{ color:inherit; text-decoration:none; }
   *{ animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important; }
   .star{ display:none; }
 }
+
+/* -------------------------------- الأسعار -------------------------------- */
+
+.plans{ list-style:none; margin:26px 0 0; padding:0; display:grid; gap:12px; }
+.plan{
+  padding:18px 18px 16px;
+  border-radius:18px;
+  background:linear-gradient(180deg, rgba(255,240,225,.062), rgba(255,240,225,.022));
+  border:1px solid rgba(255,240,225,.09);
+}
+.plan__price{ margin:0; display:flex; align-items:baseline; gap:7px; }
+.plan__num{
+  font-family:var(--serif); font-size:29px; line-height:1; letter-spacing:.04em;
+  color:var(--gold-lt); font-variant-numeric:tabular-nums;
+  text-shadow:0 0 26px rgba(255,214,160,.22);
+}
+.plan__cur{ font-size:13px; color:var(--cream-faint); }
+.plan b{ display:block; font-size:17.5px; color:#fdf6e8; margin:9px 0 4px; }
+.plan__desc{ margin:0; font-size:14.5px; line-height:1.8; color:var(--cream-dim); }
+
+.pay{
+  margin:14px auto 0; max-width:26em;
+  text-align:center; font-size:14.5px; line-height:1.85;
+  color:var(--cream-dim);
+}
+.order__trust{
+  margin:0 0 15px; text-align:center;
+  font-size:14.5px; line-height:1.85; color:var(--cream-2);
+}
