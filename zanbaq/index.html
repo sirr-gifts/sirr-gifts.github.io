@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0907">
 <title>زَنَبَق | سرّ</title>
-<meta name="description" content="قالب «زَنَبَق» من سرّ: بوكيه بيتجمّع من نقط قدامك، ولما يخلص تطلع الرسالة.">
+<meta name="description" content="قالب «زَنَبَق» من سرّ: بوكيه بيتجمّع من نقط، وبعده عشر محطات صغيرة لحد الرسالة.">
 <meta name="robots" content="noindex, follow, noarchive">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1016'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23d9b26b' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../hawas-assets/fonts/fonts.css">
@@ -14,33 +14,281 @@
 </head>
 <body>
 <div class="demo-badge">الصور والكلام والأسماء بتتغير ليك</div>
+<div class="prog" aria-hidden="true"><i id="progFill"></i></div>
+
 <main class="page">
-<header class="head">
-  <p class="kicker" id="kicker">هدية ٣٦ · المشهد</p>
-  <h1 class="title" id="title">زَنَبَق</h1>
-  <p class="lead" id="lead">مفيش حاجة ملمومة.<br>كل حاجة بتتلم لوحدها.</p>
-</header>
 
-<section class="stage" id="stage" data-aff="دوسي على البوكيه">
-  <div class="stage__glow" aria-hidden="true"></div>
-  <canvas id="gl" aria-label="بوكيه بيتجمّع من نقط"></canvas>
-  <div class="stage__orn" aria-hidden="true"></div>
-</section>
+  <!-- ═════════════ ٠ · البوكيه بيتجمّع ═════════════ -->
+  <header class="head">
+    <p class="kicker" id="kicker">هدية ٣٦ · المشهد</p>
+    <h1 class="title" id="title">زَنَبَق</h1>
+    <p class="lead" id="lead">مفيش حاجة ملمومة.<br>كل حاجة بتتلم لوحدها.</p>
+  </header>
 
-<div class="cue" id="cue">
-  <p class="hint" id="hint"><i></i> <span id="hintText">بيسيب النقط تتلم… استني شوية</span></p>
-  <div class="meter" aria-hidden="true"><div class="meter__fill" id="fill"></div></div>
-  <button class="skip" id="skip" type="button">مش قادرة تستني؟ دوسي هنا</button>
-</div>
+  <section class="stage" id="stage" data-aff="دوسي على البوكيه">
+    <div class="stage__glow" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="بوكيه بيتجمّع من نقط"></canvas>
+    <div class="stage__orn" aria-hidden="true"></div>
+  </section>
 
-<section class="reveal" id="reveal" hidden>
-  <div class="card">
-    <p class="card__k" id="cardK">اللي اتلمّ</p>
-    <p class="letter" id="letterText"></p>
-    <p class="sig" id="sig"></p>
+  <div class="cue" id="cue">
+    <div class="meter" aria-hidden="true"><div class="meter__fill" id="fill"></div></div>
+    <button class="skip" id="skip" type="button">مش قادرة تستني؟ دوسي هنا</button>
   </div>
-  <button class="btn btn--ghost" id="again" type="button">تاني من الأول</button>
-</section>
+
+  <!-- ═════════════ ١ · الورد مش كله زي بعضه ═════════════ -->
+  <section class="act act--stems" id="act-stems">
+    <p class="kicker">أول حاجة</p>
+    <h2 class="title">الورد مش كله زي بعضه</h2>
+    <p class="lead">ست وردات في البوكيه ده. كل واحدة دخلت لسبب، ومحدش سأل السبب. دوسي على كل واحدة.</p>
+
+    <div class="stems" id="stems">
+      <button class="stem" type="button" data-n="1">
+        <span class="stem__ico"><svg viewBox="0 0 100 100"><use href="#f-zanbaq"/></svg></span>
+        <span class="stem__name">زَنَبَق</span>
+        <span class="stem__body">أول واحدة جبتها. غالية شوية، وكنت مستخسر فيها الفلوس، وبعدين شوفتها في إيدك وعرفت ليه.</span>
+      </button>
+      <button class="stem" type="button" data-n="2">
+        <span class="stem__ico"><svg viewBox="0 0 100 100"><use href="#f-tulip"/></svg></span>
+        <span class="stem__name">تُولِيب</span>
+        <span class="stem__body">بتفضل واقفة لوحدها لما الدنيا تتلخبط. مش محتاجة حد يشيلها.</span>
+      </button>
+      <button class="stem" type="button" data-n="3">
+        <span class="stem__ico"><svg viewBox="0 0 100 100"><use href="#f-yasmin"/></svg></span>
+        <span class="stem__name">ياسمين</span>
+        <span class="stem__body">ريحتها بتوصل قبلك. زي صوتك لما بتندهي عليّ من الأوضة التانية.</span>
+      </button>
+      <button class="stem" type="button" data-n="4">
+        <span class="stem__ico"><svg viewBox="0 0 100 100"><use href="#f-ful"/></svg></span>
+        <span class="stem__name">فُل</span>
+        <span class="stem__body">بتنسى نفسها في وسط كل حاجة. محدش بيشوفها، وكل حاجة حلوة فيها.</span>
+      </button>
+      <button class="stem" type="button" data-n="5">
+        <span class="stem__ico"><svg viewBox="0 0 100 100"><use href="#f-ward"/></svg></span>
+        <span class="stem__name">ورد بلدي</span>
+        <span class="stem__body">مش فاخر ومش غالي، وبيقعد أسبوع. ده أكتر واحد شبهنا.</span>
+      </button>
+      <button class="stem" type="button" data-n="6">
+        <span class="stem__ico"><svg viewBox="0 0 100 100"><use href="#f-lav"/></svg></span>
+        <span class="stem__name">لافندر</span>
+        <span class="stem__body">ينفع في كل حاجة. زي ما إنتي ينفع معاكي أي يوم، حتى اليوم اللي مش نافع فيه حاجة.</span>
+      </button>
+    </div>
+
+    <p class="count" id="stemCount">٠ من ٦</p>
+
+    <div class="receipt" id="receipt" aria-hidden="true">
+      <p class="receipt__shop">محل ورد · فيصل</p>
+      <p class="receipt__line">بوكيه زَنَبَق · ٦ وردات</p>
+      <p class="receipt__line">الطلب: واحد مش عارف يختار</p>
+      <p class="receipt__line receipt__line--dim">الملاحظة: «خليها تفضل أكتر من أسبوع»</p>
+      <p class="receipt__total"><span>اتدفع</span><span>١٨٠ جنيه</span></p>
+    </div>
+  </section>
+
+  <!-- ═════════════ ٢ · واحدة منهم ليكي ═════════════ -->
+  <section class="act act--pick" id="act-pick">
+    <p class="kicker">تاني حاجة</p>
+    <h2 class="title">واحدة منهم ليكي</h2>
+    <p class="lead">أنا مش هعرف أختار مكانك. اختاري إنتي، واللي تختاريها هتفضل معاكي لحد آخر الصفحة.</p>
+
+    <div class="picks" id="picks" role="group" aria-label="اختاري لون الزَنَبَق">
+      <button class="pick pick--white" type="button" data-pick="white" aria-pressed="false">
+        <svg viewBox="0 0 100 100"><use href="#f-zanbaq"/></svg>
+        <span>بيضا</span>
+      </button>
+      <button class="pick pick--pink" type="button" data-pick="pink" aria-pressed="false">
+        <svg viewBox="0 0 100 100"><use href="#f-zanbaq"/></svg>
+        <span>وردي</span>
+      </button>
+      <button class="pick pick--red" type="button" data-pick="red" aria-pressed="false">
+        <svg viewBox="0 0 100 100"><use href="#f-zanbaq"/></svg>
+        <span>أحمر</span>
+      </button>
+    </div>
+
+    <div class="say" id="pickSay" hidden>
+      <p class="say__t" id="pickSayT"></p>
+    </div>
+  </section>
+
+  <!-- ═════════════ ٣ · ريحة ═════════════ -->
+  <section class="act act--scent" id="act-scent">
+    <p class="kicker">تالت حاجة</p>
+    <h2 class="title">ريحة الزَنَبَق</h2>
+    <p class="lead">الزَنَبَق ريحته مش بتبان من بعيد. لازم تقرّبي. زي حاجات كتير بينا.</p>
+
+    <button class="bud" id="bud" type="button" aria-label="اسندي على البرعم لحد ما يتفتح">
+      <span class="bud__ring" id="budRing" aria-hidden="true"></span>
+      <span class="bud__art" aria-hidden="true">
+        <svg viewBox="0 0 120 170" class="bud__svg">
+          <path class="bud__stem" d="M60 92 C58 116 60 140 60 164"/>
+          <path class="bud__leaf" d="M60 122 C46 118 36 124 32 134 C44 136 54 132 60 126Z"/>
+          <path class="bud__leaf bud__leaf--r" d="M60 138 C74 134 84 140 88 150 C76 152 66 148 60 142Z"/>
+          <g class="bud__closed">
+            <path d="M60 22 C49 33 45 57 52 80 C55 90 65 90 68 80 C75 57 71 33 60 22Z"/>
+            <path d="M60 26 C56 42 56 64 60 88" fill="none" stroke="rgba(60,10,25,.35)" stroke-width="1.6"/>
+            <path d="M51 34 C47 52 49 72 55 86" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.4"/>
+          </g>
+          <g class="bud__open"><use href="#f-zanbaq" x="14" y="24" width="92" height="92"/></g>
+        </svg>
+      </span>
+      <span class="bud__hint" id="budHint">اسندي إيدك هنا</span>
+    </button>
+
+    <p class="say say--tight" id="scentSay" hidden>خلاص. قربتي كفاية.<br><span>أنا كنت مستني من زمان حد يقرب بالشكل ده.</span></p>
+  </section>
+
+  <!-- ═════════════ ٤ · ميّة ═════════════ -->
+  <section class="act act--water" id="act-water">
+    <p class="kicker">رابع حاجة</p>
+    <h2 class="title">ميّة</h2>
+    <p class="lead">الورد بيموت من حاجتين: مفيش ميّة، ومفيش حد بيسأل عليه. الميّة في إيدك دلوقتي.</p>
+
+    <div class="jar" id="jar">
+      <div class="jar__glass" aria-hidden="true">
+        <div class="jar__water" id="jarWater"></div>
+        <div class="jar__shine" aria-hidden="true"></div>
+      </div>
+      <div class="jar__stems" aria-hidden="true">
+        <svg viewBox="0 0 120 96">
+          <path class="jar__stem" d="M60 96 C60 70 58 48 56 26"/>
+          <path class="jar__stem" d="M46 96 C44 74 40 54 34 34"/>
+          <path class="jar__stem" d="M74 96 C78 74 82 54 88 34"/>
+          <use class="jar__bud" href="#f-zanbaq" x="46" y="12" width="20" height="20"/>
+          <use class="jar__bud" href="#f-zanbaq" x="24" y="20" width="18" height="18"/>
+          <use class="jar__bud" href="#f-zanbaq" x="78" y="20" width="18" height="18"/>
+        </svg>
+      </div>
+      <div class="jar__drops" id="jarDrops" aria-hidden="true"></div>
+      <p class="jar__count" id="jarCount">٠ من ٨</p>
+    </div>
+
+    <p class="say say--tight" id="waterSay" hidden>أنا مش نسيت. أنا بس بتأخر في السؤال، وبعدين بجيب ورد وأقول إن ده اهتمام.</p>
+  </section>
+
+  <!-- ═════════════ ٥ · ورقة ورقة ═════════════ -->
+  <section class="act act--petals" id="act-petals">
+    <p class="kicker">خامس حاجة</p>
+    <h2 class="title">ورقة ورقة</h2>
+    <p class="lead">كل ورقة في الزَنَبَق دي فيها كلمة. دوسي على الورد، والجملة هتتكوّن لوحدها.</p>
+
+    <button class="flower" id="flower" type="button" aria-label="دوسي على الورد تكوّني الجملة">
+      <svg viewBox="0 0 100 100" class="flower__svg" id="flowerSvg">
+        <g class="flower__petals">
+          <g class="pt" data-i="0"><path d="M50 50C57 40 58 22 50 8 42 22 43.5 40 50 50Z"/></g>
+          <g class="pt" data-i="1" transform="rotate(60 50 50)"><path d="M50 50C57 40 58 22 50 8 42 22 43.5 40 50 50Z"/></g>
+          <g class="pt" data-i="2" transform="rotate(120 50 50)"><path d="M50 50C57 40 58 22 50 8 42 22 43.5 40 50 50Z"/></g>
+          <g class="pt" data-i="3" transform="rotate(180 50 50)"><path d="M50 50C57 40 58 22 50 8 42 22 43.5 40 50 50Z"/></g>
+          <g class="pt" data-i="4" transform="rotate(240 50 50)"><path d="M50 50C57 40 58 22 50 8 42 22 43.5 40 50 50Z"/></g>
+          <g class="pt" data-i="5" transform="rotate(300 50 50)"><path d="M50 50C57 40 58 22 50 8 42 22 43.5 40 50 50Z"/></g>
+        </g>
+        <g class="flower__core" aria-hidden="true">
+          <path d="M50 50V31"/><path d="M50 50l14-10"/><path d="M50 50l-14-10"/>
+          <circle cx="50" cy="50" r="3.4"/>
+        </g>
+      </svg>
+      <span class="flower__tap" id="flowerTap">دوسي على الورد</span>
+    </button>
+
+    <p class="sentence" id="sentence" aria-live="polite">
+      <span class="w" data-i="0">إنتي</span>
+      <span class="w" data-i="1">أحلى</span>
+      <span class="w" data-i="2">حاجة</span>
+      <span class="w" data-i="3">حصلتلي</span>
+      <span class="w" data-i="4">من</span>
+      <span class="w" data-i="5">زمان</span>
+    </p>
+    <p class="say say--tight" id="petalSay" hidden>خلصت الورق. مش محتاجة أقولها تاني، بس هقولها: بحبك.</p>
+  </section>
+
+  <!-- ═════════════ ٦ · تلات صور ═════════════ -->
+  <section class="act act--moments" id="act-moments">
+    <p class="kicker">سادس حاجة</p>
+    <h2 class="title">تلات صور</h2>
+    <p class="lead">مش أحسن صورنا. دي التلاتة اللي بفتحها أنا لما أكون لوحدي.</p>
+
+    <div class="shots">
+      <figure class="shot">
+        <img src="../demo/img/ph-2.jpg" alt="صورة ديمو" loading="lazy" width="600" height="800">
+        <figcaption>أول مرة قعدنا نتكلم لحد الفجر، وصحيت متأخر عن الشغل ومحدش عرف ليه.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../demo/img/ph-5.jpg" alt="صورة ديمو" loading="lazy" width="600" height="800">
+        <figcaption>اليوم اللي نسيت فيه المعاد وقعدتي تستنيني ساعة، وبرضه ضحكتي لما وصلت.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../demo/img/ph-3.jpg" alt="صورة ديمو" loading="lazy" width="600" height="800">
+        <figcaption>الصورة اللي مش عايزك تمسحيها من تليفونك.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═════════════ ٧ · العدّاد ═════════════ -->
+  <section class="act act--days" id="act-days">
+    <p class="kicker">سابع حاجة</p>
+    <h2 class="title">العدّاد</h2>
+    <p class="lead">الرقم ده بيكبر لوحده. كل يوم بيعدّي بيزيد واحد، ومش محتاج مني حاجة.</p>
+
+    <div class="days">
+      <p class="days__n" id="daysN">٣٨٣</p>
+      <p class="days__u">يوم</p>
+    </div>
+    <p class="days__note">من ١٠ ديسمبر، وإحنا بنعدّ. <span>العدّاد ده بيتظبط على تاريخكم إنتو، ومش بيقف.</span></p>
+  </section>
+
+  <!-- ═════════════ ٨ · الرسالة ═════════════ -->
+  <section class="act reveal" id="reveal">
+    <p class="kicker">تامن حاجة</p>
+    <h2 class="title">الرسالة</h2>
+    <p class="lead">الكلام اللي بيتكتب جوّه، ومش بيتغيّر.</p>
+
+    <div class="card">
+      <p class="card__k" id="cardK">اللي اتلمّ</p>
+      <p class="letter" id="letterText">شوفتي البوكيه وهو بيتجمّع؟
+مفيش حاجة فيه كانت ملمومة من الأول. أنا كنت واقف في المحل مش عارف أختار، وفي الآخر جبت ست وردات ومشيت.
+الراجل قالي دول هيعيشوا أسبوع. قلتله أنا مش عايزهم يعيشوا أسبوع.
+عايزك تفتحي اللينك ده بعد سنة وتلاقيه زي ما هو.
+الورد بيموت. ده مش هيموت.
+كل سنة هزوّد وردة. مش عارف ليه، بس حاسس إنه صح.
+وكل مرة هفتكر إني كنت واقف هناك مش عارف أختار، وإني اخترتك.</p>
+      <p class="sig" id="sig">— اللي كان واقف مش عارف يختار</p>
+    </div>
+    <button class="btn btn--ghost" id="again" type="button">تاني من الأول</button>
+  </section>
+
+  <!-- ═════════════ ٩ · حاجة كمان ═════════════ -->
+  <section class="act act--luck" id="act-luck">
+    <p class="kicker">تاسع حاجة</p>
+    <h2 class="title">حاجة كمان</h2>
+    <p class="lead">مش كل حاجة بتتكتب مرة واحدة. دوسي على الزَنَبَق، هتلاقي كلام تاني.</p>
+
+    <button class="lucky" id="lucky" type="button">
+      <svg viewBox="0 0 100 100" class="lucky__f"><use href="#f-zanbaq"/></svg>
+      <span class="lucky__tap">دوسي</span>
+    </button>
+
+    <p class="say" id="luckySay" hidden></p>
+    <p class="tries" id="luckyTries" hidden></p>
+  </section>
+
+  <!-- ═════════════ ١٠ · الخاتمة ═════════════ -->
+  <section class="act act--end" id="act-end">
+    <p class="kicker">عاشر حاجة</p>
+    <h2 class="title">زي ده، بس ليكم</h2>
+    <p class="lead">اللي فوق ده نموذج. اللي بتطلبه بيتعمل بالاسم والصور والكلام بتاعكم إنتو، وبيبقى على لينك لوحده يفضل معاكم.</p>
+
+    <div class="endcard">
+      <p class="endcard__row"><span>الستايل</span><b>زَنَبَق</b></p>
+      <p class="endcard__row"><span>فيه</span><b>١٠ محطات</b></p>
+      <p class="endcard__row"><span>الاسم والصور</span><b>بتتغير ليك</b></p>
+      <p class="endcard__row"><span>بيوصل</span><b>لينك على الواتس</b></p>
+    </div>
+
+    <a class="btn btn--gold cta" href="https://ig.me/m/sirr_gifts" target="_blank" rel="noopener">ابعتلنا خاص</a>
+    <p class="endcard__note">قول لنا اسم مين، وإحنا نعمله.</p>
+  </section>
+
 </main>
 
 <button class="player" id="player" type="button" aria-pressed="false">
@@ -57,9 +305,74 @@
     <svg viewBox="0 0 24 24"><path d="M12.5 0c1.3 0 2.6 0 3.9 0 .1 1.5.6 3.1 1.8 4.2 1.1 1.1 2.7 1.6 4.2 1.8v4c-1.4 0-2.9-.3-4.2-1-.6-.3-1.1-.6-1.6-.9 0 2.9 0 5.8 0 8.7-.1 1.4-.5 2.8-1.4 3.9-1.3 1.9-3.6 3.2-5.9 3.2-1.4.1-2.9-.3-4.1-1-2-1.2-3.4-3.4-3.7-5.7 0-.5 0-1 0-1.5.2-1.9 1.1-3.7 2.6-5 1.7-1.4 4-2.1 6.2-1.7 0 1.5 0 3 0 4.4-1-.3-2.2-.2-3 .4-.6.4-1.1 1-1.4 1.7-.2.5-.2 1.1-.1 1.6.2 1.6 1.8 3 3.5 2.9 1.1 0 2.2-.7 2.8-1.6.2-.3.4-.7.4-1.1.1-1.8.1-3.6.1-5.4 0-4 0-8 0-12z"/></svg>
   </a>
 </div>
+
+<!-- رموز الورد: شكل واحد بيستخدم في كل الصفحة -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="f-zanbaq" viewBox="0 0 100 100">
+      <g fill="currentColor">
+        <path d="M50 50C57 40 58 22 50 8 42 22 43.5 40 50 50Z"/>
+        <path d="M50 50C57 40 58 22 50 8 42 22 43.5 40 50 50Z" transform="rotate(60 50 50)"/>
+        <path d="M50 50C57 40 58 22 50 8 42 22 43.5 40 50 50Z" transform="rotate(120 50 50)"/>
+        <path d="M50 50C57 40 58 22 50 8 42 22 43.5 40 50 50Z" transform="rotate(180 50 50)"/>
+        <path d="M50 50C57 40 58 22 50 8 42 22 43.5 40 50 50Z" transform="rotate(240 50 50)"/>
+        <path d="M50 50C57 40 58 22 50 8 42 22 43.5 40 50 50Z" transform="rotate(300 50 50)"/>
+      </g>
+      <g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" opacity=".75">
+        <path d="M50 50V32"/><path d="M50 50l14-10"/><path d="M50 50l-14-10"/>
+      </g>
+      <circle cx="50" cy="50" r="3.6" fill="currentColor"/>
+    </symbol>
+    <symbol id="f-tulip" viewBox="0 0 100 100">
+      <path d="M50 72C38 72 30 62 30 47c0-8 3-15 8-19 1.6 6 4 10 7 11-.6-7 1-13 5-18 4 5 5.6 11 5 18 3-1 5.4-5 7-11 5 4 8 11 8 19 0 15-8 25-20 25Z"/>
+      <path d="M50 72v20" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M50 84c-5-2-9-1-12 2 4 1.6 8 .6 12-2Z" opacity=".8"/>
+    </symbol>
+    <symbol id="f-yasmin" viewBox="0 0 100 100">
+      <g>
+        <ellipse cx="50" cy="26" rx="8" ry="12"/>
+        <ellipse cx="71" cy="38" rx="8" ry="12" transform="rotate(72 71 38)"/>
+        <ellipse cx="63" cy="62" rx="8" ry="12" transform="rotate(144 63 62)"/>
+        <ellipse cx="37" cy="62" rx="8" ry="12" transform="rotate(-144 37 62)"/>
+        <ellipse cx="29" cy="38" rx="8" ry="12" transform="rotate(-72 29 38)"/>
+      </g>
+      <circle cx="50" cy="48" r="5" opacity=".7"/>
+      <path d="M50 54v34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    </symbol>
+    <symbol id="f-ful" viewBox="0 0 100 100">
+      <g opacity=".95">
+        <circle cx="50" cy="26" r="11"/><circle cx="72" cy="42" r="11"/><circle cx="64" cy="66" r="11"/>
+        <circle cx="36" cy="66" r="11"/><circle cx="28" cy="42" r="11"/>
+      </g>
+      <circle cx="50" cy="47" r="7" opacity=".6"/>
+      <path d="M50 54v34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    </symbol>
+    <symbol id="f-ward" viewBox="0 0 100 100">
+      <g>
+        <ellipse cx="50" cy="24" rx="12" ry="9.5"/>
+        <ellipse cx="70" cy="35" rx="12" ry="9.5" transform="rotate(72 70 35)"/>
+        <ellipse cx="62" cy="58" rx="12" ry="9.5" transform="rotate(144 62 58)"/>
+        <ellipse cx="38" cy="58" rx="12" ry="9.5" transform="rotate(-144 38 58)"/>
+        <ellipse cx="30" cy="35" rx="12" ry="9.5" transform="rotate(-72 30 35)"/>
+      </g>
+      <circle cx="50" cy="41" r="9" opacity=".55"/>
+      <circle cx="50" cy="41" r="3.6" opacity=".4"/>
+      <path d="M50 64v28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    </symbol>
+    <symbol id="f-lav" viewBox="0 0 100 100">
+      <path d="M50 12c4 6 6 12 6 18s-2 12-6 16c-4-4-6-10-6-16s2-12 6-18Z"/>
+      <ellipse cx="38" cy="34" rx="7" ry="5"/><ellipse cx="62" cy="34" rx="7" ry="5"/>
+      <ellipse cx="37" cy="48" rx="7" ry="5"/><ellipse cx="63" cy="48" rx="7" ry="5"/>
+      <ellipse cx="40" cy="62" rx="6.5" ry="4.6"/><ellipse cx="60" cy="62" rx="6.5" ry="4.6"/>
+      <path d="M50 22v66" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    </symbol>
+  </defs>
+</svg>
+
 <script src="../hawas-assets/sense.js"></script>
 <script src="../hawas-assets/ui.js"></script>
 <script src="../hawas-assets/kit.js"></script>
 <script src="app.js"></script>
+<script src="journey.js"></script>
 </body>
 </html>

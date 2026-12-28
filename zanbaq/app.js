@@ -930,7 +930,8 @@
   /* ----------------------------- الحلقة --------------------------------- */
   var startAt = 0, lastTs = 0, elapsed = 0, done = false, zoom = 0, zoomTarget = 0, raf = 0;
   var fpsAvg = 60, win = [], steps = 0, statEl = null;
-  var ASSEMBLE = 3.0, AUTO_END = 17;
+  var ASSEMBLE = 3.0, AUTO_END = 12;
+  var pausedAt = 0;
 
   if (QS.has('stats')) {
     statEl = document.createElement('div');
@@ -948,6 +949,9 @@
   function tick(ts) {
     raf = requestAnimationFrame(tick);
     if (!startAt) { startAt = ts; lastTs = ts; }
+    // لما المسرح يطلع من الشاشة، بنوقف الحساب بدل ما نسخّن الموبايل
+    if (window.__zanOff) { if (!pausedAt) pausedAt = ts; lastTs = ts; return; }
+    if (pausedAt) { startAt += ts - pausedAt; pausedAt = 0; }
     var t = (ts - startAt) / 1000;
     elapsed = t;
 
